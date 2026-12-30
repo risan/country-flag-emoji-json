@@ -1,0 +1,88 @@
+---
+import { Code } from 'astro:components';
+import Base from '../../../layouts/Base.astro';
+import { localePaths } from '../../../lib/i18n.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const ENDPOINTS = [
+  ['/api/countries.json', m.api_countries()],
+  ['/api/countries/<code>.json', m.api_country()],
+  ['/csv/countries.csv', m.api_csv()],
+  ['/csv/population.csv', m.api_population_csv()],
+  ['/flags/<CODE>.svg', m.api_flag()],
+];
+
+const FIELDS = [
+  ['code', m.field_code()],
+  ['name', m.field_name()],
+  ['status', m.field_status()],
+  ['partOf', m.field_part_of()],
+  ['capital, capitals', m.field_capitals()],
+  ['area', m.field_area()],
+  ['population', m.field_population()],
+  ['headOfState, headOfGovernment', m.field_leaders()],
+  ['emoji, iso3, numeric, continent, topLevelDomain, callingCodes, currency, languages, neighbours', m.field_others()],
+];
+
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
+
+const EXAMPLE = `const response = await fetch('https://country.datatins.com/api/countries/id.json');
+const country = await response.json();
+
+country.name.en;                 // "Indonesia"
+country.population.value;        // the latest number
+country.populationByYear['1960']; // the number in 1960`;
+---
+
+<Base title={m.api_title()} description={m.api_lede()} section="api">
+  <div class="page">
+    <h1 class="page-title">{m.api_title()}</h1>
+    <p class="lede">{m.api_lede()}</p>
+
+    <h2>{m.api_endpoints()}</h2>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col">{m.api_endpoint()}</th>
+            <th scope="col">{m.api_description()}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ENDPOINTS.map(([path, text]) => (
+            <tr>
+              <td><code>GET {path}</code></td>
+              <td>{text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{m.api_fields()}</h2>
+    <p class="muted small">{m.api_missing()}</p>
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col">{m.api_field()}</th>
+            <th scope="col">{m.api_description()}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FIELDS.map(([field, text]) => (
+            <tr>
+              <td class="mono">{field}</td>
+              <td>{text}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{m.api_example()}</h2>
+    <Code code={EXAMPLE} lang="js" themes={CODE_THEMES} class="api-code" wrap />
+  </div>
+</Base>
