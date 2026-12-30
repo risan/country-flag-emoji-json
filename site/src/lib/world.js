@@ -27,7 +27,7 @@ const detailed = shapesIn(simplified(0.35));
 // Without the rings that are too small for a map of this size.
 const coarse = shapesIn(filter(simplified(0.08), filterWeight(weighted, quantile(weighted, 0.08))));
 
-export const codeOfShape = (shape, countries) =>
+const codeOfShape = (shape, countries) =>
   UNNUMBERED[shape.properties.name] ?? countries.find((country) => country.numeric === shape.id)?.code ?? null;
 
 const shapesOf = (list, code, countries) => list.filter((shape) => codeOfShape(shape, countries) === code);

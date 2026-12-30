@@ -1,7 +1,7 @@
 // Country facts from GeoNames (CC BY 4.0).
 import { check, fetchText, isMain, readFlags, saveSource } from './common.mjs';
 
-export const URL_GEONAMES = 'https://download.geonames.org/export/dump/countryInfo.txt';
+const URL_GEONAMES = 'https://download.geonames.org/export/dump/countryInfo.txt';
 
 const COLUMNS = [
   'iso2',

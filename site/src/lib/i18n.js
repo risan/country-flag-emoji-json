@@ -1,5 +1,5 @@
 // Runs both at build time and in the browser, so it must not import Node modules.
-export const DEFAULT_LOCALE = 'en';
+const DEFAULT_LOCALE = 'en';
 export const LOCALES = ['en', 'id'];
 
 const INTL_LOCALES = { en: 'en-US', id: 'id-ID' };

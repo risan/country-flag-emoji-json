@@ -4,9 +4,9 @@ import { check, fetchJson, isMain, readFlags, readJsonIfPresent, saveSource, sou
 const ENDPOINT = 'https://query.wikidata.org/sparql';
 const UNITED_NATIONS = 'Q1065';
 // The kingdom has no code of its own: Wikidata keeps "DK" on Denmark, and the UN seat on the kingdom.
-export const ALIASES = { Q756617: 'DK' };
-export const OFFICES = { headOfState: 'P35', headOfGovernment: 'P6' };
-export const MAX_LEADER_CHANGES = 15;
+const ALIASES = { Q756617: 'DK' };
+const OFFICES = { headOfState: 'P35', headOfGovernment: 'P6' };
+const MAX_LEADER_CHANGES = 15;
 
 // Every item that has a country code now.
 const ITEMS_QUERY = `SELECT ?code ?item ?country ?links WHERE {
@@ -218,7 +218,7 @@ export function buildRecords(items, bindings, date = today()) {
 }
 
 // The offices whose holders differ between two runs, and those that have fewer holders than before.
-export function leaderDiff(before, after) {
+function leaderDiff(before, after) {
   const changed = [];
   const lost = [];
 

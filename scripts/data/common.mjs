@@ -3,7 +3,7 @@ import { readFile, rename, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 export const ROOT = new URL('../../', import.meta.url);
-export const SOURCES_DIR = new URL('data/sources/', ROOT);
+const SOURCES_DIR = new URL('data/sources/', ROOT);
 
 const USER_AGENT = 'datatins-build/1.0';
 

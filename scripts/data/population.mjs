@@ -1,7 +1,7 @@
 // Population of each year since 1960 from the World Bank (CC BY 4.0).
 import { check, fetchJson, isMain, readFlags, saveSource } from './common.mjs';
 
-export const FIRST_YEAR = 1960;
+const FIRST_YEAR = 1960;
 
 const url = (lastYear) =>
   `https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=${FIRST_YEAR}:${lastYear}`;
