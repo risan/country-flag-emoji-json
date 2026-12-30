@@ -98,7 +98,7 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
     </div>
 
     <div class="layout">
-      <div>
+      <div class="map-column">
         <div class="map-frame">
           <svg id="world" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={m.map_label()}>
             <g>
@@ -116,15 +116,16 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
             <button type="button" class="btn btn-sm" data-zoom="out" aria-label={m.map_zoom_out()} title={m.map_zoom_out()}><Fragment set:html={icon('minus', { size: 14 })} /></button>
             <button type="button" class="btn btn-sm" data-zoom="reset" aria-label={m.map_zoom_reset()} title={m.map_zoom_reset()}><Fragment set:html={icon('rotate-ccw', { size: 14 })} /></button>
           </div>
-          <div class="chart-tip" id="tip" hidden>
-            <b class="tip-name"></b>
-            <dl>
-              {METRICS.map((metric) => (
-                <div data-tip={metric.key}><dt>{metric.label}</dt><dd></dd></div>
-              ))}
-            </dl>
-            <a class="tip-open" href="/">{m.map_open()}</a>
-          </div>
+        </div>
+        <div class="chart-tip" id="tip" hidden>
+          <button type="button" class="icon-btn tip-close" aria-label={m.map_close()} title={m.map_close()}><Fragment set:html={icon('x', { size: 14 })} /></button>
+          <b class="tip-name"></b>
+          <dl>
+            {METRICS.map((metric) => (
+              <div data-tip={metric.key}><dt>{metric.label}</dt><dd></dd></div>
+            ))}
+          </dl>
+          <a class="tip-open" href="/">{m.map_open()}</a>
         </div>
 
         {METRICS.map((metric) => (
@@ -293,6 +294,7 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
     return items.has(code) ? code : null;
   };
 
+  tip.querySelector('.tip-close').addEventListener('click', hideTip);
   svg.addEventListener('pointerdown', (event) => {
     pointerType = event.pointerType;
   });
@@ -411,6 +413,11 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
     gap: var(--s-4);
   }
 
+  /* The box with the numbers is placed against this, over the map. */
+  .map-column {
+    position: relative;
+  }
+
   .map-frame {
     position: relative;
     border: 1px solid var(--rule);
@@ -457,23 +464,23 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
 
   /* The classes of the values. The colour of the SVG and of the boxes of the legend is the same. */
   #map-root :global(.c0) {
-    --fill: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    --fill: var(--map-0);
   }
 
   #map-root :global(.c1) {
-    --fill: color-mix(in srgb, var(--accent) 26%, var(--surface));
+    --fill: var(--map-1);
   }
 
   #map-root :global(.c2) {
-    --fill: color-mix(in srgb, var(--accent) 42%, var(--surface));
+    --fill: var(--map-2);
   }
 
   #map-root :global(.c3) {
-    --fill: color-mix(in srgb, var(--accent) 60%, var(--surface));
+    --fill: var(--map-3);
   }
 
   #map-root :global(.c4) {
-    --fill: color-mix(in srgb, var(--accent) 80%, var(--surface));
+    --fill: var(--map-4);
   }
 
   #map-root :global(.c5) {
@@ -486,7 +493,7 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
   }
 
   #map-root[data-metric='change'] :global(.c1) {
-    --fill: color-mix(in srgb, var(--soga) 45%, var(--surface));
+    --fill: var(--map-loss);
   }
 
   #map-root :global(.cnone) {
@@ -523,9 +530,20 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
     pointer-events: none;
   }
 
+  /* In the flow of the page, so that the box covers neither the legend nor the list. */
   #tip.is-docked {
-    top: calc(100% + var(--s-2));
-    right: 0;
+    position: static;
+    margin-top: var(--s-2);
+    pointer-events: auto;
+  }
+
+  .tip-close {
+    display: none;
+    float: right;
+  }
+
+  #tip.is-docked .tip-close {
+    display: inline-flex;
   }
 
   #tip dl {

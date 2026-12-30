@@ -89,3 +89,34 @@ button[data-copy][data-copied] {
     color: var(--shiki-dark) !important;
   }
 }
+
+/* The classes of the map, from the lowest to the one below the accent, and a small loss. Plain colours: older phones
+   cannot mix them, and then every class would look the same. They are the accent (or soga) over the surface. */
+:root {
+  --map-0: #e2e3ea;
+  --map-1: #c6c8db;
+  --map-2: #a5a9ca;
+  --map-3: #8087b7;
+  --map-4: #5760a1;
+  --map-loss: #caad98;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --map-0: #2a2b36;
+    --map-1: #3d4054;
+    --map-2: #535776;
+    --map-3: #6c719c;
+    --map-4: #878ec6;
+    --map-loss: #71543e;
+  }
+}
+
+:root[data-theme='dark'] {
+  --map-0: #2a2b36;
+  --map-1: #3d4054;
+  --map-2: #535776;
+  --map-3: #6c719c;
+  --map-4: #878ec6;
+  --map-loss: #71543e;
+}

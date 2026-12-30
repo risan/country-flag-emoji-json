@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { locatorMap, worldMap } from './world.js';
+import { geoContains } from 'd3-geo';
+import { codeOfShape, features, locatorMap, worldMap } from './world.js';
 
 const all = JSON.parse(await readFile(new URL('../../../data/countries.json', import.meta.url)));
 const places = all.filter((country) => country.status !== 'other');
@@ -43,4 +44,32 @@ test('a country without a shape is a ring at its capital, or has no map', () => 
   assert.equal(tuvalu.own, '');
   assert.ok(tuvalu.ring);
   assert.equal(locatorMap(byCode('BV'), places), null);
+});
+
+// Longitude and latitude of a point on land.
+const POINTS = {
+  GF: [-53, 4],
+  GP: [-61.6, 16.1],
+  MQ: [-61, 14.65],
+  RE: [55.5, -21.1],
+  YT: [45.15, -12.8],
+  SJ: [16, 78],
+  BQ: [-68.3, 12.2],
+  CX: [105.65, -10.49],
+  CC: [96.912, -12.187],
+  FR: [2.3, 47],
+  NO: [10, 61],
+  NL: [5.5, 52.2],
+};
+
+test('a far part with its own flag is its own place on the map', () => {
+  for (const [code, point] of Object.entries(POINTS)) {
+    const found = features.filter((shape) => geoContains(shape, point)).map((shape) => codeOfShape(shape, places));
+
+    assert.deepEqual(found, [code], code);
+    assert.ok(
+      map.paths.some((path) => path.code === code && path.d !== ''),
+      code,
+    );
+  }
 });

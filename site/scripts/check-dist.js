@@ -59,7 +59,10 @@ if (sourceMaps.length > 0) {
 
 // See `older-phones` in astro.config.mjs. Pages have scripts and styles inside too. Only their code is checked: the data
 // of a page can have any text.
-const NEWER_CODE = /(?<![\w.-])static\s*\{|\(\?<[=!]|@media[^{]*[<>]/;
+// `light-dark()` is translated for older phones. `color-mix()` is not: in a fill or a variable, where a colour says what
+// something is, it needs a plain colour instead. In a border or a shade it is only decoration.
+const NEWER_CODE =
+  /(?<![\w.-])static\s*\{|\(\?<[=!]|@media[^{]*[<>]|light-dark\(|(?:fill|stroke|--[\w-]+)\s*:\s*color-mix\(/;
 const codeOf = (file) => {
   const text = readFileSync(file, 'utf8');
 

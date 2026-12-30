@@ -7,6 +7,22 @@ import topology from 'world-atlas/countries-50m.json' with { type: 'json' };
 // Natural Earth gives these no country number. The sources of the numbers count two of them in another country.
 const UNNUMBERED = { Kosovo: 'XK', 'N. Cyprus': 'CY', Somaliland: 'SO' };
 
+// Natural Earth draws these with the country that governs them, but each has its own flag, data and page. The box is
+// where the middle of a piece lies: west, south, east, north.
+const FAR_PARTS = [
+  ['France', 'GF', -55, 2, -51, 6],
+  ['France', 'GP', -62, 15.7, -60.9, 16.6],
+  ['France', 'MQ', -61.3, 14.3, -60.7, 15],
+  ['France', 'RE', 55, -22, 56, -20],
+  ['France', 'YT', 44.9, -13.2, 45.4, -12.5],
+  // Svalbard, and then Jan Mayen.
+  ['Norway', 'SJ', 10, 73, 35, 81],
+  ['Norway', 'SJ', -10, 70, -7, 72],
+  ['Netherlands', 'BQ', -70, 11, -62, 18],
+  ['Indian Ocean Ter.', 'CX', 105, -11, 106, -10],
+  ['Indian Ocean Ter.', 'CC', 96, -13, 98, -11],
+];
+
 export const MAP_SIZE = [960, 468];
 export const LOCATOR_SIZE = [320, 220];
 // Below this many square pixels of the world map a country needs a dot to be found.
@@ -16,8 +32,39 @@ const NEAR_DEGREES = 30;
 // The smallest region that a small map shows, from its middle to its edge.
 const MIN_DEGREES = 8;
 
-const shapesIn = (shapes) => feature(shapes, shapes.objects.countries).features.filter((shape) => shape.geometry);
-const features = shapesIn(topology);
+const polygons = ({ geometry }) =>
+  geometry.type === 'Polygon'
+    ? [geometry]
+    : geometry.coordinates.map((coordinates) => ({ type: 'Polygon', coordinates }));
+
+const codeOfPart = (name, [lon, lat]) =>
+  FAR_PARTS.find(
+    ([owner, , west, south, east, north]) => owner === name && lon > west && lon < east && lat > south && lat < north,
+  )?.[1] ?? '';
+
+// One shape for each code that a shape of Natural Earth has in it.
+function separate(shape) {
+  const { name } = shape.properties;
+
+  if (!FAR_PARTS.some(([owner]) => owner === name)) {
+    return [shape];
+  }
+
+  const parts = Map.groupBy(polygons(shape), (polygon) => codeOfPart(name, geoCentroid(polygon)));
+
+  return [...parts].map(([code, pieces]) => ({
+    ...shape,
+    id: code ? undefined : shape.id,
+    properties: { name, code },
+    geometry: { type: 'MultiPolygon', coordinates: pieces.map((piece) => piece.coordinates) },
+  }));
+}
+
+const shapesIn = (shapes) =>
+  feature(shapes, shapes.objects.countries)
+    .features.filter((shape) => shape.geometry)
+    .flatMap(separate);
+export const features = shapesIn(topology);
 const weighted = presimplify(topology, sphericalTriangleArea);
 
 // The share of the points to keep. The world map stays sharp when zoomed in, the small maps need far less.
@@ -27,15 +74,11 @@ const detailed = shapesIn(simplified(0.35));
 // Without the rings that are too small for a map of this size.
 const coarse = shapesIn(filter(simplified(0.08), filterWeight(weighted, quantile(weighted, 0.08))));
 
-const codeOfShape = (shape, countries) =>
-  UNNUMBERED[shape.properties.name] ?? countries.find((country) => country.numeric === shape.id)?.code ?? null;
+export const codeOfShape = (shape, countries) =>
+  shape.properties.code ||
+  (UNNUMBERED[shape.properties.name] ?? countries.find((country) => country.numeric === shape.id)?.code ?? null);
 
 const shapesOf = (list, code, countries) => list.filter((shape) => codeOfShape(shape, countries) === code);
-
-const polygons = ({ geometry }) =>
-  geometry.type === 'Polygon'
-    ? [geometry]
-    : geometry.coordinates.map((coordinates) => ({ type: 'Polygon', coordinates }));
 
 const largestPolygon = (shapes) =>
   shapes.flatMap(polygons).reduce((largest, polygon) => (geoArea(polygon) > geoArea(largest) ? polygon : largest));
