@@ -1,0 +1,104 @@
+name: Update data
+
+on:
+  schedule:
+    # Mondays 03:40 UTC. The sources change slowly.
+    - cron: '40 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: site/.node-version
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: site
+
+      # Each source runs even when an earlier one failed or hung. A fetcher replaces its file only when the whole result
+      # is good, so a failed source keeps its old data. The failed step still fails the run.
+      - name: Names (Unicode CLDR)
+        id: names
+        if: success() || failure()
+        timeout-minutes: 5
+        run: node scripts/data/names.mjs
+
+      - name: GeoNames
+        id: geonames
+        if: success() || failure()
+        timeout-minutes: 5
+        run: node scripts/data/geonames.mjs
+
+      - name: Population (World Bank)
+        id: population
+        if: success() || failure()
+        timeout-minutes: 5
+        run: node scripts/data/population.mjs
+
+      - name: Wikidata
+        id: wikidata
+        if: success() || failure()
+        timeout-minutes: 10
+        run: node scripts/data/wikidata.mjs
+
+      - name: Merge
+        id: merge
+        if: success() || failure()
+        run: node scripts/data/merge.mjs
+
+      - name: Test and build with the new data
+        id: check
+        if: (success() || failure()) && steps.merge.outcome == 'success'
+        working-directory: site
+        run: |
+          npm test
+          npm run build
+
+      - name: Commit data
+        if: (success() || failure()) && steps.check.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+
+          git commit -m "Update data $(date -u +%Y-%m-%d)"
+
+          # When main changed during the run, this fails: the data was checked with the old code. The next run brings it.
+          git push
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "| Step | Outcome |"
+            echo "|---|---|"
+            echo "| Names | ${{ steps.names.outcome }} |"
+            echo "| GeoNames | ${{ steps.geonames.outcome }} |"
+            echo "| Population | ${{ steps.population.outcome }} |"
+            echo "| Wikidata | ${{ steps.wikidata.outcome }} |"
+            echo "| Merge | ${{ steps.merge.outcome }} |"
+            echo "| Test and build | ${{ steps.check.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
