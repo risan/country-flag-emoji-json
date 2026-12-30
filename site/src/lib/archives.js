@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { strToU8, zipSync } from 'fflate';
-import { countries, flagFile } from './data.js';
+import { countries, flagFile, unicodeLicense } from './data.js';
 import { countriesCsv, countriesJson, populationCsv } from './exports.js';
 import { SOURCES } from './sources.js';
 
@@ -22,6 +22,8 @@ export function listArchives() {
       'countries.json': strToU8(countriesJson()),
       'population.csv': strToU8(populationCsv()),
       'SOURCES.txt': notice(['cldr', 'geonames', 'worldbank', 'wikidata']),
+      // The licence of the names asks for its full text.
+      'UNICODE-LICENSE.txt': readFileSync(unicodeLicense),
     }),
     zip('flags', {
       ...Object.fromEntries(countries.map(({ code }) => [`${code}.svg`, readFileSync(flagFile(code))])),

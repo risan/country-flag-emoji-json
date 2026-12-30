@@ -42,20 +42,23 @@ const polyfill = anchor('https://www.npmjs.com/package/country-flag-emoji-polyfi
       <Fragment set:html={icon('search', { size: 16 })} />
       <input id="q" type="search" aria-label={m.flags_search()} placeholder={m.flags_placeholder()} autocomplete="off" spellcheck="false" />
     </div>
-    <p class="muted" id="count" aria-live="polite" data-template={m.flags_count({ count: '{count}' })}>{m.flags_count({ count: String(flags.length) })}</p>
+    <p class="muted" id="count" aria-live="polite" data-one={m.flags_count_one()} data-template={m.flags_count({ count: '{count}' })}>{m.flags_count({ count: String(flags.length) })}</p>
     <a href="#docs">{m.docs_title()}</a>
   </div>
 
   <ul class="flags" id="flags">
     {flags.map((flag, index) => (
-      <li data-search={normalize(`${flag.name.en} ${flag.name.id} ${flag.code} ${flag.emoji}`)}>
+      <li id={flag.code} data-search={normalize(`${flag.name.en} ${flag.name.id} ${flag.code} ${flag.emoji}`)}>
         <img class="flag-img" src={`/flags/${flag.code}.svg`} alt="" width="32" height="32" loading={index < 40 ? 'eager' : 'lazy'} />
         <span class="name">
           {flag.isPlace ? <a href={countryHref(flag.code, locale)}>{flag.label}</a> : <span>{flag.label}</span>}
           <span class="mono muted">{flag.code}</span>
         </span>
-        <button class="icon-btn" type="button" data-copy={flag.emoji} data-copied-label={m.copied()} aria-label={m.copy_emoji_of({ name: flag.label })} title={m.copy_emoji()}>
+        <button class="icon-btn" type="button" data-copy={flag.emoji} aria-label={m.copy_emoji_of({ name: flag.label })} title={m.copy_emoji()}>
           <Fragment set:html={icon('copy', { size: 14 })} />
+        </button>
+        <button class="icon-btn" type="button" data-copy={new URL(`/flags/${flag.code}.svg`, Astro.site).href} aria-label={m.copy_svg_of({ name: flag.label })} title={m.copy_svg_url()}>
+          <Fragment set:html={icon('link', { size: 14 })} />
         </button>
         <a class="icon-btn" href={`/flags/${flag.code}.svg`} aria-label={m.svg_of({ name: flag.label })} title={m.open_svg()}>
           <Fragment set:html={icon('external-link', { size: 14 })} />
@@ -127,7 +130,7 @@ const polyfill = anchor('https://www.npmjs.com/package/country-flag-emoji-polyfi
       shown += matches ? 1 : 0;
     }
 
-    count.textContent = count.dataset.template.replace('{count}', String(shown));
+    count.textContent = shown === 1 ? count.dataset.one : count.dataset.template.replace('{count}', String(shown));
     document.querySelector('#empty').hidden = shown > 0;
   }
 
@@ -172,9 +175,14 @@ const polyfill = anchor('https://www.npmjs.com/package/country-flag-emoji-polyfi
     align-items: center;
     gap: var(--s-3);
     min-width: 0;
+    scroll-margin-top: calc(var(--header-h) + var(--s-3));
     padding: var(--s-2) var(--s-3);
     border-right: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
+  }
+
+  .flags li:target {
+    background: var(--accent-wash);
   }
 
   .flags .flag-img {

@@ -168,6 +168,7 @@ const themeLabel = (mode) => m.theme_label({ mode });
         </p>
       </div>
     </footer>
+    <p class="visually-hidden" id="copy-status" role="status" data-copied={m.copied()} data-failed={m.copy_failed()}></p>
     <nav class="tab-bar" aria-label={m.nav_main()}>
       {NAV_LINKS.map(([key, href, label, iconName]) => (
         <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}><Fragment set:html={icon(iconName, { size: 18 })} />{label}</a>
@@ -231,7 +232,10 @@ const themeLabel = (mode) => m.theme_label({ mode });
       showMode();
     </script>
     <script>
-      // A button with `data-copy` puts that text on the clipboard and says so for a moment.
+      // A button with `data-copy` puts that text on the clipboard and says so for a moment. A browser can refuse that, and
+      // then a box shows the text, selected, to copy by hand.
+      const status = document.querySelector('#copy-status');
+
       document.addEventListener('click', async (event) => {
         const button = event.target.closest('button[data-copy]');
 
@@ -239,20 +243,29 @@ const themeLabel = (mode) => m.theme_label({ mode });
           return;
         }
 
-        await navigator.clipboard.writeText(button.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+        } catch {
+          status.textContent = status.dataset.failed;
+          window.prompt(status.dataset.failed, button.dataset.copy);
+
+          return;
+        }
 
         const label = button.querySelector('.copy-label');
 
+        status.textContent = status.dataset.copied;
         button.dataset.copied = '';
 
         if (label) {
           label.dataset.text ??= label.textContent;
-          label.textContent = button.dataset.copiedLabel;
+          label.textContent = status.dataset.copied;
         }
 
         clearTimeout(button.copyTimer);
         button.copyTimer = setTimeout(() => {
           delete button.dataset.copied;
+          status.textContent = '';
 
           if (label) {
             label.textContent = label.dataset.text;

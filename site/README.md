@@ -8,7 +8,7 @@ It is a static Astro site. It reads `../data/` and `../dist/` at build time and 
 ```sh
 npm install        # install dependencies
 npm run dev        # dev server
-npm run build      # static output in dist/, then a check of the pages
+npm run build      # static output in dist/ with licenses.txt, then a check of the pages
 npm run preview    # serve the build
 npm test           # tests of the site's code and of the data scripts
 npm run test:e2e   # browser tests of the built site
@@ -20,6 +20,10 @@ Node.js 24 is pinned in `.node-version`. The data comes from the scripts in [`..
 the [main README](../README.md#country-data).
 
 `src/styles/global.css` is the same file as in the sister sites (fx, wilayah-id, saham-id). Change it in all of them.
+
+`/licenses.txt` has the notices of what the site gives to a visitor. Vite lists the packages of the browser code, and
+[`scripts/notices.js`](scripts/notices.js) adds the data, the fonts, the icons and the rest. Add a new one of those
+there.
 
 ## Deploy with Cloudflare Workers Builds
 

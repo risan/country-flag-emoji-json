@@ -1,4 +1,18 @@
+import { readFileSync } from 'node:fs';
 import { test as base, expect } from '@playwright/test';
+
+const read = (file) => JSON.parse(readFileSync(new URL(`../../data/${file}`, import.meta.url), 'utf8'));
+const collator = new Intl.Collator('en');
+
+// The data changes every week, so the tests take the values that they expect from the files that the site is built from.
+export const countries = read('countries.json');
+export const populationYears = read('sources/population.json').records;
+export const places = countries.filter((country) => country.status !== 'other');
+export const country = (code) => countries.find((candidate) => candidate.code === code);
+export const byName = (list) => list.toSorted((a, b) => collator.compare(a.name.en, b.name.en));
+export const largest = (list, value) => list.toSorted((a, b) => (value(b) ?? -1) - (value(a) ?? -1))[0];
+export const capitalsOf = ({ capital, capitals }) =>
+  capitals.length ? capitals.map(({ name }) => name.en) : [capital].filter(Boolean);
 
 export const test = base.extend({
   // Tests never reach another host, such as the statistics or the error tracker, and fail on an error in the page.

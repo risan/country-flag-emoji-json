@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { SOURCE_FILES } from '../../../lib/data.js';
 import { formatDate } from '../../../lib/format.js';
-import { localeOfPath, localePaths } from '../../../lib/i18n.js';
+import { anchor, localeOfPath, localePaths } from '../../../lib/i18n.js';
 import { SOURCES } from '../../../lib/sources.js';
 import * as m from '../../../paraglide/messages.js';
 
@@ -56,6 +56,9 @@ const USES = {
 
     <h2>{m.sources_leaders_title()}</h2>
     <p class="prose">{m.sources_leaders()}</p>
+
+    <h2 id="notices">{m.sources_notices_title()}</h2>
+    <p class="prose"><Fragment set:html={m.sources_notices({ file: anchor('/licenses.txt', 'licenses.txt') })} /></p>
   </div>
 </Base>
 

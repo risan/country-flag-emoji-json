@@ -22,6 +22,11 @@ const indonesianNotFoundPage = {
 // Astro does not translate newer JavaScript and CSS for browsers. Without this, every rule for a phone screen has a form
 // that iPhones only read since iOS 16.4. The iPhone 7 and older ones stop at iOS 15.
 const OLDER_PHONES = ['ios15.4', 'chrome100'];
+// The packages in the code of the browser, with their licences, for the notices file (scripts/notices.js).
+const bundledLicenses = {
+  name: 'bundled-licenses',
+  configEnvironment: (name) => (name === 'client' ? { build: { license: { fileName: '.vite/licenses.json' } } } : null),
+};
 const olderPhones = {
   name: 'older-phones',
   enforce: 'post',
@@ -38,6 +43,7 @@ export default defineConfig({
   vite: {
     plugins: [
       olderPhones,
+      bundledLicenses,
       tailwindcss(),
       paraglideVitePlugin({
         project: './project.inlang',

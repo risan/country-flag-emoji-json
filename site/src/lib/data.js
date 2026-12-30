@@ -38,4 +38,6 @@ export const byCode = new Map(countries.map((country) => [country.code, country]
 
 export const flagFile = (code) => path.join(ROOT, 'dist/images', `${code}.svg`);
 
+export const unicodeLicense = path.join(ROOT, 'data/UNICODE-LICENSE.txt');
+
 export const packageVersion = readJson('package.json').version;

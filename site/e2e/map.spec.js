@@ -1,4 +1,4 @@
-import { PHONE, expect, overflow, test } from './fixtures.js';
+import { PHONE, country, expect, largest, overflow, places, test } from './fixtures.js';
 
 const list = (page) => page.locator('#list li');
 // Indonesia is made of islands, so the middle of its box is sea. This is a point on Borneo.
@@ -37,25 +37,40 @@ test('pointing at a country shows its numbers, and a click opens it', async ({ p
   await page.mouse.move(point.x, point.y);
   await expect(page.locator('#tip')).toBeVisible();
   await expect(page.locator('#tip .tip-name')).toHaveText('Indonesia');
-  await expect(page.locator('#tip [data-tip="area"] dd')).toHaveText('1,919,440');
+  await expect(page.locator('#tip [data-tip="area"] dd')).toHaveText(
+    new Intl.NumberFormat('en').format(country('ID').area),
+  );
   await page.mouse.click(point.x, point.y);
   await expect(page).toHaveURL('/country/id/');
 });
 
+test('a far part of a country has its own name and page', async ({ page }) => {
+  await openMap(page);
+
+  const point = await pointOn(page, 'SJ');
+
+  await page.mouse.move(point.x, point.y);
+  await expect(page.locator('#tip .tip-name')).toHaveText(country('SJ').name.en);
+  await page.mouse.click(point.x, point.y);
+  await expect(page).toHaveURL('/country/sj/');
+});
+
 test('the buttons change what the colours and the list mean', async ({ page }) => {
   await openMap(page);
-  await expect(list(page)).toHaveCount(250);
+  await expect(list(page)).toHaveCount(places.length);
   await page.getByRole('button', { name: 'Population' }).click();
   await expect(page).toHaveURL('/map/?by=population');
-  await expect(list(page).first()).toContainText('India');
+  await expect(list(page).first()).toContainText(largest(places, (item) => item.population?.value).name.en);
   await expect(page.locator('[data-legend="population"]')).toBeVisible();
   await expect(page.locator('[data-legend="density"]')).toBeHidden();
   await expect(page.locator('#world path[data-code="IN"]')).toHaveClass('land c5');
 
+  const widest = largest(places, (item) => item.area);
+
   await openMap(page, '/map/?by=area');
-  await expect(list(page).first()).toContainText('Russia');
+  await expect(list(page).first()).toContainText(widest.name.en);
   await list(page).first().locator('a').click();
-  await expect(page).toHaveURL('/country/ru/');
+  await expect(page).toHaveURL(`/country/${widest.code.toLowerCase()}/`);
 });
 
 test('the map zooms and resets, and a small island has a dot of the same size', async ({ page }) => {
@@ -88,6 +103,17 @@ test.describe('with a finger', () => {
     await expect(page.locator('#tip .tip-name')).toHaveText('Australia');
     await expect(page.locator('#tip .tip-open')).toBeVisible();
     await expect(page).toHaveURL('/map/');
+
+    // The box covers neither the legend nor the list, and can be closed.
+    const tip = await page.locator('#tip').boundingBox();
+
+    for (const below of [page.locator('[data-legend="density"]'), list(page).first()]) {
+      expect((await below.boundingBox()).y).toBeGreaterThanOrEqual(tip.y + tip.height);
+    }
+
+    await page.locator('#tip .tip-close').tap();
+    await expect(page.locator('#tip')).toBeHidden();
+    await page.touchscreen.tap(point.x, point.y);
     await page.touchscreen.tap(point.x, point.y);
     await expect(page).toHaveURL('/country/au/');
   });

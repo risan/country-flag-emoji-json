@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { PHONE, expect, overflow, test } from './fixtures.js';
+import { PHONE, byName, capitalsOf, country, expect, largest, overflow, places, test } from './fixtures.js';
 
 const rows = (page) => page.locator('.tbl tbody tr');
 const names = (page) => page.locator('tbody .item-line a');
@@ -11,10 +11,12 @@ async function choose(page, select, option) {
 
 test('the table lists every country and territory, with its facts', async ({ page, open }) => {
   await open();
-  await expect(page.locator('#count')).toHaveText('250 rows');
-  await expect(page.locator('.intro-stats')).toContainText('250 countries and territories');
-  await expect(names(page).first()).toHaveText('Afghanistan');
-  await expect(rows(page).first()).toContainText('Kabul');
+  const [first] = byName(places);
+
+  await expect(page.locator('#count')).toHaveText(`${places.length} rows`);
+  await expect(page.locator('.intro-stats')).toContainText(`${places.length} countries and territories`);
+  await expect(names(page).first()).toHaveText(first.name.en);
+  await expect(rows(page).first()).toContainText(capitalsOf(first)[0]);
   await expect(rows(page).first().locator('td:not(.c-main) .sparkline-chart')).toBeVisible();
 });
 
@@ -32,7 +34,7 @@ test('the search finds both languages, codes, capitals and currencies', async ({
   for (const [query, expected] of [
     ['jerman', 'Germany'],
     ['idn', 'Indonesia'],
-    ['wellington', 'New Zealand'],
+    [capitalsOf(country('NZ'))[0].toLowerCase(), 'New Zealand'],
     ['yen', 'Japan'],
   ]) {
     await search.fill(query);
@@ -43,19 +45,23 @@ test('the search finds both languages, codes, capitals and currencies', async ({
 });
 
 test('the filters and the sorting work, and a shared link restores them', async ({ page, open }) => {
+  const territories = places.filter(({ status, continent }) => status === 'territory' && continent === 'NA');
+  const members = places.filter(({ status }) => status === 'member');
+  const population = (item) => item.population?.value;
+
   await open();
   await page.locator('.toolbar .seg button', { hasText: 'Territories' }).click();
   await choose(page, '#continent', 'North America');
-  await expect(names(page).first()).toHaveText('Anguilla');
+  await expect(names(page).first()).toHaveText(byName(territories)[0].name.en);
   await page.locator('.tbl th .sort', { hasText: 'Population' }).click();
-  await expect(names(page).first()).toHaveText('Puerto Rico');
+  await expect(names(page).first()).toHaveText(largest(territories, population).name.en);
   await expect(page).toHaveURL('/?status=territory&continent=NA&sort=population&direction=desc');
 
   await expect(page.locator('#continent')).toHaveText('North America');
 
   await open('/?status=member&sort=population&direction=desc&size=10');
   await expect(rows(page)).toHaveCount(10);
-  await expect(names(page).first()).toHaveText('India');
+  await expect(names(page).first()).toHaveText(largest(members, population).name.en);
   await expect(page.locator('th[aria-sort="descending"]')).toContainText('Population', { ignoreCase: true });
 });
 
@@ -73,7 +79,11 @@ test('a hidden column stays hidden, and the CSV has the shown rows and columns',
   const lines = (await readFile(await (await waiting).path(), 'utf8')).trim().split('\n');
 
   expect(lines[0]).toBe('code,name,status,population,population_year,area_km2,density_per_km2,currency,continent');
-  expect(lines[1]).toMatch(/^ID,Indonesia,member,\d+,20\d\d,1919440,[\d.]+,IDR,AS$/);
+  const { population, area } = country('ID');
+  const start = `ID,Indonesia,member,${population.value},${population.year},${area},`;
+
+  expect(lines[1].startsWith(start)).toBe(true);
+  expect(lines[1]).toMatch(/,[\d.]+,IDR,AS$/);
   expect(lines).toHaveLength(2);
 
   await open('/?q=indonesia');
@@ -122,8 +132,37 @@ test('a phone shows cards and a tab bar, sorts by a select, and nothing is wider
     expect(await overflow(page)).toBe(0);
   }
 
+  const widest = largest(places, (item) => item.area).name.en;
+
   await choose(page, '#sort-select', 'Area km²');
-  await expect(names(page).first()).toHaveText('Russia');
+  await expect(names(page).first()).toHaveText(widest);
   await page.locator('.sort-picker .icon-btn').click();
-  await expect(names(page).first()).not.toHaveText('Russia');
+  await expect(names(page).first()).not.toHaveText(widest);
+});
+
+test('a column that was hidden on a wide screen is still in the CSV of a phone', async ({ page, open }) => {
+  await open('/?q=indonesia');
+  await page.locator('#columns-btn').click();
+  await page.locator('.columns-pop').getByLabel('Population', { exact: true }).click();
+  await open('/?q=indonesia', PHONE);
+  await expect(page.locator('.card-main b').first()).toBeVisible();
+
+  const waiting = page.waitForEvent('download');
+
+  await page.locator('#export').click();
+
+  const [header] = (await readFile(await (await waiting).path(), 'utf8')).split('\n');
+
+  expect(header).toBe('code,name,status,capital,population,population_year,area_km2,currency');
+});
+
+test('the table and the country page name the same capital', async ({ page, open }) => {
+  // GeoNames still has an old name for this one.
+  const { code, name } = country('KZ');
+  const [capital] = capitalsOf(country('KZ'));
+
+  await open(`/?q=${name.en}`);
+  await expect(rows(page).first()).toContainText(capital);
+  await page.goto(`/country/${code.toLowerCase()}/`);
+  await expect(page.locator('.kv').first()).toContainText(capital);
 });

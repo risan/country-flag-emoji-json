@@ -7,7 +7,7 @@ import { formatArea, formatDate, formatDensity, formatNumber } from '../../../li
 import fxCodes from '../../../lib/fx-codes.json';
 import { countryHref, localeOfPath, localePaths } from '../../../lib/i18n.js';
 import { icon } from '../../../lib/icons.js';
-import { continentLabels, currencyName, languageNames, statusLabels } from '../../../lib/labels.js';
+import { capitalsOf, continentLabels, currencyName, languageNames, statusLabels } from '../../../lib/labels.js';
 import { leaderRows } from '../../../lib/leaders.js';
 import * as m from '../../../paraglide/messages.js';
 
@@ -17,7 +17,9 @@ const locale = localeOfPath(Astro.url.pathname);
 const country = byCode.get(Astro.params.code.toUpperCase());
 const name = country.name[locale];
 const years = populationOf(country.code);
-const hasYears = Object.keys(years).length > 1;
+const yearList = Object.keys(years).map(Number);
+const hasYears = yearList.length > 1;
+const chartTitle = hasYears ? m.chart_title({ year: String(yearList[0]) }) : m.fact_population();
 const currency = country.currency?.code;
 const fxHref = currency && fxCodes.includes(currency)
   ? `https://fx.datatins.com${locale === 'id' ? '/id' : ''}/currency/${currency.toLowerCase()}/`
@@ -29,14 +31,7 @@ const neighbours = country.neighbours
   .map((code) => byCode.get(code))
   .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale));
 const svgUrl = new URL(`/flags/${country.code}.svg`, Astro.site).href;
-const capitals = country.capitals.length
-  ? country.capitals.map((capital) => ({
-      name: capital.name[locale],
-      roles: capital.roles.map((role) => role[locale]).join(', '),
-    }))
-  : country.capital
-    ? [{ name: country.capital, roles: '' }]
-    : [];
+const capitals = capitalsOf(country, locale);
 const population = country.population;
 ---
 
@@ -75,7 +70,7 @@ const population = country.population;
         <dd>
           {capitals.length === 0 && '–'}
           {capitals.map((capital) => (
-            <div>{capital.name} {capital.roles && <span class="muted">({capital.roles})</span>}</div>
+            <div>{capital.name} {capital.roles.length > 0 && <span class="muted">({capital.roles.join(', ')})</span>}</div>
           ))}
         </dd>
         <dt>{m.fact_population()}</dt>
@@ -134,13 +129,32 @@ const population = country.population;
       <Locator country={country} label={m.locator_label({ name })} />
       <section class="chart-panel">
         <div class="section-title">
-          <h2>{m.chart_title()}</h2>
+          <h2>{chartTitle}</h2>
           <button type="button" class="btn btn-sm zoom-reset" id="zoom-reset" hidden>{m.chart_zoom_reset()}</button>
         </div>
         {hasYears ? (
           <>
-            <div class="chart" id="chart" role="img" aria-label={`${m.chart_title()}: ${name}`}></div>
-            <p class="muted small">{m.chart_note()}</p>
+            <div class="chart" id="chart" role="img" aria-label={`${chartTitle}: ${name}`}></div>
+            <p class="muted small">{m.chart_note()} <span class="drag-hint">{m.chart_drag()}</span></p>
+            <details class="all-years">
+              <summary>{m.chart_all_years()}</summary>
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th scope="col">{m.col_year()}</th>
+                    <th scope="col" class="num">{m.fact_population()}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {yearList.toReversed().map((year) => (
+                    <tr>
+                      <th scope="row">{year}</th>
+                      <td class="num">{formatNumber(years[year], locale)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
           </>
         ) : (
           <p class="muted small">{m.chart_none()}</p>
@@ -153,7 +167,7 @@ const population = country.population;
     <script
       type="application/json"
       id="chart-data"
-      set:html={JSON.stringify({ locale, years: Object.keys(years).map(Number), values: Object.values(years) })}
+      set:html={JSON.stringify({ locale, years: yearList, values: Object.values(years) })}
     />
   )}
 </Base>
@@ -202,9 +216,31 @@ const population = country.population;
     gap: var(--section-gap);
   }
 
+  /* The chart has a width in pixels, which must not keep its column wide when the window shrinks. */
   .side {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--section-gap);
+  }
+
+  .chart-panel {
+    min-width: 0;
+  }
+
+  .all-years summary {
+    cursor: pointer;
+    font-size: var(--fs-sm);
+  }
+
+  .all-years .tbl {
+    margin-top: var(--s-3);
+  }
+
+  /* Only a mouse can drag over the chart to zoom. */
+  @media not all and (hover: hover) and (pointer: fine) {
+    .drag-hint {
+      display: none;
+    }
   }
 
   .chart-panel .section-title {
