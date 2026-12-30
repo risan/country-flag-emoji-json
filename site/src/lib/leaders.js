@@ -1,9 +1,7 @@
-// The rows of the leaders on a country page. One person, or the same people, in both offices make one row. An office
-// without a proven holder keeps its row, and the page says so.
+// The rows of the leaders on a country page. Two offices make one row only when they have the same people since the same
+// dates. An office without a proven holder keeps its row, and the page says so.
 export function leaderRows({ headOfState, headOfGovernment }) {
-  const ids = (holders) => holders.map((holder) => holder.id).join();
-
-  if (headOfState.length && ids(headOfState) === ids(headOfGovernment)) {
+  if (headOfState.length && JSON.stringify(headOfState) === JSON.stringify(headOfGovernment)) {
     return [{ office: 'both', holders: headOfState }];
   }
 

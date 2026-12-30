@@ -2,10 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Explorer from '../../components/Explorer.vue';
 import '../../styles/grid.css';
-import { places, populationOf } from '../../lib/data.js';
+import { countries, places, populationOf } from '../../lib/data.js';
 import { formatCompact, formatNumber } from '../../lib/format.js';
 import { countryHref, localeOfPath, localePaths, localizeHref } from '../../lib/i18n.js';
-import { capitalName, continentLabels, currencyName, statusLabels } from '../../lib/labels.js';
+import { capitalsOf, continentLabels, currencyName, statusLabels } from '../../lib/labels.js';
 import { trendOf } from '../../lib/metrics.js';
 import { SOURCES } from '../../lib/sources.js';
 import * as m from '../../paraglide/messages.js';
@@ -33,7 +33,7 @@ const listed = places
       ].filter(Boolean),
       status: country.status,
       continent: country.continent,
-      capital: capitalName(country, locale),
+      capital: capitalsOf(country, locale).map((capital) => capital.name).join(', ') || null,
       population: country.population?.value ?? null,
       year: country.population?.year ?? null,
       trend: trendOf(populationOf(country.code)),
@@ -44,6 +44,14 @@ const listed = places
     };
   })
   .sort((a, b) => collator.compare(a.name, b.name));
+
+// Before the site had country pages, a link such as /#GB-SCT opened a flag on this page.
+const flagLinks = Object.fromEntries(
+  countries.map(({ code, status }) => [
+    code,
+    status === 'other' ? `${localizeHref('/flags/', locale)}#${code}` : countryHref(code, locale),
+  ]),
+);
 
 const bold = (text) => `<b>${text}</b>`;
 const people = places.reduce((total, country) => total + (country.population?.value ?? 0), 0);
@@ -116,6 +124,13 @@ const labels = {
 ---
 
 <Base title={m.home_page_title()} section="countries">
+  <script is:inline define:vars={{ flagLinks }}>
+    const flagLink = flagLinks[location.hash.slice(1).toUpperCase()];
+
+    if (flagLink) {
+      location.replace(flagLink);
+    }
+  </script>
   <div class="intro grid-intro">
     <h1 class="page-title">{m.home_title()}</h1>
     <p class="lede">{m.home_lede()}</p>

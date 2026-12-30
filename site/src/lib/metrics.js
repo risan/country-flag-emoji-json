@@ -13,8 +13,9 @@ export function change10y(years = {}) {
 // Every 5th year and the latest one: enough for the shape of a small line, and a fraction of the size.
 export function trendOf(years = {}) {
   const entries = Object.entries(years);
+  const picked = entries.filter(([year], index) => index === 0 || year % 5 === 0 || index === entries.length - 1);
 
-  return entries.filter(([year], index) => year % 5 === 0 || index === entries.length - 1).map(([, value]) => value);
+  return { years: picked.map(([year]) => Number(year)), values: picked.map(([, value]) => value) };
 }
 
 // The lower limit of each class but the first. The change also has classes for a loss.

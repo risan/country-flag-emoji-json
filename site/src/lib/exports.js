@@ -20,7 +20,8 @@ const CSV_FIELDS = {
   population_source: (country) => country.population?.source,
   currency: (country) => country.currency?.code,
   top_level_domain: (country) => country.topLevelDomain,
-  calling_codes: (country) => list(country.callingCodes),
+  // Without the plus, which a spreadsheet reads as the start of a formula.
+  calling_codes: (country) => list(country.callingCodes.map((code) => code.slice(1))),
   languages: (country) => list(country.languages),
   neighbours: (country) => list(country.neighbours),
   head_of_state: (country) => country.headOfState.map((holder) => holder.name.en).join('; '),

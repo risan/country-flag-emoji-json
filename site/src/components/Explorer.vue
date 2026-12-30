@@ -10,7 +10,7 @@ import SegFilter from './SegFilter.vue';
 import SortButton from './SortButton.vue';
 import SortPicker from './SortPicker.vue';
 import Sparkline from './Sparkline.vue';
-import { OPTIONAL_COLUMNS, columnsForWidth, countriesToCsv, parseColumns } from '../lib/columns.js';
+import { OPTIONAL_COLUMNS, columnsForWidth, countriesToCsv, exportColumns, parseColumns } from '../lib/columns.js';
 import { formatArea, formatCompact, formatDensity, formatNumber, tightenSeparators } from '../lib/format.js';
 import { intlLocale } from '../lib/i18n.js';
 import { icon } from '../lib/icons.js';
@@ -165,7 +165,8 @@ function followWidth() {
 
 function exportCsv() {
   const list = table.getPrePaginationRowModel().rows.map((row) => row.original);
-  const file = new Blob([countriesToCsv(list, shownColumns.value)], { type: 'text/csv;charset=utf-8' });
+  const csv = countriesToCsv(list, exportColumns(width.value, shownColumns.value));
+  const file = new Blob([csv], { type: 'text/csv;charset=utf-8' });
   const link = document.createElement('a');
 
   link.href = URL.createObjectURL(file);
@@ -192,8 +193,8 @@ const rows = computed(() =>
     compactPopulation: figure(country.population, formatCompact),
     area: figure(country.area, formatArea),
     density: figure(country.density, formatDensity),
-    trendLabel: country.trend.length
-      ? fill(labels.trend, { name: country.name, start: 1960, end: country.year })
+    trendLabel: country.trend.values.length
+      ? fill(labels.trend, { name: country.name, start: country.trend.years[0], end: country.year })
       : labels.trendUnavailable,
   })),
 );
@@ -407,7 +408,12 @@ onUnmounted(() => {
                 v-html="row.population"
               ></td>
               <td v-if="isShown('trend')" :class="{ 'medium-only': !mounted }">
-                <Sparkline :series="row.country.trend" :label="row.trendLabel" :title="row.trendLabel" />
+                <Sparkline
+                  :series="row.country.trend.values"
+                  :positions="row.country.trend.years"
+                  :label="row.trendLabel"
+                  :title="row.trendLabel"
+                />
               </td>
               <td v-if="isShown('area')" :class="['num', { 'is-sorted': isSorted('area') }]" v-html="row.area"></td>
               <td

@@ -24,8 +24,9 @@ defineProps({
   <div class="card-main">
     <b v-html="row.compactPopulation"></b>
     <Sparkline
-      v-if="row.country.trend.length"
-      :series="row.country.trend"
+      v-if="row.country.trend.values.length"
+      :series="row.country.trend.values"
+      :positions="row.country.trend.years"
       :label="row.trendLabel"
       :width="64"
       :height="18"

@@ -66,10 +66,7 @@ export function checkNothingLost(label, before, after, fields) {
   for (const field of fields ?? new Set(Object.values(before).flatMap(Object.keys))) {
     const emptied = codes.filter((code) => !isEmpty(before[code][field]) && isEmpty(after[code][field]));
 
-    check(
-      emptied.length <= MAX_EMPTIED,
-      `${label}: ${emptied.join(', ')} would lose "${field}". The old file stays.`,
-    );
+    check(emptied.length <= MAX_EMPTIED, `${label}: ${emptied.join(', ')} would lose "${field}". The old file stays.`);
   }
 }
 

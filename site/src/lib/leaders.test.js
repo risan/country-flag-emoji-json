@@ -23,3 +23,13 @@ test('both offices have a row, also the one without a holder', () => {
   );
   assert.deepEqual(offices({ headOfState: [], headOfGovernment: [] }), ['state', 'government']);
 });
+
+test('one person who took the two offices on different dates gets two rows', () => {
+  const since = (date) => [{ id: 'Q1', since: date }];
+
+  assert.deepEqual(offices({ headOfState: since('2016'), headOfGovernment: since('2016-05-26') }), [
+    'state',
+    'government',
+  ]);
+  assert.deepEqual(offices({ headOfState: since('2016'), headOfGovernment: since('2016') }), ['both']);
+});

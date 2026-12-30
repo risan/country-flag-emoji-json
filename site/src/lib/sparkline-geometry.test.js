@@ -38,3 +38,7 @@ test('the first known value is the level that the others are compared with', () 
   assert.equal(sparklineGeometry([null, 1, 3, 2]).start.y, 21);
   assert.equal(sparklineGeometry([3, 1]).start.y, 3);
 });
+
+test('values with years are placed by their year', () => {
+  assert.equal(sparklineGeometry([1, 2, 3], 96, 24, 3, [1990, 2015, 2020]).path, 'M3,21L78,12L93,3');
+});

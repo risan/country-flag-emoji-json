@@ -30,9 +30,11 @@ export function languageNames(codes, locale) {
   return [...new Set(codes.map((code) => names.of(code.split('-')[0])).filter(Boolean))];
 }
 
-// GeoNames gives one capital in English. Its name in another language comes from the same capital on Wikidata.
-export function capitalName(country, locale) {
-  const match = country.capitals.find((capital) => capital.name.en === country.capital);
+// The capitals that a page shows: the ones that Wikidata has today, else the one of GeoNames, which is English only.
+export function capitalsOf({ capital, capitals }, locale) {
+  if (capitals.length) {
+    return capitals.map(({ name, roles }) => ({ name: name[locale], roles: roles.map((role) => role[locale]) }));
+  }
 
-  return match ? match.name[locale] : country.capital;
+  return capital ? [{ name: capital, roles: [] }] : [];
 }

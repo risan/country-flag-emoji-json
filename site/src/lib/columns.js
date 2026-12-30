@@ -9,6 +9,11 @@ export const OPTIONAL_COLUMNS = Object.keys(OPTIONAL);
 
 export const columnsForWidth = (width) => OPTIONAL_COLUMNS.filter((id) => width < CARD_WIDTH || width >= OPTIONAL[id]);
 
+// What a card shows. The column chooser is not on a phone, so a choice made on a wider screen does not count there.
+const CARD_COLUMNS = ['capital', 'population', 'area', 'currency'];
+
+export const exportColumns = (width, shown) => (width < CARD_WIDTH ? CARD_COLUMNS : shown);
+
 // The columns that the reader chose before, or null for the ones that fit the screen.
 export function parseColumns(text) {
   try {

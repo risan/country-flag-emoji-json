@@ -7,6 +7,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  positions: {
+    type: Array,
+    default: undefined,
+  },
   label: {
     type: String,
     required: true,
@@ -31,7 +35,7 @@ const colors = {
   flat: 'var(--muted)',
 };
 
-const geometry = computed(() => sparklineGeometry(props.series, props.width, props.height));
+const geometry = computed(() => sparklineGeometry(props.series, props.width, props.height, 3, props.positions));
 </script>
 
 <template>

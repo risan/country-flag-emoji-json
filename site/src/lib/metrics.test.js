@@ -16,12 +16,13 @@ test('the change compares the latest year with the one 10 years before', () => {
   assert.equal(change10y(undefined), null);
 });
 
-test('the small line has every 5th year and the latest one', () => {
+test('the small line has the first year, every 5th one and the latest one, each with its year', () => {
   const trend = trendOf(years);
 
-  assert.equal(trend.length, 14);
-  assert.equal(trend[0], 100);
-  assert.equal(trend.at(-1), 165);
+  assert.equal(trend.years.length, 14);
+  assert.deepEqual(trend.years.slice(0, 2), [1960, 1965]);
+  assert.deepEqual([trend.years.at(-1), trend.values.at(-1)], [2025, 165]);
+  assert.deepEqual(trendOf({ 1992: 1, 1995: 2 }).years, [1992, 1995]);
 });
 
 test('a value falls in its class of the map', () => {

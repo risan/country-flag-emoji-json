@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { columnsForWidth, countriesToCsv, parseColumns } from './columns.js';
+import { columnsForWidth, countriesToCsv, exportColumns, parseColumns } from './columns.js';
 
 test('a narrow table shows fewer columns, and a card all of them', () => {
   assert.deepEqual(columnsForWidth(800), ['capital', 'population', 'area']);
@@ -28,4 +28,15 @@ test('the CSV has the shown columns, quotes a comma and leaves a missing value e
     countriesToCsv([country], ['capital', 'trend', 'area']),
     'code,name,status,capital,area_km2\nBO,"Bolivia, Plurinational State",member,Sucre,\n',
   );
+});
+
+test('on a phone the CSV has what the cards show, whatever was chosen on a wider screen', () => {
+  assert.deepEqual(exportColumns(390, ['continent']), ['capital', 'population', 'area', 'currency']);
+  assert.deepEqual(exportColumns(1440, ['continent']), ['continent']);
+});
+
+test('the table CSV keeps a formula as text', () => {
+  const csv = countriesToCsv([{ code: 'XX', name: '=1+1', status: 'member', capital: '@x' }], ['capital']);
+
+  assert.equal(csv, "code,name,status,capital\nXX,'=1+1,member,'@x\n");
 });
