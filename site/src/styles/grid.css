@@ -1,0 +1,553 @@
+/* The grid of the sister sites (saham-id, reksadana-id, fx), without what only they use. */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source "../components";
+.grid-explorer .table-scroll,
+.columns-pop,
+.grid-select__viewport {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 58%, transparent) transparent;
+}
+.combo-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.combo-anchor .lens,
+.combo-anchor button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  color: var(--muted);
+}
+.combo-anchor .lens {
+  left: 10px;
+  pointer-events: none;
+}
+.combo-anchor .combo-search {
+  height: 36px;
+  width: 100%;
+  padding: 0 60px 0 32px;
+}
+.combo-anchor button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  right: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-1);
+}
+.combo-anchor .combo-clear {
+  right: 30px;
+}
+/* A search field has the key that focuses it where a picker has its arrow. */
+.combo-anchor kbd {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+.combo-search:focus ~ kbd,
+.combo-clear ~ kbd {
+  display: none;
+}
+.combo-anchor:has(kbd) .combo-clear {
+  right: 5px;
+}
+.combo-anchor button:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+/* The top of the grid: the search, a line of facts, and the strip. */
+.grid-explorer {
+  font-size: var(--fs-sm);
+}
+.grid-body {
+  scroll-margin-top: var(--header-h);
+}
+.intro.grid-intro {
+  margin-bottom: var(--s-3);
+}
+.grid-intro .page-title {
+  font-size: var(--fs-2xl);
+}
+.intro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-bottom: var(--s-4);
+}
+.intro-bar .search {
+  flex: 0 1 480px;
+  min-width: 240px;
+}
+.intro-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 0 auto;
+  color: var(--ink-2);
+}
+.intro-stats > * + *::before {
+  content: '·';
+  margin: 0 var(--s-3);
+  color: var(--faint);
+  font-weight: var(--fw-body);
+}
+.intro-stats b {
+  color: var(--ink);
+  font-weight: var(--fw-strong);
+}
+.intro-stats a {
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--fw-label);
+}
+.intro-stats a .icon {
+  margin-right: var(--s-2);
+}
+/* The toolbar sticks under the page header, and the head of the table sticks under the toolbar. */
+.grid-explorer .toolbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid transparent;
+  background: var(--paper);
+}
+.grid-explorer .toolbar[data-stuck='true'] {
+  border-bottom-color: var(--rule);
+}
+.grid-explorer .seg {
+  position: relative;
+}
+.result-count {
+  min-width: 64px;
+  font-weight: var(--fw-strong);
+  white-space: nowrap;
+}
+.quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.chip .icon {
+  color: var(--muted);
+}
+.chip[aria-pressed='true'] .icon {
+  color: inherit;
+}
+.toolbar-actions {
+  display: flex;
+  gap: var(--s-3);
+  margin-left: auto;
+}
+.toolbar-actions span {
+  display: flex;
+}
+.columns-pop {
+  z-index: 100;
+  overflow-y: auto;
+  width: min(680px, calc(100vw - 20px));
+  max-width: none;
+  max-height: min(460px, var(--reka-popover-content-available-height));
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-2);
+  padding: 5px;
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-pop);
+}
+.columns-pop label {
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: var(--r-1);
+}
+.columns-pop label:hover {
+  background: var(--panel);
+}
+.grid-explorer .table-scroll {
+  overflow: clip;
+}
+/* Before iOS 16 there is no clip, and a frame that scrolls would keep the head of the table in it. The cards of a phone
+   have no head, and there the frame must hold long names. */
+@supports not (overflow: clip) {
+  @media (min-width: 720px) {
+    .grid-explorer .table-scroll:not([data-wide='true']) {
+      overflow: visible;
+    }
+  }
+}
+/* A table that is wider than the page scrolls in its own frame, and its head sticks to the frame. */
+.grid-explorer .table-scroll[data-wide='true'] {
+  overflow: auto;
+  max-height: calc(100dvh - var(--header-h) - var(--toolbar-h, 0px) - var(--s-3));
+  overscroll-behavior-x: contain;
+}
+.grid-explorer .tbl {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.grid-explorer .tbl td,
+.grid-explorer .tbl th {
+  padding-inline: var(--s-4);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.grid-explorer .tbl td {
+  padding-block: 6px;
+}
+.grid-explorer .tbl thead th {
+  position: sticky;
+  top: calc(var(--header-h) + var(--toolbar-h, 0px));
+  z-index: 2;
+}
+.grid-explorer [data-wide='true'] .tbl thead th {
+  top: var(--head-offset, 0px);
+}
+.grid-explorer .tbl td.num {
+  font-variant-numeric: tabular-nums;
+}
+/* A second, smaller line under a figure. */
+.grid-explorer .tbl td .sub {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-body);
+}
+.sort-pair-group {
+  display: flex;
+  gap: var(--s-4);
+}
+.grid-explorer .tbl td.is-sorted {
+  font-weight: var(--fw-strong);
+}
+.grid-explorer .tbl tbody tr[data-href] {
+  cursor: pointer;
+}
+.grid-explorer .tbl tbody tr:hover {
+  background: var(--panel);
+}
+.grid-explorer .tbl td.empty {
+  height: 160px;
+  color: var(--ink-2);
+  text-align: center;
+  white-space: normal;
+}
+.empty .btn {
+  margin-left: var(--s-3);
+}
+/* The first column: a tile, a name, and a line below it. */
+.grid-explorer .tbl .c-main {
+  width: 100%;
+  min-width: 240px;
+}
+.grid-explorer [data-wide='true'] .tbl .c-main {
+  box-shadow: 1px 0 0 var(--rule);
+}
+.item-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  /* A long name must not widen the table: the column gets the space that the figures leave. */
+  width: 0;
+  min-width: 100%;
+}
+.item-text,
+.item-line {
+  min-width: 0;
+}
+.item-line {
+  display: flex;
+  /* The tags go below a long name instead of over the figures. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-3);
+}
+.item-line a {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.84375rem;
+  font-weight: 550;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+.item-sub {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+.item-sub .mono {
+  font-size: var(--fs-2xs);
+}
+.item-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: var(--s-2);
+}
+.item-tags .tag {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-main,
+.card-line,
+.sort-picker {
+  display: none;
+}
+.sort-picker {
+  align-items: center;
+  gap: var(--s-2);
+}
+.sort-picker select {
+  max-width: 150px;
+}
+.grid-explorer .tbl .sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+.sort-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 12px;
+  color: color-mix(in srgb, var(--faint) 65%, var(--muted));
+}
+.sort-indicator svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sort-indicator .sort-pair {
+  stroke-width: 1;
+}
+.grid-explorer .tbl .sort[aria-pressed='true'],
+.grid-explorer .tbl .sort:hover {
+  color: var(--ink);
+}
+.sort[aria-pressed='true'] .sort-indicator {
+  color: var(--check);
+}
+.grid-explorer .pager {
+  margin: 12px 0;
+}
+.grid-explorer .pager .btn {
+  border-radius: 7px;
+}
+.grid-explorer .pager-count {
+  margin-right: auto;
+}
+.grid-explorer .pager .mono {
+  margin: 0 8px;
+}
+.grid-explorer .pager .btn:not(.grid-select__trigger) {
+  width: 32px;
+  font-size: 18px;
+  padding: 0;
+}
+@media (min-width: 720px) and (max-width: 899px) {
+  .grid-explorer .tbl td,
+  .grid-explorer .tbl th {
+    padding-inline: var(--s-3);
+  }
+  .grid-explorer .tbl .c-main {
+    min-width: 180px;
+  }
+}
+/* Phones: each row becomes a card in one panel, and a select above the list sorts it. */
+@media (max-width: 719px) {
+  .grid-intro .page-title {
+    font-size: 1.375rem;
+  }
+  .grid-intro .lede {
+    display: none;
+  }
+  .intro-bar .search {
+    flex-basis: 100%;
+  }
+  .combo-anchor kbd {
+    display: none;
+  }
+  .intro-stats {
+    margin-left: 0;
+    font-size: var(--fs-xs);
+  }
+  .grid-explorer .toolbar {
+    position: static;
+  }
+  .result-count {
+    order: 1;
+    min-width: 0;
+    margin-right: auto;
+  }
+  .sort-picker {
+    order: 2;
+    display: flex;
+  }
+  .toolbar-actions {
+    order: 3;
+    margin-left: 0;
+  }
+  .toolbar > .quick-filters {
+    order: 4;
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toolbar > .seg,
+  .toolbar > .toolbar-item {
+    order: 5;
+  }
+  .toolbar > .seg {
+    scrollbar-width: none;
+  }
+  .toolbar-actions .btn {
+    padding: 0 var(--s-3);
+  }
+  .grid-explorer .toolbar .btn-label,
+  .grid-explorer .toolbar .btn-columns {
+    display: none;
+  }
+  .grid-explorer .table-scroll[data-wide='true'] {
+    overflow: clip;
+    max-height: none;
+  }
+  .grid-explorer .tbl,
+  .grid-explorer .tbl tbody,
+  .grid-explorer .tbl tr {
+    display: block;
+  }
+  .grid-explorer .tbl thead {
+    display: none;
+  }
+  .grid-explorer .tbl tbody tr {
+    position: relative;
+    padding: var(--panel-pad) var(--panel-pad);
+    border-bottom: 1px solid var(--rule);
+  }
+  .grid-explorer .tbl tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .grid-explorer .tbl tbody td {
+    display: none;
+    padding: 0;
+    border: 0;
+  }
+  .grid-explorer .tbl tbody td.empty {
+    display: grid;
+    place-content: center;
+    gap: var(--s-3);
+  }
+  .grid-explorer .tbl tbody td.c-main {
+    position: static;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'tile text main'
+      '. line line';
+    gap: var(--s-2) var(--s-3);
+    min-width: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .item-cell {
+    display: contents;
+  }
+  .item-cell > :first-child {
+    grid-area: tile;
+  }
+  .item-text {
+    display: flex;
+    flex-direction: column;
+    grid-area: text;
+  }
+  .item-line {
+    display: contents;
+  }
+  .item-line a {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .item-tags {
+    flex-wrap: wrap;
+    align-self: flex-start;
+    margin-top: var(--s-2);
+  }
+  .card-main {
+    display: grid;
+    grid-area: main;
+    align-content: start;
+    justify-items: end;
+    gap: var(--s-2);
+  }
+  .card-main b {
+    font-size: var(--fs-md);
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .card-line {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: line;
+    gap: 0 var(--s-4);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+  .card-line b {
+    font-weight: var(--fw-strong);
+  }
+  .card-tags {
+    display: inline-flex;
+    gap: var(--s-2);
+  }
+  .grid-explorer .pager {
+    justify-content: center;
+  }
+}
+/* On the narrowest phones the count, the sort select and the buttons do not fit in one row. */
+@media (max-width: 379px) {
+  .toolbar-actions {
+    order: 2;
+  }
+  .sort-picker {
+    order: 3;
+    flex: 1 1 100%;
+  }
+  .sort-picker select {
+    flex: 1;
+    max-width: none;
+  }
+}

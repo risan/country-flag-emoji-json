@@ -1,0 +1,264 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource/fragment-mono/400.css';
+import '../styles/global.css';
+import '../styles/site.css';
+import mainFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import { dataDate } from '../lib/data.js';
+import { formatDate } from '../lib/format.js';
+import { LOCALES, localeOfPath, localizeHref, unlocalizedPath } from '../lib/i18n.js';
+import { icon } from '../lib/icons.js';
+import { SOURCES } from '../lib/sources.js';
+import * as m from '../paraglide/messages.js';
+
+const { title, description = m.site_description(), section, indexable = true, missing = false, alternatePath, crumb } = Astro.props;
+
+const locale = localeOfPath(Astro.url.pathname);
+const pagePath = unlocalizedPath(Astro.url.pathname);
+const switchPath = alternatePath ?? pagePath;
+const absoluteUrl = (targetLocale) => new URL(localizeHref(pagePath, targetLocale), Astro.site).href;
+
+const siteName = m.site_name();
+const pageTitle = `${title} · ${siteName}`;
+const homeUrl = new URL(localizeHref('/', locale), Astro.site).href;
+// What a search result can show: the name of the site for the home page, and the path to a page with a `crumb`.
+const structuredData = crumb
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: siteName, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: crumb, item: absoluteUrl(locale) },
+      ],
+    }
+  : pagePath === '/' && indexable && { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, url: homeUrl };
+
+const NAV_LINKS = [
+  ['countries', '/', m.nav_countries(), 'table-2'],
+  ['map', '/map/', m.nav_map(), 'map'],
+  ['flags', '/flags/', m.nav_flags(), 'flag'],
+  ['download', '/download/', m.nav_download(), 'download'],
+  ['api', '/api/', m.nav_api(), 'braces'],
+  ['sources', '/sources/', m.nav_sources(), 'book-open'],
+];
+
+const LANGUAGE_NAMES = { en: 'English', id: 'Bahasa Indonesia' };
+
+// The flag of public/favicon.svg without its blue square. favicon.ico, apple-touch-icon.png and og.png have it too.
+const logoMark = '<svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent)" d="M2 22V4.5A2.5 2.5 0 0 1 4.5 2H5.5v17.5A2.5 2.5 0 0 1 3 22z"/><path fill="var(--soga)" d="M7.5 2H17a5 5 0 0 1 5 5v8h-9.5a5 5 0 0 1-5-5z"/></svg>';
+
+const themeLabel = (mode) => m.theme_label({ mode });
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Set before the CSS paints, so a reader who picked a theme never sees the other one flash.
+      try {
+        const theme = localStorage.getItem('theme');
+
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    </script>
+    {indexable && <link rel="canonical" href={absoluteUrl(locale)} />}
+    {indexable && LOCALES.map((alternate) => <link rel="alternate" hreflang={alternate} href={absoluteUrl(alternate)} />)}
+    {indexable && <link rel="alternate" hreflang="x-default" href={absoluteUrl('en')} />}
+    {!indexable && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />
+    <title>{pageTitle}</title>
+    {indexable && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={absoluteUrl(locale)} />
+        <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
+        <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />}
+    {
+      // Not `defer`: the scripts of the page would then wait for it.
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          async
+          src="https://patrol.risanb.com/script.js"
+          data-site="country.datatins.com"
+          data-auto={missing ? 'false' : undefined}
+          data-missing={missing ? '' : undefined}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{m.skip_to_content()}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href={localizeHref('/', locale)}><Fragment set:html={logoMark} />{siteName}</a>
+        <nav class="site-nav" aria-label={m.nav_main()}>
+          {NAV_LINKS.map(([key, href, label, iconName]) => (
+            <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}><Fragment set:html={icon(iconName, { size: 14 })} />{label}</a>
+          ))}
+        </nav>
+        <div class="header-actions">
+          <span class="site-freshness">{m.freshness({ date: formatDate(dataDate, locale) })}</span>
+          <button
+            class="icon-btn theme-toggle"
+            type="button"
+            aria-label={themeLabel(m.theme_system())}
+            title={themeLabel(m.theme_system())}
+            data-label-system={themeLabel(m.theme_system())}
+            data-label-light={themeLabel(m.theme_light())}
+            data-label-dark={themeLabel(m.theme_dark())}
+          >
+            <span class="theme-icon theme-icon-system" set:html={icon('monitor', { size: 16 })} />
+            <span class="theme-icon theme-icon-light" set:html={icon('sun', { size: 16 })} />
+            <span class="theme-icon theme-icon-dark" set:html={icon('moon', { size: 16 })} />
+          </button>
+          <nav class="seg lang-switch" aria-label={m.language_label()}>
+            {LOCALES.map((target) => (
+              <a
+                href={target === locale ? undefined : localizeHref(switchPath, target)}
+                lang={target}
+                hreflang={target}
+                title={LANGUAGE_NAMES[target]}
+                aria-current={target === locale ? 'true' : undefined}
+              >{target.toUpperCase()}</a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-body">
+        <div class="footer-top">
+          <p>{m.footer_disclaimer()}</p>
+          <nav class="footer-links" aria-label={m.nav_footer()}>
+            <a href={localizeHref('/download/', locale)}>{m.nav_download()}</a>
+            <a href={localizeHref('/api/', locale)}>{m.nav_api()}</a>
+            <a href={localizeHref('/sources/', locale)}>{m.nav_sources()}</a>
+            <a href="https://github.com/risan/country-flag-emoji-json">{m.footer_source()}</a>
+          </nav>
+        </div>
+        <p class="footer-credits">
+          {m.footer_credits_label()}{' '}
+          {SOURCES.map(({ name, url }, index) => (
+            <>{index > 0 ? ' · ' : ''}<a href={url} rel="noopener">{name}</a></>
+          ))}
+        </p>
+      </div>
+    </footer>
+    <nav class="tab-bar" aria-label={m.nav_main()}>
+      {NAV_LINKS.map(([key, href, label, iconName]) => (
+        <a href={localizeHref(href, locale)} aria-current={section === key ? 'page' : undefined}><Fragment set:html={icon(iconName, { size: 18 })} />{label}</a>
+      ))}
+    </nav>
+    <script>
+      // The switcher keeps the query and hash of the page.
+      for (const link of document.querySelectorAll('.lang-switch a[href]')) {
+        const target = link.getAttribute('href');
+
+        const carryQueryAndHash = () => {
+          link.setAttribute('href', `${target}${location.search}${location.hash}`);
+        };
+
+        carryQueryAndHash();
+        link.addEventListener('pointerdown', carryQueryAndHash);
+        link.addEventListener('focus', carryQueryAndHash);
+        link.addEventListener('click', carryQueryAndHash);
+      }
+    </script>
+    <script>
+      // Cycles System, Light, Dark. "System" is no stored value and no data-theme, so the CSS media query decides.
+      const MODES = ['system', 'light', 'dark'];
+      const toggle = document.querySelector('.theme-toggle');
+      const root = document.documentElement;
+
+      const currentMode = () => (MODES.includes(root.dataset.theme) ? root.dataset.theme : 'system');
+
+      function showMode() {
+        const mode = currentMode();
+        const label = toggle.getAttribute(`data-label-${mode}`);
+
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+      }
+
+      function remember(mode) {
+        try {
+          if (mode === 'system') {
+            localStorage.removeItem('theme');
+          } else {
+            localStorage.setItem('theme', mode);
+          }
+        } catch {}
+      }
+
+      toggle.addEventListener('click', () => {
+        const next = MODES[(MODES.indexOf(currentMode()) + 1) % MODES.length];
+
+        if (next === 'system') {
+          delete root.dataset.theme;
+        } else {
+          root.dataset.theme = next;
+        }
+
+        remember(next);
+        showMode();
+        window.dispatchEvent(new Event('themechange'));
+      });
+
+      showMode();
+    </script>
+    <script>
+      // A button with `data-copy` puts that text on the clipboard and says so for a moment.
+      document.addEventListener('click', async (event) => {
+        const button = event.target.closest('button[data-copy]');
+
+        if (!button) {
+          return;
+        }
+
+        await navigator.clipboard.writeText(button.dataset.copy);
+
+        const label = button.querySelector('.copy-label');
+
+        button.dataset.copied = '';
+
+        if (label) {
+          label.dataset.text ??= label.textContent;
+          label.textContent = button.dataset.copiedLabel;
+        }
+
+        clearTimeout(button.copyTimer);
+        button.copyTimer = setTimeout(() => {
+          delete button.dataset.copied;
+
+          if (label) {
+            label.textContent = label.dataset.text;
+          }
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": ["src/paraglide/**"],
+  "plugins": ["oxc", "unicorn", "vue"],
+  "env": {
+    "browser": true,
+    "node": true,
+    "astro": true,
+    "vue": true
+  }
+}

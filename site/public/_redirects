@@ -1,0 +1,5 @@
+# The flags were in /images/ before.
+/images/ENGLAND.svg /flags/GB-ENG.svg 301
+/images/SCOTLAND.svg /flags/GB-SCT.svg 301
+/images/WALES.svg /flags/GB-WLS.svg 301
+/images/:file /flags/:file 301

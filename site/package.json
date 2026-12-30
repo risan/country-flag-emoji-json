@@ -1,26 +1,47 @@
 {
-  "name": "country-flag-emoji-json-site",
+  "name": "country-site",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "copy-images": "node scripts/copy-images.mjs",
-    "dev": "npm run copy-images && astro dev",
-    "build": "npm run copy-images && astro build",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-dist.js",
     "preview": "astro preview",
-    "deploy": "npm run copy-images && astro build && cf deploy ./dist",
+    "pretest": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy globalVariable baseLocale --silent",
+    "test": "node --test --test-concurrency=2 src/lib/*.test.js ../scripts/data/*.test.mjs",
+    "test:e2e": "playwright test",
+    "lint": "oxlint --threads=2 src scripts e2e astro.config.mjs playwright.config.js && cd .. && oxlint --threads=2 -c site/.oxlintrc.json scripts/data",
+    "format": "oxfmt --threads=2 .oxlintrc.json .oxfmtrc.json astro.config.mjs playwright.config.js package.json e2e scripts 'src/**/*.{js,vue}' src/styles/site.css && cd .. && oxfmt --threads=2 -c site/.oxfmtrc.json scripts/data",
+    "format:check": "oxfmt --threads=2 --check .oxlintrc.json .oxfmtrc.json astro.config.mjs playwright.config.js package.json e2e scripts 'src/**/*.{js,vue}' src/styles/site.css && cd .. && oxfmt --threads=2 --check -c site/.oxfmtrc.json scripts/data",
     "cf:deploy": "cf deploy ./dist"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.5",
-    "country-flag-emoji-polyfill": "^0.1.10",
-    "tailwindcss": "^4.3.3"
+    "@astrojs/vue": "^7.1.7",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
+    "@fontsource/fragment-mono": "^5.3.0",
+    "@inlang/paraglide-js": "^2.29.3",
+    "@tanstack/vue-table": "^8.21.3",
+    "astro": "^7.3.8",
+    "d3-geo": "^3.1.1",
+    "d3-selection": "^3.0.0",
+    "d3-zoom": "^3.0.0",
+    "fflate": "^0.8.3",
+    "reka-ui": "^2.12.0",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
+    "uplot": "^1.6.32",
+    "vue": "^3.5.48",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@inlang/plugin-message-format": "4.4.0",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
     "cf": "^1.4.0",
-    "sharp": "^0.35.5"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "tailwindcss": "^4.3.5"
   }
 }
