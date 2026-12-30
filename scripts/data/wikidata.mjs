@@ -7,6 +7,8 @@ const UNITED_NATIONS = 'Q1065';
 const ALIASES = { Q756617: 'DK' };
 const OFFICES = { headOfState: 'P35', headOfGovernment: 'P6' };
 const MAX_LEADER_CHANGES = 15;
+// Six days and not seven, because a weekly run does not start at the same minute each time.
+const WAIT_DAYS = 6;
 
 // Every item that has a country code now.
 const ITEMS_QUERY = `SELECT ?code ?item ?country ?links WHERE {
@@ -18,7 +20,7 @@ const ITEMS_QUERY = `SELECT ?code ?item ?country ?links WHERE {
 }`;
 
 const statementsQuery = (items) => `SELECT ?item ?property ?statement ?rank ?value ?start ?precision ?end ?coordinates
-  ?valueEn ?valueId ?valueMul ?valueTitle ?roleEn ?roleId (COUNT(?reference) AS ?references) WHERE {
+  ?valueEn ?valueId ?valueMul ?valueTitle ?roleEn ?roleId WHERE {
   VALUES ?item { ${items.map((item) => `wd:${item}`).join(' ')} }
   VALUES (?property ?claim ?main) {
     ("headOfState" p:P35 ps:P35) ("headOfGovernment" p:P6 ps:P6) ("capital" p:P36 ps:P36) ("member" p:P463 ps:P463)
@@ -28,7 +30,6 @@ const statementsQuery = (items) => `SELECT ?item ?property ?statement ?rank ?val
   FILTER(?property != "member" || ?value = wd:${UNITED_NATIONS})
   OPTIONAL { ?statement pqv:P580 [ wikibase:timeValue ?start ; wikibase:timePrecision ?precision ] }
   OPTIONAL { ?statement pq:P582 ?end }
-  OPTIONAL { ?statement prov:wasDerivedFrom ?reference }
   OPTIONAL { ?value wdt:P625 ?coordinates FILTER(?property = "capital") }
   OPTIONAL { ?value rdfs:label ?valueEn FILTER(LANG(?valueEn) = "en") }
   OPTIONAL { ?value rdfs:label ?valueId FILTER(LANG(?valueId) = "id") }
@@ -43,9 +44,7 @@ const statementsQuery = (items) => `SELECT ?item ?property ?statement ?rank ?val
     ?role rdfs:label ?roleEn FILTER(LANG(?roleEn) = "en")
     OPTIONAL { ?role rdfs:label ?roleId FILTER(LANG(?roleId) = "id") }
   }
-}
-GROUP BY ?item ?property ?statement ?rank ?value ?start ?precision ?end ?coordinates ?valueEn ?valueId ?valueMul
-  ?valueTitle ?roleEn ?roleId`;
+}`;
 
 const value = (binding, key) => binding[key]?.value;
 const entity = (uri) => uri?.split('/').at(-1);
@@ -110,24 +109,25 @@ const words = (text) =>
     .toLowerCase()
     .match(/[a-z]+/g) ?? [];
 
-// A label is easy to vandalise. The name in all languages or the title of the Wikipedia article then still has the
-// real name of the person, and the two have no word in common.
-function hasTrustedName(statement) {
-  const own = words(names(statement, 'value').en);
-  const others = [value(statement, 'valueMul'), value(statement, 'valueTitle')]
-    .map((name) => words(name ?? ''))
-    .filter((other) => other.length);
-  const trusted = !others.length || others.some((other) => other.some((word) => own.includes(word)));
+// A label is easy to vandalise. The title of the Wikipedia article or the name in all languages then still has the real
+// name of the person, and the two have no word in common.
+function holderName(statement) {
+  const label = names(statement, 'value').en;
+  const own = words(label ?? '');
+  const others = [value(statement, 'valueTitle')?.replace(/ \(.*\)$/, ''), value(statement, 'valueMul')].filter(
+    (name) => words(name ?? '').length,
+  );
 
-  if (!trusted) {
-    console.warn(`Wikidata: ${entity(value(statement, 'value'))} is left out, its English name looks wrong`);
+  if (!label || !others.length || others.some((name) => words(name).some((word) => own.includes(word)))) {
+    return names(statement, 'value');
   }
 
-  return trusted;
+  console.warn(`Wikidata: the English name of ${entity(value(statement, 'value'))} looks wrong, using ${others[0]}`);
+
+  return { en: others[0], id: value(statement, 'valueId') ?? others[0] };
 }
 
-// Anyone can edit Wikidata, so a holder of an office needs more than a claim: it is the current statement, it says since
-// when, and it names a source.
+// The holders of the current statements that say since when. A reference is not needed: many current entries have none.
 export function currentHolders(statements, date = today()) {
   const holders = bestRank(statements)
     .filter(
@@ -135,13 +135,13 @@ export function currentHolders(statements, date = today()) {
         !statement.end &&
         statement.start &&
         value(statement, 'start').slice(0, 10) <= date &&
-        Number(value(statement, 'references')) > 0 &&
-        names(statement, 'value').en &&
-        hasTrustedName(statement),
+        names(statement, 'value').en,
     )
+    // A person can have two current statements, such as one for each term. The latest start wins.
+    .sort((a, b) => value(a, 'start').localeCompare(value(b, 'start')))
     .map((statement) => ({
       id: entity(value(statement, 'value')),
-      name: names(statement, 'value'),
+      name: holderName(statement),
       since: since(statement),
     }));
 
@@ -217,22 +217,63 @@ export function buildRecords(items, bindings, date = today()) {
   );
 }
 
-// The offices whose holders differ between two runs, and those that have fewer holders than before.
+// Anyone can edit Wikidata, so a new holder of an office waits for one weekly run: a wrong edit rarely lasts that long.
+// `pending` has what waits, with the day it was first seen. It stays in data/sources/ and is not part of the API.
+export function holdNewLeaders(old, records, date = today()) {
+  if (!old) {
+    return records;
+  }
+
+  const days = (from) => (Date.parse(date) - Date.parse(from)) / 86_400_000;
+
+  return Object.fromEntries(
+    Object.entries(records).map(([code, country]) => {
+      const before = old[code];
+
+      if (!before) {
+        return [code, country];
+      }
+
+      const published = { ...country };
+      const pending = {};
+
+      for (const office of Object.keys(OFFICES)) {
+        const found = JSON.stringify(country[office]);
+        const waiting = before.pending?.[office];
+        const seenBefore = JSON.stringify(waiting?.holders) === found;
+
+        if (found === JSON.stringify(before[office]) || (seenBefore && days(waiting.seen) >= WAIT_DAYS)) {
+          continue;
+        }
+
+        published[office] = before[office];
+        pending[office] = seenBefore ? waiting : { holders: country[office], seen: date };
+      }
+
+      return [code, Object.keys(pending).length ? { ...published, pending } : published];
+    }),
+  );
+}
+
+// The offices where this run finds other holders than before, and those that have fewer holders than the published ones.
 function leaderDiff(before, after) {
   const changed = [];
   const lost = [];
 
   for (const code of new Set([...Object.keys(before), ...Object.keys(after)])) {
     for (const office of Object.keys(OFFICES)) {
-      const ids = (records) => (records[code]?.[office] ?? []).map((holder) => holder.id);
-      const [old, now] = [ids(before), ids(after)];
+      const ids = (holders) => holders.map((holder) => holder.id).join();
+      const published = before[code]?.[office] ?? [];
+      const seen = before[code]?.pending?.[office]?.holders ?? published;
+      const now = after[code]?.[office] ?? [];
 
-      if (old.join() !== now.join()) {
+      // A change that already waits was counted by the run that found it.
+      if (![ids(published), ids(seen)].includes(ids(now))) {
         changed.push(`${code} ${office}`);
+      }
 
-        if (now.length < old.length) {
-          lost.push(`${code} ${office}`);
-        }
+      if (now.length < published.length) {
+        lost.push(`${code} ${office}`);
       }
     }
   }
@@ -262,7 +303,7 @@ export function validate(records) {
   check(entries.length >= 250, `Wikidata: ${entries.length} countries`);
   check(members >= 190 && members <= 197, `Wikidata: ${members} UN members`);
   check(withCapital >= 230, `Wikidata: only ${withCapital} countries have a capital`);
-  check(withState >= 30, `Wikidata: only ${withState} countries have a head of state`);
+  check(withState >= 150, `Wikidata: only ${withState} countries have a head of state`);
 }
 
 async function ask(query) {
@@ -292,7 +333,7 @@ async function main() {
     checkLeaderDiff(old.records, records);
   }
 
-  await saveSource('wikidata', records);
+  await saveSource('wikidata', holdNewLeaders(old?.records, records));
 }
 
 if (isMain(import.meta.url)) {

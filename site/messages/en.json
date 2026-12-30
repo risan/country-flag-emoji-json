@@ -130,7 +130,7 @@
   "head_of_both": "Head of state and government",
   "since": "since {date}",
   "leaders_source": "From Wikidata, as of {date}.",
-  "leaders_none": "No current entry with a start date and a source on Wikidata.",
+  "leaders_none": "No current entry with a start date on Wikidata.",
   "locator_label": "Where {name} is",
   "chart_title": "Population since 1960",
   "chart_note": "World Bank, CC BY 4.0. Drag to zoom, double-click to reset.",
@@ -210,7 +210,7 @@
   "sources_disputed": "Some areas are disputed, for example Western Sahara, Kashmir, Palestine, Kosovo, Taiwan and Northern Cyprus. The map draws them as Natural Earth does. It colors Northern Cyprus with the numbers of Cyprus, and Somaliland with those of Somalia, because the other sources count them there.",
   "sources_status": "UN member follows Wikidata. Palestine, Taiwan, Vatican City and Kosovo are listed as states outside the UN. Every other place that GeoNames lists is a territory.",
   "sources_leaders_title": "Leaders",
-  "sources_leaders": "Anyone can edit Wikidata. A leader shows only when the entry is current, has a start date and names a source. An update that would change more than 15 leaders, or lose one, is not used until a person has checked it.",
+  "sources_leaders": "Anyone can edit Wikidata. A leader shows only when the entry is current and has a start date. A new leader shows about a week after Wikidata has it. An update that would change more than 15 leaders, or lose one, is not used until a person has checked it.",
   "not_found_title": "Page not found",
   "not_found_text": "This page does not exist.",
   "back_home": "All countries"

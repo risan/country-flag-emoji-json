@@ -1,24 +1,26 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildRecords, checkLeaderDiff, currentCapitals, currentHolders, pickItems, validate } from './wikidata.mjs';
+import {
+  buildRecords,
+  checkLeaderDiff,
+  currentCapitals,
+  currentHolders,
+  holdNewLeaders,
+  pickItems,
+  validate,
+} from './wikidata.mjs';
 
 const uri = (id) => ({ value: `http://www.wikidata.org/entity/${id}` });
 const literal = (value) => ({ value: String(value) });
 
 // One row of an answer of the query service. A field is absent when Wikidata has nothing.
-function statement(
-  item,
-  property,
-  value,
-  { rank = 'Normal', start, precision = 11, end, references = 1, ...rest } = {},
-) {
+function statement(item, property, value, { rank = 'Normal', start, precision = 11, end, ...rest } = {}) {
   return {
     item: uri(item),
     property: literal(property),
     value: uri(value),
     valueEn: literal(`${value} en`),
     rank: literal(`http://wikiba.se/ontology#${rank}Rank`),
-    references: literal(references),
     ...(start && { start: literal(`${start}T00:00:00Z`), precision: literal(precision) }),
     ...(end && { end: literal(`${end}T00:00:00Z`) }),
     ...Object.fromEntries(Object.entries(rest).map(([key, text]) => [key, literal(text)])),
@@ -31,29 +33,42 @@ const withoutEnglish = (row) => Object.fromEntries(Object.entries(row).filter(([
 const holders = (rows) => currentHolders(rows, '2026-12-30').map((holder) => holder.id);
 const office = (value, options) => statement('Q1', 'headOfState', value, { start: '2020-05-01', ...options });
 
-test('a holder needs a start date and a reference, and no end', () => {
+test('a holder needs a start date and no end', () => {
   assert.deepEqual(holders([office('Q10')]), ['Q10']);
   assert.deepEqual(holders([office('Q10', { start: null })]), []);
-  assert.deepEqual(holders([office('Q10', { references: 0 })]), []);
   assert.deepEqual(holders([office('Q10', { end: '2021-01-01' })]), []);
   assert.deepEqual(holders([office('Q10', { start: '2027-01-01' })]), []);
 });
 
 // Seen on Wikidata: the English name of a prime minister was changed to the name of another person.
-test('an English name that shares no word with the other names of the person is not trusted', () => {
-  const named = (valueEn, others) => holders([office('Q10', { valueEn, ...others })]);
+test('an English name that shares no word with the other names of the person is replaced', () => {
+  const named = (valueEn, others) => currentHolders([office('Q10', { valueEn, ...others })], '2026-12-30')[0].name.en;
 
-  assert.deepEqual(named('Hugo Chávez', { valueMul: 'Mark Phillips' }), []);
-  assert.deepEqual(named('Hugo Chávez', { valueTitle: 'Mark Phillips (Guyanese politician)' }), []);
-  assert.deepEqual(named('Pushpa Kamal Dahal', { valueMul: 'Prachanda', valueTitle: 'Pushpa Kamal Dahal' }), ['Q10']);
-  assert.deepEqual(named('Frederik X of Denmark', { valueMul: 'Frederik X' }), ['Q10']);
-  assert.deepEqual(named('Delcy Rodriguez', { valueMul: 'Delcy Rodríguez' }), ['Q10']);
-  assert.deepEqual(named('Han Seong-sook', { valueMul: '한성숙' }), ['Q10']);
+  assert.equal(named('Hugo Chávez', { valueMul: 'Mark Phillips' }), 'Mark Phillips');
+  assert.equal(named('Ben Do', { valueTitle: 'Feleti Teo (politician)', valueMul: 'Teo' }), 'Feleti Teo');
+  assert.equal(
+    named('Pushpa Kamal Dahal', { valueMul: 'Prachanda', valueTitle: 'Pushpa Kamal Dahal' }),
+    'Pushpa Kamal Dahal',
+  );
+  assert.equal(named('Frederik X of Denmark', { valueMul: 'Frederik X' }), 'Frederik X of Denmark');
+  assert.equal(named('Delcy Rodriguez', { valueMul: 'Delcy Rodríguez' }), 'Delcy Rodriguez');
+  assert.equal(named('Han Seong-sook', { valueMul: '한성숙' }), 'Han Seong-sook');
 });
 
 test('a preferred statement hides the normal ones, and several current holders all count', () => {
   assert.deepEqual(holders([office('Q10'), office('Q11', { rank: 'Preferred' })]), ['Q11']);
   assert.deepEqual(holders([office('Q12'), office('Q11')]), ['Q11', 'Q12']);
+});
+
+test('a person with two current statements shows once, since the latest start', () => {
+  const rows = [office('Q10', { start: '2019-10-20' }), office('Q10', { start: '2024-10-20' })];
+
+  for (const order of [rows, rows.toReversed()]) {
+    assert.deepEqual(
+      currentHolders(order, '2026-12-30').map((holder) => holder.since),
+      ['2024-10-20'],
+    );
+  }
 });
 
 test('a date is only as exact as Wikidata knows it, and a name in all languages is enough', () => {
@@ -152,6 +167,49 @@ test('one lost leader stops the run, also one of several', () => {
   );
   assert.throws(() => checkLeaderDiff(two, {}), /would lose a leader/);
   assert.doesNotThrow(() => checkLeaderDiff({}, two));
+});
+
+const country = (...ids) => ({ XX: { headOfState: ids.map((id) => ({ id })), headOfGovernment: [] } });
+const shown = (records) => records.XX.headOfState.map((holder) => holder.id);
+
+test('the first import shows its leaders at once', () => {
+  assert.deepEqual(holdNewLeaders(undefined, country('Q1'), '2026-10-05'), country('Q1'));
+});
+
+test('a new leader waits until the next weekly run finds the same person', () => {
+  const first = holdNewLeaders(country('Q1'), country('Q2'), '2026-10-05');
+
+  assert.deepEqual(shown(first), ['Q1']);
+
+  const byHand = holdNewLeaders(first, country('Q2'), '2026-10-06');
+
+  assert.deepEqual(shown(byHand), ['Q1']);
+  assert.deepEqual(holdNewLeaders(byHand, country('Q2'), '2026-10-12'), country('Q2'));
+});
+
+test('a change that is gone in the next run never shows', () => {
+  const first = holdNewLeaders(country('Q1'), country('Q2'), '2026-10-05');
+  const reverted = holdNewLeaders(first, country('Q1'), '2026-10-12');
+
+  assert.deepEqual(reverted, country('Q1'));
+  // When it comes back, it waits again.
+  assert.deepEqual(shown(holdNewLeaders(reverted, country('Q2'), '2026-10-19')), ['Q1']);
+
+  const another = holdNewLeaders(first, country('Q3'), '2026-10-12');
+
+  assert.deepEqual(shown(another), ['Q1']);
+  assert.deepEqual(shown(holdNewLeaders(another, country('Q3'), '2026-10-19')), ['Q3']);
+});
+
+test('a change that already waits does not count again', () => {
+  const waiting = Object.fromEntries(
+    Object.entries(leaders(16, 'old')).map(([code, record], index) => [
+      code,
+      { ...record, pending: { headOfState: { holders: [{ id: `new${index}` }], seen: '2026-10-05' } } },
+    ]),
+  );
+
+  assert.doesNotThrow(() => checkLeaderDiff(waiting, leaders(16, 'new')));
 });
 
 test('an answer with too few countries is rejected', () => {

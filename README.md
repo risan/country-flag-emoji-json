@@ -136,9 +136,12 @@ node scripts/data/merge.mjs
 node --test scripts/data/*.test.mjs
 ```
 
-A script replaces its file in `data/sources/` only when the new result passes its checks. The Wikidata script also stops
-when a country loses a leader, or when more than 15 leaders change at once. When such a change is real, delete
-`data/sources/wikidata.json` and run it again.
+A script replaces its file in `data/sources/` only when the new result passes its checks.
+
+A leader is the holder of a current Wikidata statement that has a start date. A new leader waits in
+`data/sources/wikidata.json` (`pending`) and is published when a run at least six days later finds the same one. The
+Wikidata script also stops when a country loses a leader, or when more than 15 leaders change at once. When such a change
+is real, delete `data/sources/wikidata.json` and run it again. That run publishes everything at once.
 
 ## Generate the files
 
