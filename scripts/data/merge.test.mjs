@@ -22,12 +22,10 @@ const [denmark, greenland, taiwan, union] = mergeCountries(
 );
 
 test('a flag is a member, a state, a territory or no country', () => {
-  assert.deepEqual([denmark.status, greenland.status, taiwan.status, union.status], [
-    'member',
-    'territory',
-    'state',
-    'other',
-  ]);
+  assert.deepEqual(
+    [denmark.status, greenland.status, taiwan.status, union.status],
+    ['member', 'territory', 'state', 'other'],
+  );
   assert.equal(greenland.partOf, 'DK');
 });
 

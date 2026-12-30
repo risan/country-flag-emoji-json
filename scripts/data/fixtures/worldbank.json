@@ -1,204 +1,204 @@
 [
- {
-  "page": 1,
-  "pages": 1,
-  "per_page": 20000,
-  "total": 17556,
-  "sourceid": "2",
-  "lastupdated": "2026-12-16"
- },
- [
   {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "1W",
-    "value": "World"
-   },
-   "countryiso3code": "WLD",
-   "date": "2025",
-   "value": 8216360214,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
+    "page": 1,
+    "pages": 1,
+    "per_page": 20000,
+    "total": 17556,
+    "sourceid": "2",
+    "lastupdated": "2026-12-16"
   },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "1W",
-    "value": "World"
-   },
-   "countryiso3code": "WLD",
-   "date": "1961",
-   "value": 3062768116,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "1W",
-    "value": "World"
-   },
-   "countryiso3code": "WLD",
-   "date": "1960",
-   "value": 3021512598,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "ID",
-    "value": "Indonesia"
-   },
-   "countryiso3code": "IDN",
-   "date": "2025",
-   "value": 285721236,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "ID",
-    "value": "Indonesia"
-   },
-   "countryiso3code": "IDN",
-   "date": "1961",
-   "value": 90791249,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "ID",
-    "value": "Indonesia"
-   },
-   "countryiso3code": "IDN",
-   "date": "1960",
-   "value": 88296070,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "XK",
-    "value": "Kosovo"
-   },
-   "countryiso3code": "XKX",
-   "date": "2025",
-   "value": 1583956,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "XK",
-    "value": "Kosovo"
-   },
-   "countryiso3code": "XKX",
-   "date": "1961",
-   "value": 1011421,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "XK",
-    "value": "Kosovo"
-   },
-   "countryiso3code": "XKX",
-   "date": "1960",
-   "value": 984846,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "NA",
-    "value": "Namibia"
-   },
-   "countryiso3code": "NAM",
-   "date": "2025",
-   "value": 3092816,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "NA",
-    "value": "Namibia"
-   },
-   "countryiso3code": "NAM",
-   "date": "1961",
-   "value": 603067,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  },
-  {
-   "indicator": {
-    "id": "SP.POP.TOTL",
-    "value": "Population, total"
-   },
-   "country": {
-    "id": "NA",
-    "value": "Namibia"
-   },
-   "countryiso3code": "NAM",
-   "date": "1960",
-   "value": 591465,
-   "unit": "",
-   "obs_status": "",
-   "decimal": 0
-  }
- ]
+  [
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "1W",
+        "value": "World"
+      },
+      "countryiso3code": "WLD",
+      "date": "2025",
+      "value": 8216360214,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "1W",
+        "value": "World"
+      },
+      "countryiso3code": "WLD",
+      "date": "1961",
+      "value": 3062768116,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "1W",
+        "value": "World"
+      },
+      "countryiso3code": "WLD",
+      "date": "1960",
+      "value": 3021512598,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "ID",
+        "value": "Indonesia"
+      },
+      "countryiso3code": "IDN",
+      "date": "2025",
+      "value": 285721236,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "ID",
+        "value": "Indonesia"
+      },
+      "countryiso3code": "IDN",
+      "date": "1961",
+      "value": 90791249,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "ID",
+        "value": "Indonesia"
+      },
+      "countryiso3code": "IDN",
+      "date": "1960",
+      "value": 88296070,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "XK",
+        "value": "Kosovo"
+      },
+      "countryiso3code": "XKX",
+      "date": "2025",
+      "value": 1583956,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "XK",
+        "value": "Kosovo"
+      },
+      "countryiso3code": "XKX",
+      "date": "1961",
+      "value": 1011421,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "XK",
+        "value": "Kosovo"
+      },
+      "countryiso3code": "XKX",
+      "date": "1960",
+      "value": 984846,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "NA",
+        "value": "Namibia"
+      },
+      "countryiso3code": "NAM",
+      "date": "2025",
+      "value": 3092816,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "NA",
+        "value": "Namibia"
+      },
+      "countryiso3code": "NAM",
+      "date": "1961",
+      "value": 603067,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    },
+    {
+      "indicator": {
+        "id": "SP.POP.TOTL",
+        "value": "Population, total"
+      },
+      "country": {
+        "id": "NA",
+        "value": "Namibia"
+      },
+      "countryiso3code": "NAM",
+      "date": "1960",
+      "value": 591465,
+      "unit": "",
+      "obs_status": "",
+      "decimal": 0
+    }
+  ]
 ]

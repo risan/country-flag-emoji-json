@@ -75,4 +75,3 @@ export async function saveSource(name, records, details = {}) {
 }
 
 export const isMain = (moduleUrl) => Boolean(process.argv[1]) && moduleUrl === pathToFileURL(process.argv[1]).href;
-

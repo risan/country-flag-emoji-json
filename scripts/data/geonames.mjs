@@ -25,7 +25,11 @@ const COLUMNS = [
 ];
 const CONTINENTS = ['AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA'];
 
-const list = (text) => text.split(',').map((item) => item.trim()).filter(Boolean);
+const list = (text) =>
+  text
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
 // 0 stands for "unknown": no country has an area or a population of 0 that is worth showing.
 const positive = (text) => Number(text) || null;
 

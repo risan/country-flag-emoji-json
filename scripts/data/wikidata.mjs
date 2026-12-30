@@ -74,7 +74,9 @@ export function pickItems(bindings, codes) {
 
   return Object.fromEntries(
     [...best].map(([code, { item, owners }]) => {
-      const others = new Set([...owners].map((owner) => codeOfItem.get(owner)).filter((other) => other && other !== code));
+      const others = new Set(
+        [...owners].map((owner) => codeOfItem.get(owner)).filter((other) => other && other !== code),
+      );
 
       return [code, { item, partOf: others.size === 1 ? [...others][0] : null }];
     }),

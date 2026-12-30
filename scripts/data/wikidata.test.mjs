@@ -6,7 +6,12 @@ const uri = (id) => ({ value: `http://www.wikidata.org/entity/${id}` });
 const literal = (value) => ({ value: String(value) });
 
 // One row of an answer of the query service. A field is absent when Wikidata has nothing.
-function statement(item, property, value, { rank = 'Normal', start, precision = 11, end, references = 1, ...rest } = {}) {
+function statement(
+  item,
+  property,
+  value,
+  { rank = 'Normal', start, precision = 11, end, references = 1, ...rest } = {},
+) {
   return {
     item: uri(item),
     property: literal(property),
@@ -21,7 +26,7 @@ function statement(item, property, value, { rank = 'Normal', start, precision = 
 }
 
 // A value with a label in "mul" only.
-const withoutEnglish = ({ valueEn, ...row }) => row;
+const withoutEnglish = (row) => Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'valueEn'));
 
 const holders = (rows) => currentHolders(rows, '2026-12-30').map((holder) => holder.id);
 const office = (value, options) => statement('Q1', 'headOfState', value, { start: '2020-05-01', ...options });
@@ -48,7 +53,11 @@ test('a date is only as exact as Wikidata knows it, and a name in all languages 
 
 test('every current capital shows with its roles', () => {
   const capitals = currentCapitals([
-    statement('Q1', 'capital', 'Q20', { roleEn: 'legislature', roleId: 'legislatif', coordinates: 'Point(18.4 -33.9)' }),
+    statement('Q1', 'capital', 'Q20', {
+      roleEn: 'legislature',
+      roleId: 'legislatif',
+      coordinates: 'Point(18.4 -33.9)',
+    }),
     statement('Q1', 'capital', 'Q21', { rank: 'Preferred' }),
     statement('Q1', 'capital', 'Q22', { end: '1999-01-01' }),
   ]);
@@ -105,7 +114,9 @@ test('the UN seat of the Kingdom of Denmark counts for Denmark, its offices do n
 });
 
 const leaders = (count, id) =>
-  Object.fromEntries(Array.from({ length: count }, (_, index) => [`C${index}`, { headOfState: [{ id: `${id}${index}` }] }]));
+  Object.fromEntries(
+    Array.from({ length: count }, (_, index) => [`C${index}`, { headOfState: [{ id: `${id}${index}` }] }]),
+  );
 
 test('15 new leaders pass, 16 do not', () => {
   assert.doesNotThrow(() => checkLeaderDiff(leaders(15, 'old'), leaders(15, 'new')));
@@ -115,7 +126,10 @@ test('15 new leaders pass, 16 do not', () => {
 test('one lost leader stops the run, also one of several', () => {
   const two = { SM: { headOfState: [{ id: 'Q1' }, { id: 'Q2' }] } };
 
-  assert.throws(() => checkLeaderDiff(two, { SM: { headOfState: [{ id: 'Q1' }] } }), /would lose a leader: SM headOfState/);
+  assert.throws(
+    () => checkLeaderDiff(two, { SM: { headOfState: [{ id: 'Q1' }] } }),
+    /would lose a leader: SM headOfState/,
+  );
   assert.throws(() => checkLeaderDiff(two, {}), /would lose a leader/);
   assert.doesNotThrow(() => checkLeaderDiff({}, two));
 });
