@@ -1,0 +1,47 @@
+---
+import { places } from '../lib/data.js';
+import { LOCATOR_SIZE, locatorMap } from '../lib/world.js';
+
+const { country, label } = Astro.props;
+const map = locatorMap(country, places);
+const [width, height] = LOCATOR_SIZE;
+---
+
+{
+  map && (
+    <svg class="locator" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+      <path class="around" d={map.around} />
+      <path class="own" d={map.own} />
+      {map.ring && <circle class="ring" cx={map.ring.x} cy={map.ring.y} r="7" />}
+    </svg>
+  )
+}
+
+<style>
+  .locator {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-1);
+    background: var(--surface);
+  }
+
+  .around {
+    fill: var(--panel);
+    stroke: var(--rule-strong);
+    stroke-width: 0.6;
+  }
+
+  .own {
+    fill: var(--accent);
+    stroke: var(--surface);
+    stroke-width: 0.5;
+  }
+
+  .ring {
+    fill: none;
+    stroke: var(--soga);
+    stroke-width: 2;
+  }
+</style>

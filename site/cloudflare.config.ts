@@ -5,8 +5,8 @@ export default defineConfig({
   worker: {
     name: 'country-flag-emoji',
     compatibilityDate: '2026-09-30',
-    domains: ['country-flag-emoji.risanb.com'],
-    workersDev: true,
+    domains: ['country.datatins.com'],
+    workersDev: false,
     assets: { notFoundHandling: '404-page' },
   },
 });

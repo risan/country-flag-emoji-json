@@ -1,0 +1,6276 @@
+{
+ "retrieved": "2026-12-30",
+ "records": {
+  "AD": {
+   "iso3": "AND",
+   "numeric": "020",
+   "capital": "Andorra la Vella",
+   "area": 468,
+   "population": 82904,
+   "continent": "EU",
+   "tld": ".ad",
+   "callingCodes": [
+    "+376"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "ca"
+   ],
+   "neighbours": [
+    "ES",
+    "FR"
+   ]
+  },
+  "AE": {
+   "iso3": "ARE",
+   "numeric": "784",
+   "capital": "Abu Dhabi",
+   "area": 82880,
+   "population": 11513149,
+   "continent": "AS",
+   "tld": ".ae",
+   "callingCodes": [
+    "+971"
+   ],
+   "currency": {
+    "code": "AED",
+    "name": "Dirham"
+   },
+   "languages": [
+    "ar-AE",
+    "fa",
+    "en",
+    "hi",
+    "ur"
+   ],
+   "neighbours": [
+    "SA",
+    "OM"
+   ]
+  },
+  "AF": {
+   "iso3": "AFG",
+   "numeric": "004",
+   "capital": "Kabul",
+   "area": 647500,
+   "population": 43844111,
+   "continent": "AS",
+   "tld": ".af",
+   "callingCodes": [
+    "+93"
+   ],
+   "currency": {
+    "code": "AFN",
+    "name": "Afghani"
+   },
+   "languages": [
+    "fa-AF",
+    "ps",
+    "uz-AF",
+    "tk"
+   ],
+   "neighbours": [
+    "TM",
+    "CN",
+    "IR",
+    "TJ",
+    "PK",
+    "UZ"
+   ]
+  },
+  "AG": {
+   "iso3": "ATG",
+   "numeric": "028",
+   "capital": "St. John's",
+   "area": 443,
+   "population": 94209,
+   "continent": "NA",
+   "tld": ".ag",
+   "callingCodes": [
+    "+1-268"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-AG"
+   ],
+   "neighbours": []
+  },
+  "AI": {
+   "iso3": "AIA",
+   "numeric": "660",
+   "capital": "The Valley",
+   "area": 102,
+   "population": 13254,
+   "continent": "NA",
+   "tld": ".ai",
+   "callingCodes": [
+    "+1-264"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-AI"
+   ],
+   "neighbours": []
+  },
+  "AL": {
+   "iso3": "ALB",
+   "numeric": "008",
+   "capital": "Tirana",
+   "area": 28748,
+   "population": 2349580,
+   "continent": "EU",
+   "tld": ".al",
+   "callingCodes": [
+    "+355"
+   ],
+   "currency": {
+    "code": "ALL",
+    "name": "Lek"
+   },
+   "languages": [
+    "sq",
+    "el"
+   ],
+   "neighbours": [
+    "MK",
+    "GR",
+    "ME",
+    "RS",
+    "XK"
+   ]
+  },
+  "AM": {
+   "iso3": "ARM",
+   "numeric": "051",
+   "capital": "Yerevan",
+   "area": 29800,
+   "population": 3086700,
+   "continent": "AS",
+   "tld": ".am",
+   "callingCodes": [
+    "+374"
+   ],
+   "currency": {
+    "code": "AMD",
+    "name": "Dram"
+   },
+   "languages": [
+    "hy"
+   ],
+   "neighbours": [
+    "GE",
+    "IR",
+    "AZ",
+    "TR"
+   ]
+  },
+  "AO": {
+   "iso3": "AGO",
+   "numeric": "024",
+   "capital": "Luanda",
+   "area": 1246700,
+   "population": 39040039,
+   "continent": "AF",
+   "tld": ".ao",
+   "callingCodes": [
+    "+244"
+   ],
+   "currency": {
+    "code": "AOA",
+    "name": "Kwanza"
+   },
+   "languages": [
+    "pt-AO"
+   ],
+   "neighbours": [
+    "CD",
+    "NA",
+    "ZM",
+    "CG"
+   ]
+  },
+  "AQ": {
+   "iso3": "ATA",
+   "numeric": "010",
+   "capital": null,
+   "area": 14000000,
+   "population": null,
+   "continent": "AN",
+   "tld": ".aq",
+   "callingCodes": [],
+   "currency": null,
+   "languages": [],
+   "neighbours": []
+  },
+  "AR": {
+   "iso3": "ARG",
+   "numeric": "032",
+   "capital": "Buenos Aires",
+   "area": 2766890,
+   "population": 45851378,
+   "continent": "SA",
+   "tld": ".ar",
+   "callingCodes": [
+    "+54"
+   ],
+   "currency": {
+    "code": "ARS",
+    "name": "Peso"
+   },
+   "languages": [
+    "es-AR",
+    "en",
+    "it",
+    "de",
+    "fr",
+    "gn"
+   ],
+   "neighbours": [
+    "CL",
+    "BO",
+    "UY",
+    "PY",
+    "BR"
+   ]
+  },
+  "AS": {
+   "iso3": "ASM",
+   "numeric": "016",
+   "capital": "Pago Pago",
+   "area": 199,
+   "population": 46029,
+   "continent": "OC",
+   "tld": ".as",
+   "callingCodes": [
+    "+1-684"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-AS",
+    "sm",
+    "to"
+   ],
+   "neighbours": []
+  },
+  "AT": {
+   "iso3": "AUT",
+   "numeric": "040",
+   "capital": "Vienna",
+   "area": 83858,
+   "population": 9208163,
+   "continent": "EU",
+   "tld": ".at",
+   "callingCodes": [
+    "+43"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "de-AT",
+    "hr",
+    "hu",
+    "sl"
+   ],
+   "neighbours": [
+    "CH",
+    "DE",
+    "HU",
+    "SK",
+    "CZ",
+    "IT",
+    "SI",
+    "LI"
+   ]
+  },
+  "AU": {
+   "iso3": "AUS",
+   "numeric": "036",
+   "capital": "Canberra",
+   "area": 7686850,
+   "population": 27614411,
+   "continent": "OC",
+   "tld": ".au",
+   "callingCodes": [
+    "+61"
+   ],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-AU"
+   ],
+   "neighbours": []
+  },
+  "AW": {
+   "iso3": "ABW",
+   "numeric": "533",
+   "capital": "Oranjestad",
+   "area": 180,
+   "population": 108785,
+   "continent": "NA",
+   "tld": ".aw",
+   "callingCodes": [
+    "+297"
+   ],
+   "currency": {
+    "code": "AWG",
+    "name": "Guilder"
+   },
+   "languages": [
+    "nl-AW",
+    "pap",
+    "es",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "AX": {
+   "iso3": "ALA",
+   "numeric": "248",
+   "capital": "Mariehamn",
+   "area": 1580,
+   "population": 26711,
+   "continent": "EU",
+   "tld": ".ax",
+   "callingCodes": [
+    "+358-18"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "sv-AX"
+   ],
+   "neighbours": []
+  },
+  "AZ": {
+   "iso3": "AZE",
+   "numeric": "031",
+   "capital": "Baku",
+   "area": 86600,
+   "population": 10246996,
+   "continent": "AS",
+   "tld": ".az",
+   "callingCodes": [
+    "+994"
+   ],
+   "currency": {
+    "code": "AZN",
+    "name": "Manat"
+   },
+   "languages": [
+    "az",
+    "ru",
+    "hy"
+   ],
+   "neighbours": [
+    "GE",
+    "IR",
+    "AM",
+    "TR",
+    "RU"
+   ]
+  },
+  "BA": {
+   "iso3": "BIH",
+   "numeric": "070",
+   "capital": "Sarajevo",
+   "area": 51129,
+   "population": 3140095,
+   "continent": "EU",
+   "tld": ".ba",
+   "callingCodes": [
+    "+387"
+   ],
+   "currency": {
+    "code": "BAM",
+    "name": "Marka"
+   },
+   "languages": [
+    "bs",
+    "hr-BA",
+    "sr-BA"
+   ],
+   "neighbours": [
+    "HR",
+    "ME",
+    "RS"
+   ]
+  },
+  "BB": {
+   "iso3": "BRB",
+   "numeric": "052",
+   "capital": "Bridgetown",
+   "area": 431,
+   "population": 282623,
+   "continent": "NA",
+   "tld": ".bb",
+   "callingCodes": [
+    "+1-246"
+   ],
+   "currency": {
+    "code": "BBD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-BB"
+   ],
+   "neighbours": []
+  },
+  "BD": {
+   "iso3": "BGD",
+   "numeric": "050",
+   "capital": "Dhaka",
+   "area": 144000,
+   "population": 175686899,
+   "continent": "AS",
+   "tld": ".bd",
+   "callingCodes": [
+    "+880"
+   ],
+   "currency": {
+    "code": "BDT",
+    "name": "Taka"
+   },
+   "languages": [
+    "bn-BD",
+    "en"
+   ],
+   "neighbours": [
+    "MM",
+    "IN"
+   ]
+  },
+  "BE": {
+   "iso3": "BEL",
+   "numeric": "056",
+   "capital": "Brussels",
+   "area": 30510,
+   "population": 11941781,
+   "continent": "EU",
+   "tld": ".be",
+   "callingCodes": [
+    "+32"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "nl-BE",
+    "fr-BE",
+    "de-BE"
+   ],
+   "neighbours": [
+    "DE",
+    "NL",
+    "LU",
+    "FR"
+   ]
+  },
+  "BF": {
+   "iso3": "BFA",
+   "numeric": "854",
+   "capital": "Ouagadougou",
+   "area": 274200,
+   "population": 24074580,
+   "continent": "AF",
+   "tld": ".bf",
+   "callingCodes": [
+    "+226"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-BF",
+    "mos"
+   ],
+   "neighbours": [
+    "NE",
+    "BJ",
+    "GH",
+    "CI",
+    "TG",
+    "ML"
+   ]
+  },
+  "BG": {
+   "iso3": "BGR",
+   "numeric": "100",
+   "capital": "Sofia",
+   "area": 110910,
+   "population": 6433302,
+   "continent": "EU",
+   "tld": ".bg",
+   "callingCodes": [
+    "+359"
+   ],
+   "currency": {
+    "code": "BGN",
+    "name": "Lev"
+   },
+   "languages": [
+    "bg",
+    "tr-BG",
+    "rom"
+   ],
+   "neighbours": [
+    "MK",
+    "GR",
+    "RO",
+    "TR",
+    "RS"
+   ]
+  },
+  "BH": {
+   "iso3": "BHR",
+   "numeric": "048",
+   "capital": "Manama",
+   "area": 800,
+   "population": 1600366,
+   "continent": "AS",
+   "tld": ".bh",
+   "callingCodes": [
+    "+973"
+   ],
+   "currency": {
+    "code": "BHD",
+    "name": "Dinar"
+   },
+   "languages": [
+    "ar-BH",
+    "en",
+    "fa",
+    "ur"
+   ],
+   "neighbours": []
+  },
+  "BI": {
+   "iso3": "BDI",
+   "numeric": "108",
+   "capital": "Gitega",
+   "area": 27830,
+   "population": 14390003,
+   "continent": "AF",
+   "tld": ".bi",
+   "callingCodes": [
+    "+257"
+   ],
+   "currency": {
+    "code": "BIF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-BI",
+    "rn"
+   ],
+   "neighbours": [
+    "TZ",
+    "CD",
+    "RW"
+   ]
+  },
+  "BJ": {
+   "iso3": "BEN",
+   "numeric": "204",
+   "capital": "Porto-Novo",
+   "area": 112620,
+   "population": 14814460,
+   "continent": "AF",
+   "tld": ".bj",
+   "callingCodes": [
+    "+229"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-BJ"
+   ],
+   "neighbours": [
+    "NE",
+    "TG",
+    "BF",
+    "NG"
+   ]
+  },
+  "BL": {
+   "iso3": "BLM",
+   "numeric": "652",
+   "capital": "Gustavia",
+   "area": 21,
+   "population": 8450,
+   "continent": "NA",
+   "tld": ".gp",
+   "callingCodes": [
+    "+590"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr"
+   ],
+   "neighbours": []
+  },
+  "BM": {
+   "iso3": "BMU",
+   "numeric": "060",
+   "capital": "Hamilton",
+   "area": 53,
+   "population": 64555,
+   "continent": "NA",
+   "tld": ".bm",
+   "callingCodes": [
+    "+1-441"
+   ],
+   "currency": {
+    "code": "BMD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-BM",
+    "pt"
+   ],
+   "neighbours": []
+  },
+  "BN": {
+   "iso3": "BRN",
+   "numeric": "096",
+   "capital": "Bandar Seri Begawan",
+   "area": 5770,
+   "population": 466330,
+   "continent": "AS",
+   "tld": ".bn",
+   "callingCodes": [
+    "+673"
+   ],
+   "currency": {
+    "code": "BND",
+    "name": "Dollar"
+   },
+   "languages": [
+    "ms-BN",
+    "en-BN"
+   ],
+   "neighbours": [
+    "MY"
+   ]
+  },
+  "BO": {
+   "iso3": "BOL",
+   "numeric": "068",
+   "capital": "Sucre",
+   "area": 1098580,
+   "population": 12581843,
+   "continent": "SA",
+   "tld": ".bo",
+   "callingCodes": [
+    "+591"
+   ],
+   "currency": {
+    "code": "BOB",
+    "name": "Boliviano"
+   },
+   "languages": [
+    "es-BO",
+    "qu",
+    "ay"
+   ],
+   "neighbours": [
+    "PE",
+    "CL",
+    "PY",
+    "BR",
+    "AR"
+   ]
+  },
+  "BQ": {
+   "iso3": "BES",
+   "numeric": "535",
+   "capital": null,
+   "area": 328,
+   "population": 18012,
+   "continent": "NA",
+   "tld": ".bq",
+   "callingCodes": [
+    "+599"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "nl",
+    "pap",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "BR": {
+   "iso3": "BRA",
+   "numeric": "076",
+   "capital": "Brasilia",
+   "area": 8511965,
+   "population": 212812405,
+   "continent": "SA",
+   "tld": ".br",
+   "callingCodes": [
+    "+55"
+   ],
+   "currency": {
+    "code": "BRL",
+    "name": "Real"
+   },
+   "languages": [
+    "pt-BR",
+    "es",
+    "en",
+    "fr"
+   ],
+   "neighbours": [
+    "SR",
+    "PE",
+    "BO",
+    "UY",
+    "GY",
+    "PY",
+    "GF",
+    "VE",
+    "CO",
+    "AR"
+   ]
+  },
+  "BS": {
+   "iso3": "BHS",
+   "numeric": "044",
+   "capital": "Nassau",
+   "area": 13940,
+   "population": 403033,
+   "continent": "NA",
+   "tld": ".bs",
+   "callingCodes": [
+    "+1-242"
+   ],
+   "currency": {
+    "code": "BSD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-BS"
+   ],
+   "neighbours": []
+  },
+  "BT": {
+   "iso3": "BTN",
+   "numeric": "064",
+   "capital": "Thimphu",
+   "area": 38390,
+   "population": 796682,
+   "continent": "AS",
+   "tld": ".bt",
+   "callingCodes": [
+    "+975"
+   ],
+   "currency": {
+    "code": "BTN",
+    "name": "Ngultrum"
+   },
+   "languages": [
+    "dz"
+   ],
+   "neighbours": [
+    "CN",
+    "IN"
+   ]
+  },
+  "BV": {
+   "iso3": "BVT",
+   "numeric": "074",
+   "capital": null,
+   "area": 49,
+   "population": null,
+   "continent": "AN",
+   "tld": ".bv",
+   "callingCodes": [],
+   "currency": {
+    "code": "NOK",
+    "name": "Krone"
+   },
+   "languages": [],
+   "neighbours": []
+  },
+  "BW": {
+   "iso3": "BWA",
+   "numeric": "072",
+   "capital": "Gaborone",
+   "area": 600370,
+   "population": 2562122,
+   "continent": "AF",
+   "tld": ".bw",
+   "callingCodes": [
+    "+267"
+   ],
+   "currency": {
+    "code": "BWP",
+    "name": "Pula"
+   },
+   "languages": [
+    "en-BW",
+    "tn-BW"
+   ],
+   "neighbours": [
+    "ZW",
+    "ZA",
+    "NA"
+   ]
+  },
+  "BY": {
+   "iso3": "BLR",
+   "numeric": "112",
+   "capital": "Minsk",
+   "area": 207600,
+   "population": 9085991,
+   "continent": "EU",
+   "tld": ".by",
+   "callingCodes": [
+    "+375"
+   ],
+   "currency": {
+    "code": "BYN",
+    "name": "Belarusian ruble"
+   },
+   "languages": [
+    "be",
+    "ru"
+   ],
+   "neighbours": [
+    "PL",
+    "LT",
+    "UA",
+    "RU",
+    "LV"
+   ]
+  },
+  "BZ": {
+   "iso3": "BLZ",
+   "numeric": "084",
+   "capital": "Belmopan",
+   "area": 22966,
+   "population": 422924,
+   "continent": "NA",
+   "tld": ".bz",
+   "callingCodes": [
+    "+501"
+   ],
+   "currency": {
+    "code": "BZD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-BZ",
+    "es"
+   ],
+   "neighbours": [
+    "GT",
+    "MX"
+   ]
+  },
+  "CA": {
+   "iso3": "CAN",
+   "numeric": "124",
+   "capital": "Ottawa",
+   "area": 9984670,
+   "population": 41651653,
+   "continent": "NA",
+   "tld": ".ca",
+   "callingCodes": [
+    "+1"
+   ],
+   "currency": {
+    "code": "CAD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-CA",
+    "fr-CA",
+    "iu"
+   ],
+   "neighbours": [
+    "US"
+   ]
+  },
+  "CC": {
+   "iso3": "CCK",
+   "numeric": "166",
+   "capital": "West Island",
+   "area": 14,
+   "population": 628,
+   "continent": "AS",
+   "tld": ".cc",
+   "callingCodes": [
+    "+61"
+   ],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "ms-CC",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "CD": {
+   "iso3": "COD",
+   "numeric": "180",
+   "capital": "Kinshasa",
+   "area": 2345410,
+   "population": 112832473,
+   "continent": "AF",
+   "tld": ".cd",
+   "callingCodes": [
+    "+243"
+   ],
+   "currency": {
+    "code": "CDF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-CD",
+    "ln",
+    "ktu",
+    "kg",
+    "sw",
+    "lua"
+   ],
+   "neighbours": [
+    "TZ",
+    "CF",
+    "SS",
+    "RW",
+    "ZM",
+    "BI",
+    "UG",
+    "CG",
+    "AO"
+   ]
+  },
+  "CF": {
+   "iso3": "CAF",
+   "numeric": "140",
+   "capital": "Bangui",
+   "area": 622984,
+   "population": 5513282,
+   "continent": "AF",
+   "tld": ".cf",
+   "callingCodes": [
+    "+236"
+   ],
+   "currency": {
+    "code": "XAF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-CF",
+    "sg",
+    "ln",
+    "kg"
+   ],
+   "neighbours": [
+    "TD",
+    "SD",
+    "CD",
+    "SS",
+    "CM",
+    "CG"
+   ]
+  },
+  "CG": {
+   "iso3": "COG",
+   "numeric": "178",
+   "capital": "Brazzaville",
+   "area": 342000,
+   "population": 6484437,
+   "continent": "AF",
+   "tld": ".cg",
+   "callingCodes": [
+    "+242"
+   ],
+   "currency": {
+    "code": "XAF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-CG",
+    "kg",
+    "ln-CG"
+   ],
+   "neighbours": [
+    "CF",
+    "GA",
+    "CD",
+    "CM",
+    "AO"
+   ]
+  },
+  "CH": {
+   "iso3": "CHE",
+   "numeric": "756",
+   "capital": "Bern",
+   "area": 41290,
+   "population": 9092436,
+   "continent": "EU",
+   "tld": ".ch",
+   "callingCodes": [
+    "+41"
+   ],
+   "currency": {
+    "code": "CHF",
+    "name": "Franc"
+   },
+   "languages": [
+    "de-CH",
+    "fr-CH",
+    "it-CH",
+    "rm"
+   ],
+   "neighbours": [
+    "DE",
+    "IT",
+    "LI",
+    "FR",
+    "AT"
+   ]
+  },
+  "CI": {
+   "iso3": "CIV",
+   "numeric": "384",
+   "capital": "Yamoussoukro",
+   "area": 322460,
+   "population": 32711547,
+   "continent": "AF",
+   "tld": ".ci",
+   "callingCodes": [
+    "+225"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-CI"
+   ],
+   "neighbours": [
+    "LR",
+    "GH",
+    "GN",
+    "BF",
+    "ML"
+   ]
+  },
+  "CK": {
+   "iso3": "COK",
+   "numeric": "184",
+   "capital": "Avarua",
+   "area": 240,
+   "population": 21388,
+   "continent": "OC",
+   "tld": ".ck",
+   "callingCodes": [
+    "+682"
+   ],
+   "currency": {
+    "code": "NZD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-CK",
+    "mi"
+   ],
+   "neighbours": []
+  },
+  "CL": {
+   "iso3": "CHL",
+   "numeric": "152",
+   "capital": "Santiago",
+   "area": 756950,
+   "population": 19859921,
+   "continent": "SA",
+   "tld": ".cl",
+   "callingCodes": [
+    "+56"
+   ],
+   "currency": {
+    "code": "CLP",
+    "name": "Peso"
+   },
+   "languages": [
+    "es-CL"
+   ],
+   "neighbours": [
+    "PE",
+    "BO",
+    "AR"
+   ]
+  },
+  "CM": {
+   "iso3": "CMR",
+   "numeric": "120",
+   "capital": "Yaounde",
+   "area": 475440,
+   "population": 29879337,
+   "continent": "AF",
+   "tld": ".cm",
+   "callingCodes": [
+    "+237"
+   ],
+   "currency": {
+    "code": "XAF",
+    "name": "Franc"
+   },
+   "languages": [
+    "en-CM",
+    "fr-CM"
+   ],
+   "neighbours": [
+    "TD",
+    "CF",
+    "GA",
+    "GQ",
+    "CG",
+    "NG"
+   ]
+  },
+  "CN": {
+   "iso3": "CHN",
+   "numeric": "156",
+   "capital": "Beijing",
+   "area": 9596960,
+   "population": 1406585000,
+   "continent": "AS",
+   "tld": ".cn",
+   "callingCodes": [
+    "+86"
+   ],
+   "currency": {
+    "code": "CNY",
+    "name": "Yuan Renminbi"
+   },
+   "languages": [
+    "zh-CN",
+    "yue",
+    "wuu",
+    "dta",
+    "ug",
+    "za"
+   ],
+   "neighbours": [
+    "LA",
+    "BT",
+    "TJ",
+    "KZ",
+    "MN",
+    "AF",
+    "NP",
+    "MM",
+    "KG",
+    "PK",
+    "KP",
+    "RU",
+    "VN",
+    "IN"
+   ]
+  },
+  "CO": {
+   "iso3": "COL",
+   "numeric": "170",
+   "capital": "Bogota",
+   "area": 1138910,
+   "population": 53425635,
+   "continent": "SA",
+   "tld": ".co",
+   "callingCodes": [
+    "+57"
+   ],
+   "currency": {
+    "code": "COP",
+    "name": "Peso"
+   },
+   "languages": [
+    "es-CO"
+   ],
+   "neighbours": [
+    "EC",
+    "PE",
+    "PA",
+    "BR",
+    "VE"
+   ]
+  },
+  "CR": {
+   "iso3": "CRI",
+   "numeric": "188",
+   "capital": "San Jose",
+   "area": 51100,
+   "population": 5152950,
+   "continent": "NA",
+   "tld": ".cr",
+   "callingCodes": [
+    "+506"
+   ],
+   "currency": {
+    "code": "CRC",
+    "name": "Colon"
+   },
+   "languages": [
+    "es-CR",
+    "en"
+   ],
+   "neighbours": [
+    "PA",
+    "NI"
+   ]
+  },
+  "CU": {
+   "iso3": "CUB",
+   "numeric": "192",
+   "capital": "Havana",
+   "area": 110860,
+   "population": 10937203,
+   "continent": "NA",
+   "tld": ".cu",
+   "callingCodes": [
+    "+53"
+   ],
+   "currency": {
+    "code": "CUP",
+    "name": "Peso"
+   },
+   "languages": [
+    "es-CU",
+    "pap"
+   ],
+   "neighbours": [
+    "US"
+   ]
+  },
+  "CV": {
+   "iso3": "CPV",
+   "numeric": "132",
+   "capital": "Praia",
+   "area": 4033,
+   "population": 527326,
+   "continent": "AF",
+   "tld": ".cv",
+   "callingCodes": [
+    "+238"
+   ],
+   "currency": {
+    "code": "CVE",
+    "name": "Escudo"
+   },
+   "languages": [
+    "pt-CV"
+   ],
+   "neighbours": []
+  },
+  "CW": {
+   "iso3": "CUW",
+   "numeric": "531",
+   "capital": "Willemstad",
+   "area": 444,
+   "population": 156263,
+   "continent": "NA",
+   "tld": ".cw",
+   "callingCodes": [
+    "+599"
+   ],
+   "currency": {
+    "code": "XCG",
+    "name": "Guilder"
+   },
+   "languages": [
+    "nl",
+    "pap"
+   ],
+   "neighbours": []
+  },
+  "CX": {
+   "iso3": "CXR",
+   "numeric": "162",
+   "capital": "Flying Fish Cove",
+   "area": 135,
+   "population": 1500,
+   "continent": "OC",
+   "tld": ".cx",
+   "callingCodes": [
+    "+61"
+   ],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en",
+    "zh",
+    "ms-CX"
+   ],
+   "neighbours": []
+  },
+  "CY": {
+   "iso3": "CYP",
+   "numeric": "196",
+   "capital": "Nicosia",
+   "area": 9250,
+   "population": 1370754,
+   "continent": "EU",
+   "tld": ".cy",
+   "callingCodes": [
+    "+357"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "el-CY",
+    "tr-CY",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "CZ": {
+   "iso3": "CZE",
+   "numeric": "203",
+   "capital": "Prague",
+   "area": 78866,
+   "population": 10886878,
+   "continent": "EU",
+   "tld": ".cz",
+   "callingCodes": [
+    "+420"
+   ],
+   "currency": {
+    "code": "CZK",
+    "name": "Koruna"
+   },
+   "languages": [
+    "cs",
+    "sk"
+   ],
+   "neighbours": [
+    "PL",
+    "DE",
+    "SK",
+    "AT"
+   ]
+  },
+  "DE": {
+   "iso3": "DEU",
+   "numeric": "276",
+   "capital": "Berlin",
+   "area": 357021,
+   "population": 83491249,
+   "continent": "EU",
+   "tld": ".de",
+   "callingCodes": [
+    "+49"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "de"
+   ],
+   "neighbours": [
+    "CH",
+    "PL",
+    "NL",
+    "DK",
+    "BE",
+    "CZ",
+    "LU",
+    "FR",
+    "AT"
+   ]
+  },
+  "DJ": {
+   "iso3": "DJI",
+   "numeric": "262",
+   "capital": "Djibouti",
+   "area": 23000,
+   "population": 1184076,
+   "continent": "AF",
+   "tld": ".dj",
+   "callingCodes": [
+    "+253"
+   ],
+   "currency": {
+    "code": "DJF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-DJ",
+    "ar",
+    "so-DJ",
+    "aa"
+   ],
+   "neighbours": [
+    "ER",
+    "ET",
+    "SO"
+   ]
+  },
+  "DK": {
+   "iso3": "DNK",
+   "numeric": "208",
+   "capital": "Copenhagen",
+   "area": 43094,
+   "population": 6009169,
+   "continent": "EU",
+   "tld": ".dk",
+   "callingCodes": [
+    "+45"
+   ],
+   "currency": {
+    "code": "DKK",
+    "name": "Krone"
+   },
+   "languages": [
+    "da-DK",
+    "en",
+    "fo",
+    "de-DK"
+   ],
+   "neighbours": [
+    "DE"
+   ]
+  },
+  "DM": {
+   "iso3": "DMA",
+   "numeric": "212",
+   "capital": "Roseau",
+   "area": 754,
+   "population": 65871,
+   "continent": "NA",
+   "tld": ".dm",
+   "callingCodes": [
+    "+1-767"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-DM"
+   ],
+   "neighbours": []
+  },
+  "DO": {
+   "iso3": "DOM",
+   "numeric": "214",
+   "capital": "Santo Domingo",
+   "area": 48730,
+   "population": 11520487,
+   "continent": "NA",
+   "tld": ".do",
+   "callingCodes": [
+    "+1-809",
+    "+1-829"
+   ],
+   "currency": {
+    "code": "DOP",
+    "name": "Peso"
+   },
+   "languages": [
+    "es-DO"
+   ],
+   "neighbours": [
+    "HT"
+   ]
+  },
+  "DZ": {
+   "iso3": "DZA",
+   "numeric": "012",
+   "capital": "Algiers",
+   "area": 2381740,
+   "population": 47435312,
+   "continent": "AF",
+   "tld": ".dz",
+   "callingCodes": [
+    "+213"
+   ],
+   "currency": {
+    "code": "DZD",
+    "name": "Dinar"
+   },
+   "languages": [
+    "ar-DZ"
+   ],
+   "neighbours": [
+    "NE",
+    "EH",
+    "LY",
+    "MR",
+    "TN",
+    "MA",
+    "ML"
+   ]
+  },
+  "EC": {
+   "iso3": "ECU",
+   "numeric": "218",
+   "capital": "Quito",
+   "area": 256370,
+   "population": 18289896,
+   "continent": "SA",
+   "tld": ".ec",
+   "callingCodes": [
+    "+593"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "es-EC"
+   ],
+   "neighbours": [
+    "PE",
+    "CO"
+   ]
+  },
+  "EE": {
+   "iso3": "EST",
+   "numeric": "233",
+   "capital": "Tallinn",
+   "area": 45226,
+   "population": 1366475,
+   "continent": "EU",
+   "tld": ".ee",
+   "callingCodes": [
+    "+372"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "et",
+    "ru"
+   ],
+   "neighbours": [
+    "RU",
+    "LV"
+   ]
+  },
+  "EG": {
+   "iso3": "EGY",
+   "numeric": "818",
+   "capital": "Cairo",
+   "area": 1001450,
+   "population": 118365995,
+   "continent": "AF",
+   "tld": ".eg",
+   "callingCodes": [
+    "+20"
+   ],
+   "currency": {
+    "code": "EGP",
+    "name": "Pound"
+   },
+   "languages": [
+    "ar-EG",
+    "en",
+    "fr"
+   ],
+   "neighbours": [
+    "LY",
+    "SD",
+    "IL",
+    "PS"
+   ]
+  },
+  "EH": {
+   "iso3": "ESH",
+   "numeric": "732",
+   "capital": "El-Aaiun",
+   "area": 266000,
+   "population": 273008,
+   "continent": "AF",
+   "tld": ".eh",
+   "callingCodes": [
+    "+212"
+   ],
+   "currency": {
+    "code": "MAD",
+    "name": "Dirham"
+   },
+   "languages": [
+    "ar",
+    "mey"
+   ],
+   "neighbours": [
+    "DZ",
+    "MR",
+    "MA"
+   ]
+  },
+  "ER": {
+   "iso3": "ERI",
+   "numeric": "232",
+   "capital": "Asmara",
+   "area": 121320,
+   "population": 3607003,
+   "continent": "AF",
+   "tld": ".er",
+   "callingCodes": [
+    "+291"
+   ],
+   "currency": {
+    "code": "ERN",
+    "name": "Nakfa"
+   },
+   "languages": [
+    "aa-ER",
+    "ar",
+    "tig",
+    "kun",
+    "ti-ER"
+   ],
+   "neighbours": [
+    "ET",
+    "SD",
+    "DJ"
+   ]
+  },
+  "ES": {
+   "iso3": "ESP",
+   "numeric": "724",
+   "capital": "Madrid",
+   "area": 504782,
+   "population": 49355143,
+   "continent": "EU",
+   "tld": ".es",
+   "callingCodes": [
+    "+34"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "es-ES",
+    "ca",
+    "gl",
+    "eu",
+    "oc"
+   ],
+   "neighbours": [
+    "AD",
+    "PT",
+    "GI",
+    "FR",
+    "MA"
+   ]
+  },
+  "ET": {
+   "iso3": "ETH",
+   "numeric": "231",
+   "capital": "Addis Ababa",
+   "area": 1127127,
+   "population": 135472051,
+   "continent": "AF",
+   "tld": ".et",
+   "callingCodes": [
+    "+251"
+   ],
+   "currency": {
+    "code": "ETB",
+    "name": "Birr"
+   },
+   "languages": [
+    "am",
+    "en-ET",
+    "om-ET",
+    "ti-ET",
+    "so-ET",
+    "sid"
+   ],
+   "neighbours": [
+    "ER",
+    "KE",
+    "SD",
+    "SS",
+    "SO",
+    "DJ"
+   ]
+  },
+  "FI": {
+   "iso3": "FIN",
+   "numeric": "246",
+   "capital": "Helsinki",
+   "area": 337030,
+   "population": 5646436,
+   "continent": "EU",
+   "tld": ".fi",
+   "callingCodes": [
+    "+358"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fi-FI",
+    "sv-FI",
+    "smn"
+   ],
+   "neighbours": [
+    "NO",
+    "RU",
+    "SE"
+   ]
+  },
+  "FJ": {
+   "iso3": "FJI",
+   "numeric": "242",
+   "capital": "Suva",
+   "area": 18270,
+   "population": 933154,
+   "continent": "OC",
+   "tld": ".fj",
+   "callingCodes": [
+    "+679"
+   ],
+   "currency": {
+    "code": "FJD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-FJ",
+    "fj"
+   ],
+   "neighbours": []
+  },
+  "FK": {
+   "iso3": "FLK",
+   "numeric": "238",
+   "capital": "Stanley",
+   "area": 12173,
+   "population": 2638,
+   "continent": "SA",
+   "tld": ".fk",
+   "callingCodes": [
+    "+500"
+   ],
+   "currency": {
+    "code": "FKP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en-FK"
+   ],
+   "neighbours": []
+  },
+  "FM": {
+   "iso3": "FSM",
+   "numeric": "583",
+   "capital": "Palikir",
+   "area": 702,
+   "population": 113683,
+   "continent": "OC",
+   "tld": ".fm",
+   "callingCodes": [
+    "+691"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-FM",
+    "chk",
+    "pon",
+    "yap",
+    "kos",
+    "uli",
+    "woe",
+    "nkr",
+    "kpg"
+   ],
+   "neighbours": []
+  },
+  "FO": {
+   "iso3": "FRO",
+   "numeric": "234",
+   "capital": "Torshavn",
+   "area": 1399,
+   "population": 54900,
+   "continent": "EU",
+   "tld": ".fo",
+   "callingCodes": [
+    "+298"
+   ],
+   "currency": {
+    "code": "DKK",
+    "name": "Krone"
+   },
+   "languages": [
+    "fo",
+    "da-FO"
+   ],
+   "neighbours": []
+  },
+  "FR": {
+   "iso3": "FRA",
+   "numeric": "250",
+   "capital": "Paris",
+   "area": 547030,
+   "population": 68720337,
+   "continent": "EU",
+   "tld": ".fr",
+   "callingCodes": [
+    "+33"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-FR",
+    "frp",
+    "br",
+    "co",
+    "ca",
+    "eu",
+    "oc"
+   ],
+   "neighbours": [
+    "CH",
+    "DE",
+    "BE",
+    "LU",
+    "IT",
+    "AD",
+    "MC",
+    "ES"
+   ]
+  },
+  "GA": {
+   "iso3": "GAB",
+   "numeric": "266",
+   "capital": "Libreville",
+   "area": 267667,
+   "population": 2593130,
+   "continent": "AF",
+   "tld": ".ga",
+   "callingCodes": [
+    "+241"
+   ],
+   "currency": {
+    "code": "XAF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-GA"
+   ],
+   "neighbours": [
+    "CM",
+    "GQ",
+    "CG"
+   ]
+  },
+  "GB": {
+   "iso3": "GBR",
+   "numeric": "826",
+   "capital": "London",
+   "area": 244820,
+   "population": 69487000,
+   "continent": "EU",
+   "tld": ".uk",
+   "callingCodes": [
+    "+44"
+   ],
+   "currency": {
+    "code": "GBP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en-GB",
+    "cy-GB",
+    "gd"
+   ],
+   "neighbours": [
+    "IE"
+   ]
+  },
+  "GD": {
+   "iso3": "GRD",
+   "numeric": "308",
+   "capital": "St. George's",
+   "area": 344,
+   "population": 117303,
+   "continent": "NA",
+   "tld": ".gd",
+   "callingCodes": [
+    "+1-473"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-GD"
+   ],
+   "neighbours": []
+  },
+  "GE": {
+   "iso3": "GEO",
+   "numeric": "268",
+   "capital": "Tbilisi",
+   "area": 69700,
+   "population": 3935766,
+   "continent": "AS",
+   "tld": ".ge",
+   "callingCodes": [
+    "+995"
+   ],
+   "currency": {
+    "code": "GEL",
+    "name": "Lari"
+   },
+   "languages": [
+    "ka",
+    "ru",
+    "hy",
+    "az"
+   ],
+   "neighbours": [
+    "AM",
+    "AZ",
+    "TR",
+    "RU"
+   ]
+  },
+  "GF": {
+   "iso3": "GUF",
+   "numeric": "254",
+   "capital": "Cayenne",
+   "area": 91000,
+   "population": 195506,
+   "continent": "SA",
+   "tld": ".gf",
+   "callingCodes": [
+    "+594"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-GF"
+   ],
+   "neighbours": [
+    "SR",
+    "BR"
+   ]
+  },
+  "GG": {
+   "iso3": "GGY",
+   "numeric": "831",
+   "capital": "St Peter Port",
+   "area": 78,
+   "population": 65228,
+   "continent": "EU",
+   "tld": ".gg",
+   "callingCodes": [
+    "+44-1481"
+   ],
+   "currency": {
+    "code": "GBP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en",
+    "nrf"
+   ],
+   "neighbours": []
+  },
+  "GH": {
+   "iso3": "GHA",
+   "numeric": "288",
+   "capital": "Accra",
+   "area": 239460,
+   "population": 35064272,
+   "continent": "AF",
+   "tld": ".gh",
+   "callingCodes": [
+    "+233"
+   ],
+   "currency": {
+    "code": "GHS",
+    "name": "Cedi"
+   },
+   "languages": [
+    "en-GH",
+    "ak",
+    "ee",
+    "tw"
+   ],
+   "neighbours": [
+    "CI",
+    "TG",
+    "BF"
+   ]
+  },
+  "GI": {
+   "iso3": "GIB",
+   "numeric": "292",
+   "capital": "Gibraltar",
+   "area": 6.5,
+   "population": 40126,
+   "continent": "EU",
+   "tld": ".gi",
+   "callingCodes": [
+    "+350"
+   ],
+   "currency": {
+    "code": "GIP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en-GI",
+    "es",
+    "it",
+    "pt"
+   ],
+   "neighbours": [
+    "ES"
+   ]
+  },
+  "GL": {
+   "iso3": "GRL",
+   "numeric": "304",
+   "capital": "Nuuk",
+   "area": 2166086,
+   "population": 56831,
+   "continent": "NA",
+   "tld": ".gl",
+   "callingCodes": [
+    "+299"
+   ],
+   "currency": {
+    "code": "DKK",
+    "name": "Krone"
+   },
+   "languages": [
+    "kl",
+    "da-GL",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "GM": {
+   "iso3": "GMB",
+   "numeric": "270",
+   "capital": "Banjul",
+   "area": 11300,
+   "population": 2822093,
+   "continent": "AF",
+   "tld": ".gm",
+   "callingCodes": [
+    "+220"
+   ],
+   "currency": {
+    "code": "GMD",
+    "name": "Dalasi"
+   },
+   "languages": [
+    "en-GM",
+    "mnk",
+    "wof",
+    "wo",
+    "ff"
+   ],
+   "neighbours": [
+    "SN"
+   ]
+  },
+  "GN": {
+   "iso3": "GIN",
+   "numeric": "324",
+   "capital": "Conakry",
+   "area": 245857,
+   "population": 15099727,
+   "continent": "AF",
+   "tld": ".gn",
+   "callingCodes": [
+    "+224"
+   ],
+   "currency": {
+    "code": "GNF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-GN"
+   ],
+   "neighbours": [
+    "LR",
+    "SN",
+    "SL",
+    "CI",
+    "GW",
+    "ML"
+   ]
+  },
+  "GP": {
+   "iso3": "GLP",
+   "numeric": "312",
+   "capital": "Basse-Terre",
+   "area": 1780,
+   "population": 443000,
+   "continent": "NA",
+   "tld": ".gp",
+   "callingCodes": [
+    "+590"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-GP"
+   ],
+   "neighbours": []
+  },
+  "GQ": {
+   "iso3": "GNQ",
+   "numeric": "226",
+   "capital": "Ciudad de la Paz",
+   "area": 28051,
+   "population": 1938431,
+   "continent": "AF",
+   "tld": ".gq",
+   "callingCodes": [
+    "+240"
+   ],
+   "currency": {
+    "code": "XAF",
+    "name": "Franc"
+   },
+   "languages": [
+    "es-GQ",
+    "fr",
+    "pt"
+   ],
+   "neighbours": [
+    "GA",
+    "CM"
+   ]
+  },
+  "GR": {
+   "iso3": "GRC",
+   "numeric": "300",
+   "capital": "Athens",
+   "area": 131940,
+   "population": 10413962,
+   "continent": "EU",
+   "tld": ".gr",
+   "callingCodes": [
+    "+30"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "el-GR",
+    "en",
+    "fr"
+   ],
+   "neighbours": [
+    "AL",
+    "MK",
+    "TR",
+    "BG"
+   ]
+  },
+  "GS": {
+   "iso3": "SGS",
+   "numeric": "239",
+   "capital": "Grytviken",
+   "area": 3903,
+   "population": 30,
+   "continent": "AN",
+   "tld": ".gs",
+   "callingCodes": [],
+   "currency": {
+    "code": "GBP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en"
+   ],
+   "neighbours": []
+  },
+  "GT": {
+   "iso3": "GTM",
+   "numeric": "320",
+   "capital": "Guatemala City",
+   "area": 108890,
+   "population": 18687881,
+   "continent": "NA",
+   "tld": ".gt",
+   "callingCodes": [
+    "+502"
+   ],
+   "currency": {
+    "code": "GTQ",
+    "name": "Quetzal"
+   },
+   "languages": [
+    "es-GT"
+   ],
+   "neighbours": [
+    "MX",
+    "HN",
+    "BZ",
+    "SV"
+   ]
+  },
+  "GU": {
+   "iso3": "GUM",
+   "numeric": "316",
+   "capital": "Hagatna",
+   "area": 549,
+   "population": 168999,
+   "continent": "OC",
+   "tld": ".gu",
+   "callingCodes": [
+    "+1-671"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-GU",
+    "ch-GU"
+   ],
+   "neighbours": []
+  },
+  "GW": {
+   "iso3": "GNB",
+   "numeric": "624",
+   "capital": "Bissau",
+   "area": 36120,
+   "population": 2249515,
+   "continent": "AF",
+   "tld": ".gw",
+   "callingCodes": [
+    "+245"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "pt-GW",
+    "pov"
+   ],
+   "neighbours": [
+    "SN",
+    "GN"
+   ]
+  },
+  "GY": {
+   "iso3": "GUY",
+   "numeric": "328",
+   "capital": "Georgetown",
+   "area": 214970,
+   "population": 835986,
+   "continent": "SA",
+   "tld": ".gy",
+   "callingCodes": [
+    "+592"
+   ],
+   "currency": {
+    "code": "GYD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-GY"
+   ],
+   "neighbours": [
+    "SR",
+    "BR",
+    "VE"
+   ]
+  },
+  "HK": {
+   "iso3": "HKG",
+   "numeric": "344",
+   "capital": "Hong Kong",
+   "area": 1092,
+   "population": 7498900,
+   "continent": "AS",
+   "tld": ".hk",
+   "callingCodes": [
+    "+852"
+   ],
+   "currency": {
+    "code": "HKD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "zh-HK",
+    "yue",
+    "zh",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "HM": {
+   "iso3": "HMD",
+   "numeric": "334",
+   "capital": null,
+   "area": 412,
+   "population": null,
+   "continent": "AN",
+   "tld": ".hm",
+   "callingCodes": [],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [],
+   "neighbours": []
+  },
+  "HN": {
+   "iso3": "HND",
+   "numeric": "340",
+   "capital": "Tegucigalpa",
+   "area": 112090,
+   "population": 11005850,
+   "continent": "NA",
+   "tld": ".hn",
+   "callingCodes": [
+    "+504"
+   ],
+   "currency": {
+    "code": "HNL",
+    "name": "Lempira"
+   },
+   "languages": [
+    "es-HN",
+    "cab",
+    "miq"
+   ],
+   "neighbours": [
+    "GT",
+    "NI",
+    "SV"
+   ]
+  },
+  "HR": {
+   "iso3": "HRV",
+   "numeric": "191",
+   "capital": "Zagreb",
+   "area": 56542,
+   "population": 3876200,
+   "continent": "EU",
+   "tld": ".hr",
+   "callingCodes": [
+    "+385"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "hr-HR",
+    "sr"
+   ],
+   "neighbours": [
+    "HU",
+    "SI",
+    "BA",
+    "ME",
+    "RS"
+   ]
+  },
+  "HT": {
+   "iso3": "HTI",
+   "numeric": "332",
+   "capital": "Port-au-Prince",
+   "area": 27750,
+   "population": 11906095,
+   "continent": "NA",
+   "tld": ".ht",
+   "callingCodes": [
+    "+509"
+   ],
+   "currency": {
+    "code": "HTG",
+    "name": "Gourde"
+   },
+   "languages": [
+    "ht",
+    "fr-HT"
+   ],
+   "neighbours": [
+    "DO"
+   ]
+  },
+  "HU": {
+   "iso3": "HUN",
+   "numeric": "348",
+   "capital": "Budapest",
+   "area": 93030,
+   "population": 9514251,
+   "continent": "EU",
+   "tld": ".hu",
+   "callingCodes": [
+    "+36"
+   ],
+   "currency": {
+    "code": "HUF",
+    "name": "Forint"
+   },
+   "languages": [
+    "hu-HU"
+   ],
+   "neighbours": [
+    "SK",
+    "SI",
+    "RO",
+    "UA",
+    "HR",
+    "AT",
+    "RS"
+   ]
+  },
+  "ID": {
+   "iso3": "IDN",
+   "numeric": "360",
+   "capital": "Jakarta",
+   "area": 1919440,
+   "population": 285721236,
+   "continent": "AS",
+   "tld": ".id",
+   "callingCodes": [
+    "+62"
+   ],
+   "currency": {
+    "code": "IDR",
+    "name": "Rupiah"
+   },
+   "languages": [
+    "id",
+    "en",
+    "nl",
+    "jv"
+   ],
+   "neighbours": [
+    "PG",
+    "TL",
+    "MY"
+   ]
+  },
+  "IE": {
+   "iso3": "IRL",
+   "numeric": "372",
+   "capital": "Dublin",
+   "area": 70280,
+   "population": 5484367,
+   "continent": "EU",
+   "tld": ".ie",
+   "callingCodes": [
+    "+353"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "en-IE",
+    "ga-IE"
+   ],
+   "neighbours": [
+    "GB"
+   ]
+  },
+  "IL": {
+   "iso3": "ISR",
+   "numeric": "376",
+   "capital": "Jerusalem",
+   "area": 20770,
+   "population": 10122800,
+   "continent": "AS",
+   "tld": ".il",
+   "callingCodes": [
+    "+972"
+   ],
+   "currency": {
+    "code": "ILS",
+    "name": "Shekel"
+   },
+   "languages": [
+    "he",
+    "ar-IL",
+    "en-IL"
+   ],
+   "neighbours": [
+    "SY",
+    "JO",
+    "LB",
+    "EG",
+    "PS"
+   ]
+  },
+  "IM": {
+   "iso3": "IMN",
+   "numeric": "833",
+   "capital": "Douglas",
+   "area": 572,
+   "population": 84118,
+   "continent": "EU",
+   "tld": ".im",
+   "callingCodes": [
+    "+44-1624"
+   ],
+   "currency": {
+    "code": "GBP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en",
+    "gv"
+   ],
+   "neighbours": []
+  },
+  "IN": {
+   "iso3": "IND",
+   "numeric": "356",
+   "capital": "New Delhi",
+   "area": 3287590,
+   "population": 1463865525,
+   "continent": "AS",
+   "tld": ".in",
+   "callingCodes": [
+    "+91"
+   ],
+   "currency": {
+    "code": "INR",
+    "name": "Rupee"
+   },
+   "languages": [
+    "en-IN",
+    "hi",
+    "bn",
+    "te",
+    "mr",
+    "ta",
+    "ur",
+    "gu",
+    "kn",
+    "ml",
+    "or",
+    "pa",
+    "as",
+    "bh",
+    "sat",
+    "ks",
+    "ne",
+    "sd",
+    "kok",
+    "doi",
+    "mni",
+    "sit",
+    "sa",
+    "fr",
+    "lus",
+    "inc"
+   ],
+   "neighbours": [
+    "CN",
+    "NP",
+    "MM",
+    "BT",
+    "PK",
+    "BD"
+   ]
+  },
+  "IO": {
+   "iso3": "IOT",
+   "numeric": "086",
+   "capital": "Diego Garcia",
+   "area": 60,
+   "population": 4000,
+   "continent": "AS",
+   "tld": ".io",
+   "callingCodes": [
+    "+246"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-IO"
+   ],
+   "neighbours": []
+  },
+  "IQ": {
+   "iso3": "IRQ",
+   "numeric": "368",
+   "capital": "Baghdad",
+   "area": 437072,
+   "population": 47020774,
+   "continent": "AS",
+   "tld": ".iq",
+   "callingCodes": [
+    "+964"
+   ],
+   "currency": {
+    "code": "IQD",
+    "name": "Dinar"
+   },
+   "languages": [
+    "ar-IQ",
+    "ku",
+    "hy"
+   ],
+   "neighbours": [
+    "SY",
+    "SA",
+    "IR",
+    "JO",
+    "TR",
+    "KW"
+   ]
+  },
+  "IR": {
+   "iso3": "IRN",
+   "numeric": "364",
+   "capital": "Tehran",
+   "area": 1648000,
+   "population": 92417681,
+   "continent": "AS",
+   "tld": ".ir",
+   "callingCodes": [
+    "+98"
+   ],
+   "currency": {
+    "code": "IRR",
+    "name": "Rial"
+   },
+   "languages": [
+    "fa-IR",
+    "ku"
+   ],
+   "neighbours": [
+    "TM",
+    "AF",
+    "IQ",
+    "AM",
+    "PK",
+    "AZ",
+    "TR"
+   ]
+  },
+  "IS": {
+   "iso3": "ISL",
+   "numeric": "352",
+   "capital": "Reykjavik",
+   "area": 103000,
+   "population": 392404,
+   "continent": "EU",
+   "tld": ".is",
+   "callingCodes": [
+    "+354"
+   ],
+   "currency": {
+    "code": "ISK",
+    "name": "Krona"
+   },
+   "languages": [
+    "is",
+    "en",
+    "de",
+    "da",
+    "sv",
+    "no"
+   ],
+   "neighbours": []
+  },
+  "IT": {
+   "iso3": "ITA",
+   "numeric": "380",
+   "capital": "Rome",
+   "area": 301230,
+   "population": 58915656,
+   "continent": "EU",
+   "tld": ".it",
+   "callingCodes": [
+    "+39"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "it-IT",
+    "de-IT",
+    "fr-IT",
+    "sc",
+    "ca",
+    "co",
+    "sl"
+   ],
+   "neighbours": [
+    "CH",
+    "VA",
+    "SI",
+    "SM",
+    "FR",
+    "AT"
+   ]
+  },
+  "JE": {
+   "iso3": "JEY",
+   "numeric": "832",
+   "capital": "Saint Helier",
+   "area": 116,
+   "population": 90812,
+   "continent": "EU",
+   "tld": ".je",
+   "callingCodes": [
+    "+44-1534"
+   ],
+   "currency": {
+    "code": "GBP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en",
+    "fr",
+    "nrf"
+   ],
+   "neighbours": []
+  },
+  "JM": {
+   "iso3": "JAM",
+   "numeric": "388",
+   "capital": "Kingston",
+   "area": 10991,
+   "population": 2837077,
+   "continent": "NA",
+   "tld": ".jm",
+   "callingCodes": [
+    "+1-876"
+   ],
+   "currency": {
+    "code": "JMD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-JM"
+   ],
+   "neighbours": []
+  },
+  "JO": {
+   "iso3": "JOR",
+   "numeric": "400",
+   "capital": "Amman",
+   "area": 92300,
+   "population": 11520684,
+   "continent": "AS",
+   "tld": ".jo",
+   "callingCodes": [
+    "+962"
+   ],
+   "currency": {
+    "code": "JOD",
+    "name": "Dinar"
+   },
+   "languages": [
+    "ar-JO",
+    "en"
+   ],
+   "neighbours": [
+    "SY",
+    "SA",
+    "IQ",
+    "IL",
+    "PS"
+   ]
+  },
+  "JP": {
+   "iso3": "JPN",
+   "numeric": "392",
+   "capital": "Tokyo",
+   "area": 377835,
+   "population": 123366734,
+   "continent": "AS",
+   "tld": ".jp",
+   "callingCodes": [
+    "+81"
+   ],
+   "currency": {
+    "code": "JPY",
+    "name": "Yen"
+   },
+   "languages": [
+    "ja"
+   ],
+   "neighbours": []
+  },
+  "KE": {
+   "iso3": "KEN",
+   "numeric": "404",
+   "capital": "Nairobi",
+   "area": 582650,
+   "population": 57532493,
+   "continent": "AF",
+   "tld": ".ke",
+   "callingCodes": [
+    "+254"
+   ],
+   "currency": {
+    "code": "KES",
+    "name": "Shilling"
+   },
+   "languages": [
+    "en-KE",
+    "sw-KE"
+   ],
+   "neighbours": [
+    "ET",
+    "TZ",
+    "SS",
+    "SO",
+    "UG"
+   ]
+  },
+  "KG": {
+   "iso3": "KGZ",
+   "numeric": "417",
+   "capital": "Bishkek",
+   "area": 198500,
+   "population": 7343064,
+   "continent": "AS",
+   "tld": ".kg",
+   "callingCodes": [
+    "+996"
+   ],
+   "currency": {
+    "code": "KGS",
+    "name": "Som"
+   },
+   "languages": [
+    "ky",
+    "uz",
+    "ru"
+   ],
+   "neighbours": [
+    "CN",
+    "TJ",
+    "UZ",
+    "KZ"
+   ]
+  },
+  "KH": {
+   "iso3": "KHM",
+   "numeric": "116",
+   "capital": "Phnom Penh",
+   "area": 181040,
+   "population": 17847982,
+   "continent": "AS",
+   "tld": ".kh",
+   "callingCodes": [
+    "+855"
+   ],
+   "currency": {
+    "code": "KHR",
+    "name": "Riels"
+   },
+   "languages": [
+    "km",
+    "fr",
+    "en"
+   ],
+   "neighbours": [
+    "LA",
+    "TH",
+    "VN"
+   ]
+  },
+  "KI": {
+   "iso3": "KIR",
+   "numeric": "296",
+   "capital": "Tarawa",
+   "area": 811,
+   "population": 136488,
+   "continent": "OC",
+   "tld": ".ki",
+   "callingCodes": [
+    "+686"
+   ],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-KI",
+    "gil"
+   ],
+   "neighbours": []
+  },
+  "KM": {
+   "iso3": "COM",
+   "numeric": "174",
+   "capital": "Moroni",
+   "area": 2170,
+   "population": 882847,
+   "continent": "AF",
+   "tld": ".km",
+   "callingCodes": [
+    "+269"
+   ],
+   "currency": {
+    "code": "KMF",
+    "name": "Franc"
+   },
+   "languages": [
+    "ar",
+    "fr-KM"
+   ],
+   "neighbours": []
+  },
+  "KN": {
+   "iso3": "KNA",
+   "numeric": "659",
+   "capital": "Basseterre",
+   "area": 261,
+   "population": 46922,
+   "continent": "NA",
+   "tld": ".kn",
+   "callingCodes": [
+    "+1-869"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-KN"
+   ],
+   "neighbours": []
+  },
+  "KP": {
+   "iso3": "PRK",
+   "numeric": "408",
+   "capital": "Pyongyang",
+   "area": 120540,
+   "population": 26571036,
+   "continent": "AS",
+   "tld": ".kp",
+   "callingCodes": [
+    "+850"
+   ],
+   "currency": {
+    "code": "KPW",
+    "name": "Won"
+   },
+   "languages": [
+    "ko-KP"
+   ],
+   "neighbours": [
+    "CN",
+    "KR",
+    "RU"
+   ]
+  },
+  "KR": {
+   "iso3": "KOR",
+   "numeric": "410",
+   "capital": "Seoul",
+   "area": 98480,
+   "population": 51684564,
+   "continent": "AS",
+   "tld": ".kr",
+   "callingCodes": [
+    "+82"
+   ],
+   "currency": {
+    "code": "KRW",
+    "name": "Won"
+   },
+   "languages": [
+    "ko-KR",
+    "en"
+   ],
+   "neighbours": [
+    "KP"
+   ]
+  },
+  "KW": {
+   "iso3": "KWT",
+   "numeric": "414",
+   "capital": "Kuwait City",
+   "area": 17820,
+   "population": 4865298,
+   "continent": "AS",
+   "tld": ".kw",
+   "callingCodes": [
+    "+965"
+   ],
+   "currency": {
+    "code": "KWD",
+    "name": "Dinar"
+   },
+   "languages": [
+    "ar-KW",
+    "en"
+   ],
+   "neighbours": [
+    "SA",
+    "IQ"
+   ]
+  },
+  "KY": {
+   "iso3": "CYM",
+   "numeric": "136",
+   "capital": "George Town",
+   "area": 262,
+   "population": 75844,
+   "continent": "NA",
+   "tld": ".ky",
+   "callingCodes": [
+    "+1-345"
+   ],
+   "currency": {
+    "code": "KYD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-KY"
+   ],
+   "neighbours": []
+  },
+  "KZ": {
+   "iso3": "KAZ",
+   "numeric": "398",
+   "capital": "Nur-Sultan",
+   "area": 2717300,
+   "population": 20843754,
+   "continent": "AS",
+   "tld": ".kz",
+   "callingCodes": [
+    "+7"
+   ],
+   "currency": {
+    "code": "KZT",
+    "name": "Tenge"
+   },
+   "languages": [
+    "kk",
+    "ru"
+   ],
+   "neighbours": [
+    "TM",
+    "CN",
+    "KG",
+    "UZ",
+    "RU"
+   ]
+  },
+  "LA": {
+   "iso3": "LAO",
+   "numeric": "418",
+   "capital": "Vientiane",
+   "area": 236800,
+   "population": 7873046,
+   "continent": "AS",
+   "tld": ".la",
+   "callingCodes": [
+    "+856"
+   ],
+   "currency": {
+    "code": "LAK",
+    "name": "Kip"
+   },
+   "languages": [
+    "lo",
+    "fr",
+    "en"
+   ],
+   "neighbours": [
+    "CN",
+    "MM",
+    "KH",
+    "TH",
+    "VN"
+   ]
+  },
+  "LB": {
+   "iso3": "LBN",
+   "numeric": "422",
+   "capital": "Beirut",
+   "area": 10400,
+   "population": 5849421,
+   "continent": "AS",
+   "tld": ".lb",
+   "callingCodes": [
+    "+961"
+   ],
+   "currency": {
+    "code": "LBP",
+    "name": "Pound"
+   },
+   "languages": [
+    "ar-LB",
+    "fr-LB",
+    "en",
+    "hy"
+   ],
+   "neighbours": [
+    "SY",
+    "IL"
+   ]
+  },
+  "LC": {
+   "iso3": "LCA",
+   "numeric": "662",
+   "capital": "Castries",
+   "area": 616,
+   "population": 180149,
+   "continent": "NA",
+   "tld": ".lc",
+   "callingCodes": [
+    "+1-758"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-LC"
+   ],
+   "neighbours": []
+  },
+  "LI": {
+   "iso3": "LIE",
+   "numeric": "438",
+   "capital": "Vaduz",
+   "area": 160,
+   "population": 41024,
+   "continent": "EU",
+   "tld": ".li",
+   "callingCodes": [
+    "+423"
+   ],
+   "currency": {
+    "code": "CHF",
+    "name": "Franc"
+   },
+   "languages": [
+    "de-LI"
+   ],
+   "neighbours": [
+    "CH",
+    "AT"
+   ]
+  },
+  "LK": {
+   "iso3": "LKA",
+   "numeric": "144",
+   "capital": "Colombo",
+   "area": 65610,
+   "population": 21756000,
+   "continent": "AS",
+   "tld": ".lk",
+   "callingCodes": [
+    "+94"
+   ],
+   "currency": {
+    "code": "LKR",
+    "name": "Rupee"
+   },
+   "languages": [
+    "si",
+    "ta",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "LR": {
+   "iso3": "LBR",
+   "numeric": "430",
+   "capital": "Monrovia",
+   "area": 111370,
+   "population": 5731206,
+   "continent": "AF",
+   "tld": ".lr",
+   "callingCodes": [
+    "+231"
+   ],
+   "currency": {
+    "code": "LRD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-LR"
+   ],
+   "neighbours": [
+    "SL",
+    "CI",
+    "GN"
+   ]
+  },
+  "LS": {
+   "iso3": "LSO",
+   "numeric": "426",
+   "capital": "Maseru",
+   "area": 30355,
+   "population": 2363325,
+   "continent": "AF",
+   "tld": ".ls",
+   "callingCodes": [
+    "+266"
+   ],
+   "currency": {
+    "code": "LSL",
+    "name": "Loti"
+   },
+   "languages": [
+    "en-LS",
+    "st",
+    "zu",
+    "xh"
+   ],
+   "neighbours": [
+    "ZA"
+   ]
+  },
+  "LT": {
+   "iso3": "LTU",
+   "numeric": "440",
+   "capital": "Vilnius",
+   "area": 65200,
+   "population": 2888774,
+   "continent": "EU",
+   "tld": ".lt",
+   "callingCodes": [
+    "+370"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "lt",
+    "ru",
+    "pl"
+   ],
+   "neighbours": [
+    "PL",
+    "BY",
+    "RU",
+    "LV"
+   ]
+  },
+  "LU": {
+   "iso3": "LUX",
+   "numeric": "442",
+   "capital": "Luxembourg",
+   "area": 2586,
+   "population": 686970,
+   "continent": "EU",
+   "tld": ".lu",
+   "callingCodes": [
+    "+352"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "lb",
+    "de-LU",
+    "fr-LU"
+   ],
+   "neighbours": [
+    "DE",
+    "BE",
+    "FR"
+   ]
+  },
+  "LV": {
+   "iso3": "LVA",
+   "numeric": "428",
+   "capital": "Riga",
+   "area": 64589,
+   "population": 1847785,
+   "continent": "EU",
+   "tld": ".lv",
+   "callingCodes": [
+    "+371"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "lv",
+    "ru",
+    "lt"
+   ],
+   "neighbours": [
+    "LT",
+    "EE",
+    "BY",
+    "RU"
+   ]
+  },
+  "LY": {
+   "iso3": "LBY",
+   "numeric": "434",
+   "capital": "Tripoli",
+   "area": 1759540,
+   "population": 7458555,
+   "continent": "AF",
+   "tld": ".ly",
+   "callingCodes": [
+    "+218"
+   ],
+   "currency": {
+    "code": "LYD",
+    "name": "Dinar"
+   },
+   "languages": [
+    "ar-LY",
+    "it",
+    "en"
+   ],
+   "neighbours": [
+    "TD",
+    "NE",
+    "DZ",
+    "SD",
+    "TN",
+    "EG"
+   ]
+  },
+  "MA": {
+   "iso3": "MAR",
+   "numeric": "504",
+   "capital": "Rabat",
+   "area": 446550,
+   "population": 38430770,
+   "continent": "AF",
+   "tld": ".ma",
+   "callingCodes": [
+    "+212"
+   ],
+   "currency": {
+    "code": "MAD",
+    "name": "Dirham"
+   },
+   "languages": [
+    "ar-MA",
+    "ber",
+    "fr"
+   ],
+   "neighbours": [
+    "DZ",
+    "EH",
+    "ES"
+   ]
+  },
+  "MC": {
+   "iso3": "MCO",
+   "numeric": "492",
+   "capital": "Monaco",
+   "area": 1.95,
+   "population": 38341,
+   "continent": "EU",
+   "tld": ".mc",
+   "callingCodes": [
+    "+377"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-MC",
+    "en",
+    "it"
+   ],
+   "neighbours": [
+    "FR"
+   ]
+  },
+  "MD": {
+   "iso3": "MDA",
+   "numeric": "498",
+   "capital": "Chisinau",
+   "area": 33843,
+   "population": 2360527,
+   "continent": "EU",
+   "tld": ".md",
+   "callingCodes": [
+    "+373"
+   ],
+   "currency": {
+    "code": "MDL",
+    "name": "Leu"
+   },
+   "languages": [
+    "ro",
+    "ru",
+    "gag",
+    "tr"
+   ],
+   "neighbours": [
+    "RO",
+    "UA"
+   ]
+  },
+  "ME": {
+   "iso3": "MNE",
+   "numeric": "499",
+   "capital": "Podgorica",
+   "area": 14026,
+   "population": 623129,
+   "continent": "EU",
+   "tld": ".me",
+   "callingCodes": [
+    "+382"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "sr",
+    "hu",
+    "bs",
+    "sq",
+    "hr",
+    "rom"
+   ],
+   "neighbours": [
+    "AL",
+    "HR",
+    "BA",
+    "RS",
+    "XK"
+   ]
+  },
+  "MF": {
+   "iso3": "MAF",
+   "numeric": "663",
+   "capital": "Marigot",
+   "area": 53,
+   "population": 24941,
+   "continent": "NA",
+   "tld": ".gp",
+   "callingCodes": [
+    "+590"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr"
+   ],
+   "neighbours": [
+    "SX"
+   ]
+  },
+  "MG": {
+   "iso3": "MDG",
+   "numeric": "450",
+   "capital": "Antananarivo",
+   "area": 587040,
+   "population": 32740678,
+   "continent": "AF",
+   "tld": ".mg",
+   "callingCodes": [
+    "+261"
+   ],
+   "currency": {
+    "code": "MGA",
+    "name": "Ariary"
+   },
+   "languages": [
+    "fr-MG",
+    "mg"
+   ],
+   "neighbours": []
+  },
+  "MH": {
+   "iso3": "MHL",
+   "numeric": "584",
+   "capital": "Majuro",
+   "area": 181.3,
+   "population": 36282,
+   "continent": "OC",
+   "tld": ".mh",
+   "callingCodes": [
+    "+692"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "mh",
+    "en-MH"
+   ],
+   "neighbours": []
+  },
+  "MK": {
+   "iso3": "MKD",
+   "numeric": "807",
+   "capital": "Skopje",
+   "area": 25333,
+   "population": 1820909,
+   "continent": "EU",
+   "tld": ".mk",
+   "callingCodes": [
+    "+389"
+   ],
+   "currency": {
+    "code": "MKD",
+    "name": "Denar"
+   },
+   "languages": [
+    "mk",
+    "sq",
+    "tr",
+    "rmm",
+    "sr"
+   ],
+   "neighbours": [
+    "AL",
+    "GR",
+    "BG",
+    "RS",
+    "XK"
+   ]
+  },
+  "ML": {
+   "iso3": "MLI",
+   "numeric": "466",
+   "capital": "Bamako",
+   "area": 1240000,
+   "population": 25198821,
+   "continent": "AF",
+   "tld": ".ml",
+   "callingCodes": [
+    "+223"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-ML",
+    "bm"
+   ],
+   "neighbours": [
+    "SN",
+    "NE",
+    "DZ",
+    "CI",
+    "GN",
+    "MR",
+    "BF"
+   ]
+  },
+  "MM": {
+   "iso3": "MMR",
+   "numeric": "104",
+   "capital": "Nay Pyi Taw",
+   "area": 678500,
+   "population": 54850648,
+   "continent": "AS",
+   "tld": ".mm",
+   "callingCodes": [
+    "+95"
+   ],
+   "currency": {
+    "code": "MMK",
+    "name": "Kyat"
+   },
+   "languages": [
+    "my"
+   ],
+   "neighbours": [
+    "CN",
+    "LA",
+    "TH",
+    "BD",
+    "IN"
+   ]
+  },
+  "MN": {
+   "iso3": "MNG",
+   "numeric": "496",
+   "capital": "Ulaanbaatar",
+   "area": 1565000,
+   "population": 3568978,
+   "continent": "AS",
+   "tld": ".mn",
+   "callingCodes": [
+    "+976"
+   ],
+   "currency": {
+    "code": "MNT",
+    "name": "Tugrik"
+   },
+   "languages": [
+    "mn",
+    "ru"
+   ],
+   "neighbours": [
+    "CN",
+    "RU"
+   ]
+  },
+  "MO": {
+   "iso3": "MAC",
+   "numeric": "446",
+   "capital": "Macao",
+   "area": 33,
+   "population": 685900,
+   "continent": "AS",
+   "tld": ".mo",
+   "callingCodes": [
+    "+853"
+   ],
+   "currency": {
+    "code": "MOP",
+    "name": "Pataca"
+   },
+   "languages": [
+    "zh",
+    "zh-MO",
+    "pt"
+   ],
+   "neighbours": []
+  },
+  "MP": {
+   "iso3": "MNP",
+   "numeric": "580",
+   "capital": "Saipan",
+   "area": 477,
+   "population": 43541,
+   "continent": "OC",
+   "tld": ".mp",
+   "callingCodes": [
+    "+1-670"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "fil",
+    "tl",
+    "zh",
+    "ch-MP",
+    "en-MP"
+   ],
+   "neighbours": []
+  },
+  "MQ": {
+   "iso3": "MTQ",
+   "numeric": "474",
+   "capital": "Fort-de-France",
+   "area": 1100,
+   "population": 432900,
+   "continent": "NA",
+   "tld": ".mq",
+   "callingCodes": [
+    "+596"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-MQ"
+   ],
+   "neighbours": []
+  },
+  "MR": {
+   "iso3": "MRT",
+   "numeric": "478",
+   "capital": "Nouakchott",
+   "area": 1030700,
+   "population": 5315065,
+   "continent": "AF",
+   "tld": ".mr",
+   "callingCodes": [
+    "+222"
+   ],
+   "currency": {
+    "code": "MRU",
+    "name": "Ouguiya"
+   },
+   "languages": [
+    "ar-MR",
+    "fuc",
+    "snk",
+    "fr",
+    "mey",
+    "wo"
+   ],
+   "neighbours": [
+    "SN",
+    "DZ",
+    "EH",
+    "ML"
+   ]
+  },
+  "MS": {
+   "iso3": "MSR",
+   "numeric": "500",
+   "capital": "Plymouth",
+   "area": 102,
+   "population": 9341,
+   "continent": "NA",
+   "tld": ".ms",
+   "callingCodes": [
+    "+1-664"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-MS"
+   ],
+   "neighbours": []
+  },
+  "MT": {
+   "iso3": "MLT",
+   "numeric": "470",
+   "capital": "Valletta",
+   "area": 316,
+   "population": 579704,
+   "continent": "EU",
+   "tld": ".mt",
+   "callingCodes": [
+    "+356"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "mt",
+    "en-MT"
+   ],
+   "neighbours": []
+  },
+  "MU": {
+   "iso3": "MUS",
+   "numeric": "480",
+   "capital": "Port Louis",
+   "area": 2040,
+   "population": 1243741,
+   "continent": "AF",
+   "tld": ".mu",
+   "callingCodes": [
+    "+230"
+   ],
+   "currency": {
+    "code": "MUR",
+    "name": "Rupee"
+   },
+   "languages": [
+    "en-MU",
+    "bho",
+    "fr"
+   ],
+   "neighbours": []
+  },
+  "MV": {
+   "iso3": "MDV",
+   "numeric": "462",
+   "capital": "Male",
+   "area": 300,
+   "population": 529676,
+   "continent": "AS",
+   "tld": ".mv",
+   "callingCodes": [
+    "+960"
+   ],
+   "currency": {
+    "code": "MVR",
+    "name": "Rufiyaa"
+   },
+   "languages": [
+    "dv",
+    "en"
+   ],
+   "neighbours": []
+  },
+  "MW": {
+   "iso3": "MWI",
+   "numeric": "454",
+   "capital": "Lilongwe",
+   "area": 118480,
+   "population": 22216120,
+   "continent": "AF",
+   "tld": ".mw",
+   "callingCodes": [
+    "+265"
+   ],
+   "currency": {
+    "code": "MWK",
+    "name": "Kwacha"
+   },
+   "languages": [
+    "ny",
+    "yao",
+    "tum",
+    "swk"
+   ],
+   "neighbours": [
+    "TZ",
+    "MZ",
+    "ZM"
+   ]
+  },
+  "MX": {
+   "iso3": "MEX",
+   "numeric": "484",
+   "capital": "Mexico City",
+   "area": 1972550,
+   "population": 131946900,
+   "continent": "NA",
+   "tld": ".mx",
+   "callingCodes": [
+    "+52"
+   ],
+   "currency": {
+    "code": "MXN",
+    "name": "Peso"
+   },
+   "languages": [
+    "es-MX"
+   ],
+   "neighbours": [
+    "GT",
+    "US",
+    "BZ"
+   ]
+  },
+  "MY": {
+   "iso3": "MYS",
+   "numeric": "458",
+   "capital": "Kuala Lumpur",
+   "area": 329750,
+   "population": 35977838,
+   "continent": "AS",
+   "tld": ".my",
+   "callingCodes": [
+    "+60"
+   ],
+   "currency": {
+    "code": "MYR",
+    "name": "Ringgit"
+   },
+   "languages": [
+    "ms-MY",
+    "en",
+    "zh",
+    "ta",
+    "te",
+    "ml",
+    "pa",
+    "th"
+   ],
+   "neighbours": [
+    "BN",
+    "TH",
+    "ID"
+   ]
+  },
+  "MZ": {
+   "iso3": "MOZ",
+   "numeric": "508",
+   "capital": "Maputo",
+   "area": 801590,
+   "population": 35631653,
+   "continent": "AF",
+   "tld": ".mz",
+   "callingCodes": [
+    "+258"
+   ],
+   "currency": {
+    "code": "MZN",
+    "name": "Metical"
+   },
+   "languages": [
+    "pt-MZ",
+    "vmw"
+   ],
+   "neighbours": [
+    "ZW",
+    "TZ",
+    "SZ",
+    "ZA",
+    "ZM",
+    "MW"
+   ]
+  },
+  "NA": {
+   "iso3": "NAM",
+   "numeric": "516",
+   "capital": "Windhoek",
+   "area": 825418,
+   "population": 3092816,
+   "continent": "AF",
+   "tld": ".na",
+   "callingCodes": [
+    "+264"
+   ],
+   "currency": {
+    "code": "NAD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-NA",
+    "af",
+    "de",
+    "hz",
+    "naq"
+   ],
+   "neighbours": [
+    "ZA",
+    "BW",
+    "ZM",
+    "AO"
+   ]
+  },
+  "NC": {
+   "iso3": "NCL",
+   "numeric": "540",
+   "capital": "Noumea",
+   "area": 19060,
+   "population": 295333,
+   "continent": "OC",
+   "tld": ".nc",
+   "callingCodes": [
+    "+687"
+   ],
+   "currency": {
+    "code": "XPF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-NC"
+   ],
+   "neighbours": []
+  },
+  "NE": {
+   "iso3": "NER",
+   "numeric": "562",
+   "capital": "Niamey",
+   "area": 1267000,
+   "population": 27917831,
+   "continent": "AF",
+   "tld": ".ne",
+   "callingCodes": [
+    "+227"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-NE",
+    "ha",
+    "kr",
+    "dje"
+   ],
+   "neighbours": [
+    "TD",
+    "BJ",
+    "DZ",
+    "LY",
+    "BF",
+    "NG",
+    "ML"
+   ]
+  },
+  "NF": {
+   "iso3": "NFK",
+   "numeric": "574",
+   "capital": "Kingston",
+   "area": 34.6,
+   "population": 1828,
+   "continent": "OC",
+   "tld": ".nf",
+   "callingCodes": [
+    "+672"
+   ],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-NF"
+   ],
+   "neighbours": []
+  },
+  "NG": {
+   "iso3": "NGA",
+   "numeric": "566",
+   "capital": "Abuja",
+   "area": 923768,
+   "population": 237527782,
+   "continent": "AF",
+   "tld": ".ng",
+   "callingCodes": [
+    "+234"
+   ],
+   "currency": {
+    "code": "NGN",
+    "name": "Naira"
+   },
+   "languages": [
+    "en-NG",
+    "ha",
+    "yo",
+    "ig",
+    "ff"
+   ],
+   "neighbours": [
+    "TD",
+    "NE",
+    "BJ",
+    "CM"
+   ]
+  },
+  "NI": {
+   "iso3": "NIC",
+   "numeric": "558",
+   "capital": "Managua",
+   "area": 129494,
+   "population": 7007502,
+   "continent": "NA",
+   "tld": ".ni",
+   "callingCodes": [
+    "+505"
+   ],
+   "currency": {
+    "code": "NIO",
+    "name": "Cordoba"
+   },
+   "languages": [
+    "es-NI",
+    "en"
+   ],
+   "neighbours": [
+    "CR",
+    "HN"
+   ]
+  },
+  "NL": {
+   "iso3": "NLD",
+   "numeric": "528",
+   "capital": "Amsterdam",
+   "area": 41526,
+   "population": 18087633,
+   "continent": "EU",
+   "tld": ".nl",
+   "callingCodes": [
+    "+31"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "nl-NL",
+    "fy-NL"
+   ],
+   "neighbours": [
+    "DE",
+    "BE"
+   ]
+  },
+  "NO": {
+   "iso3": "NOR",
+   "numeric": "578",
+   "capital": "Oslo",
+   "area": 324220,
+   "population": 5610870,
+   "continent": "EU",
+   "tld": ".no",
+   "callingCodes": [
+    "+47"
+   ],
+   "currency": {
+    "code": "NOK",
+    "name": "Krone"
+   },
+   "languages": [
+    "no",
+    "nb",
+    "nn",
+    "se",
+    "fi"
+   ],
+   "neighbours": [
+    "FI",
+    "RU",
+    "SE"
+   ]
+  },
+  "NP": {
+   "iso3": "NPL",
+   "numeric": "524",
+   "capital": "Kathmandu",
+   "area": 140800,
+   "population": 29618118,
+   "continent": "AS",
+   "tld": ".np",
+   "callingCodes": [
+    "+977"
+   ],
+   "currency": {
+    "code": "NPR",
+    "name": "Rupee"
+   },
+   "languages": [
+    "ne",
+    "en"
+   ],
+   "neighbours": [
+    "CN",
+    "IN"
+   ]
+  },
+  "NR": {
+   "iso3": "NRU",
+   "numeric": "520",
+   "capital": "Yaren",
+   "area": 21,
+   "population": 12025,
+   "continent": "OC",
+   "tld": ".nr",
+   "callingCodes": [
+    "+674"
+   ],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "na",
+    "en-NR"
+   ],
+   "neighbours": []
+  },
+  "NU": {
+   "iso3": "NIU",
+   "numeric": "570",
+   "capital": "Alofi",
+   "area": 260,
+   "population": 2166,
+   "continent": "OC",
+   "tld": ".nu",
+   "callingCodes": [
+    "+683"
+   ],
+   "currency": {
+    "code": "NZD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "niu",
+    "en-NU"
+   ],
+   "neighbours": []
+  },
+  "NZ": {
+   "iso3": "NZL",
+   "numeric": "554",
+   "capital": "Wellington",
+   "area": 268680,
+   "population": 5324700,
+   "continent": "OC",
+   "tld": ".nz",
+   "callingCodes": [
+    "+64"
+   ],
+   "currency": {
+    "code": "NZD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-NZ",
+    "mi"
+   ],
+   "neighbours": []
+  },
+  "OM": {
+   "iso3": "OMN",
+   "numeric": "512",
+   "capital": "Muscat",
+   "area": 309500,
+   "population": 5494691,
+   "continent": "AS",
+   "tld": ".om",
+   "callingCodes": [
+    "+968"
+   ],
+   "currency": {
+    "code": "OMR",
+    "name": "Rial"
+   },
+   "languages": [
+    "ar-OM",
+    "en",
+    "bal",
+    "ur"
+   ],
+   "neighbours": [
+    "SA",
+    "YE",
+    "AE"
+   ]
+  },
+  "PA": {
+   "iso3": "PAN",
+   "numeric": "591",
+   "capital": "Panama City",
+   "area": 78200,
+   "population": 4571189,
+   "continent": "NA",
+   "tld": ".pa",
+   "callingCodes": [
+    "+507"
+   ],
+   "currency": {
+    "code": "PAB",
+    "name": "Balboa"
+   },
+   "languages": [
+    "es-PA",
+    "en"
+   ],
+   "neighbours": [
+    "CR",
+    "CO"
+   ]
+  },
+  "PE": {
+   "iso3": "PER",
+   "numeric": "604",
+   "capital": "Lima",
+   "area": 1285220,
+   "population": 34576665,
+   "continent": "SA",
+   "tld": ".pe",
+   "callingCodes": [
+    "+51"
+   ],
+   "currency": {
+    "code": "PEN",
+    "name": "Sol"
+   },
+   "languages": [
+    "es-PE",
+    "qu",
+    "ay"
+   ],
+   "neighbours": [
+    "EC",
+    "CL",
+    "BO",
+    "BR",
+    "CO"
+   ]
+  },
+  "PF": {
+   "iso3": "PYF",
+   "numeric": "258",
+   "capital": "Papeete",
+   "area": 4167,
+   "population": 282465,
+   "continent": "OC",
+   "tld": ".pf",
+   "callingCodes": [
+    "+689"
+   ],
+   "currency": {
+    "code": "XPF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-PF",
+    "ty"
+   ],
+   "neighbours": []
+  },
+  "PG": {
+   "iso3": "PNG",
+   "numeric": "598",
+   "capital": "Port Moresby",
+   "area": 462840,
+   "population": 10762817,
+   "continent": "OC",
+   "tld": ".pg",
+   "callingCodes": [
+    "+675"
+   ],
+   "currency": {
+    "code": "PGK",
+    "name": "Kina"
+   },
+   "languages": [
+    "en-PG",
+    "ho",
+    "meu",
+    "tpi"
+   ],
+   "neighbours": [
+    "ID"
+   ]
+  },
+  "PH": {
+   "iso3": "PHL",
+   "numeric": "608",
+   "capital": "Manila",
+   "area": 300000,
+   "population": 116786962,
+   "continent": "AS",
+   "tld": ".ph",
+   "callingCodes": [
+    "+63"
+   ],
+   "currency": {
+    "code": "PHP",
+    "name": "Peso"
+   },
+   "languages": [
+    "tl",
+    "en-PH",
+    "fil",
+    "ceb",
+    "ilo",
+    "hil",
+    "war",
+    "pam",
+    "bik",
+    "bcl",
+    "pag",
+    "mrw",
+    "tsg",
+    "mdh",
+    "cbk",
+    "krj",
+    "sgd",
+    "msb",
+    "akl",
+    "ibg",
+    "yka",
+    "mta",
+    "abx"
+   ],
+   "neighbours": []
+  },
+  "PK": {
+   "iso3": "PAK",
+   "numeric": "586",
+   "capital": "Islamabad",
+   "area": 803940,
+   "population": 255219554,
+   "continent": "AS",
+   "tld": ".pk",
+   "callingCodes": [
+    "+92"
+   ],
+   "currency": {
+    "code": "PKR",
+    "name": "Rupee"
+   },
+   "languages": [
+    "ur-PK",
+    "en-PK",
+    "pa",
+    "sd",
+    "ps",
+    "brh"
+   ],
+   "neighbours": [
+    "CN",
+    "AF",
+    "IR",
+    "IN"
+   ]
+  },
+  "PL": {
+   "iso3": "POL",
+   "numeric": "616",
+   "capital": "Warsaw",
+   "area": 312685,
+   "population": 36435861,
+   "continent": "EU",
+   "tld": ".pl",
+   "callingCodes": [
+    "+48"
+   ],
+   "currency": {
+    "code": "PLN",
+    "name": "Zloty"
+   },
+   "languages": [
+    "pl"
+   ],
+   "neighbours": [
+    "DE",
+    "LT",
+    "SK",
+    "CZ",
+    "BY",
+    "UA",
+    "RU"
+   ]
+  },
+  "PM": {
+   "iso3": "SPM",
+   "numeric": "666",
+   "capital": "Saint-Pierre",
+   "area": 242,
+   "population": 7012,
+   "continent": "NA",
+   "tld": ".pm",
+   "callingCodes": [
+    "+508"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-PM"
+   ],
+   "neighbours": []
+  },
+  "PN": {
+   "iso3": "PCN",
+   "numeric": "612",
+   "capital": "Adamstown",
+   "area": 47,
+   "population": 46,
+   "continent": "OC",
+   "tld": ".pn",
+   "callingCodes": [
+    "+870"
+   ],
+   "currency": {
+    "code": "NZD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-PN"
+   ],
+   "neighbours": []
+  },
+  "PR": {
+   "iso3": "PRI",
+   "numeric": "630",
+   "capital": "San Juan",
+   "area": 9104,
+   "population": 3184835,
+   "continent": "NA",
+   "tld": ".pr",
+   "callingCodes": [
+    "+1-787",
+    "+1-939"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-PR",
+    "es-PR"
+   ],
+   "neighbours": []
+  },
+  "PS": {
+   "iso3": "PSE",
+   "numeric": "275",
+   "capital": "East Jerusalem",
+   "area": 5970,
+   "population": 5413596,
+   "continent": "AS",
+   "tld": ".ps",
+   "callingCodes": [
+    "+970"
+   ],
+   "currency": {
+    "code": "ILS",
+    "name": "Shekel"
+   },
+   "languages": [
+    "ar-PS"
+   ],
+   "neighbours": [
+    "JO",
+    "IL",
+    "EG"
+   ]
+  },
+  "PT": {
+   "iso3": "PRT",
+   "numeric": "620",
+   "capital": "Lisbon",
+   "area": 92391,
+   "population": 10804871,
+   "continent": "EU",
+   "tld": ".pt",
+   "callingCodes": [
+    "+351"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "pt-PT",
+    "mwl"
+   ],
+   "neighbours": [
+    "ES"
+   ]
+  },
+  "PW": {
+   "iso3": "PLW",
+   "numeric": "585",
+   "capital": "Melekeok",
+   "area": 458,
+   "population": 17663,
+   "continent": "OC",
+   "tld": ".pw",
+   "callingCodes": [
+    "+680"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "pau",
+    "sov",
+    "en-PW",
+    "tox",
+    "ja",
+    "fil",
+    "zh"
+   ],
+   "neighbours": []
+  },
+  "PY": {
+   "iso3": "PRY",
+   "numeric": "600",
+   "capital": "Asuncion",
+   "area": 406750,
+   "population": 7013078,
+   "continent": "SA",
+   "tld": ".py",
+   "callingCodes": [
+    "+595"
+   ],
+   "currency": {
+    "code": "PYG",
+    "name": "Guarani"
+   },
+   "languages": [
+    "es-PY",
+    "gn"
+   ],
+   "neighbours": [
+    "BO",
+    "BR",
+    "AR"
+   ]
+  },
+  "QA": {
+   "iso3": "QAT",
+   "numeric": "634",
+   "capital": "Doha",
+   "area": 11437,
+   "population": 2972215,
+   "continent": "AS",
+   "tld": ".qa",
+   "callingCodes": [
+    "+974"
+   ],
+   "currency": {
+    "code": "QAR",
+    "name": "Rial"
+   },
+   "languages": [
+    "ar-QA",
+    "es"
+   ],
+   "neighbours": [
+    "SA"
+   ]
+  },
+  "RE": {
+   "iso3": "REU",
+   "numeric": "638",
+   "capital": "Saint-Denis",
+   "area": 2517,
+   "population": 776948,
+   "continent": "AF",
+   "tld": ".re",
+   "callingCodes": [
+    "+262"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-RE"
+   ],
+   "neighbours": []
+  },
+  "RO": {
+   "iso3": "ROU",
+   "numeric": "642",
+   "capital": "Bucharest",
+   "area": 237500,
+   "population": 19020271,
+   "continent": "EU",
+   "tld": ".ro",
+   "callingCodes": [
+    "+40"
+   ],
+   "currency": {
+    "code": "RON",
+    "name": "Leu"
+   },
+   "languages": [
+    "ro",
+    "hu",
+    "rom"
+   ],
+   "neighbours": [
+    "MD",
+    "HU",
+    "UA",
+    "BG",
+    "RS"
+   ]
+  },
+  "RS": {
+   "iso3": "SRB",
+   "numeric": "688",
+   "capital": "Belgrade",
+   "area": 88361,
+   "population": 6549143,
+   "continent": "EU",
+   "tld": ".rs",
+   "callingCodes": [
+    "+381"
+   ],
+   "currency": {
+    "code": "RSD",
+    "name": "Dinar"
+   },
+   "languages": [
+    "sr",
+    "hu",
+    "bs",
+    "rom"
+   ],
+   "neighbours": [
+    "AL",
+    "HU",
+    "MK",
+    "RO",
+    "HR",
+    "BA",
+    "BG",
+    "ME",
+    "XK"
+   ]
+  },
+  "RU": {
+   "iso3": "RUS",
+   "numeric": "643",
+   "capital": "Moscow",
+   "area": 17100000,
+   "population": 143513328,
+   "continent": "EU",
+   "tld": ".ru",
+   "callingCodes": [
+    "+7"
+   ],
+   "currency": {
+    "code": "RUB",
+    "name": "Ruble"
+   },
+   "languages": [
+    "ru",
+    "tt",
+    "xal",
+    "cau",
+    "ady",
+    "kv",
+    "ce",
+    "tyv",
+    "cv",
+    "udm",
+    "tut",
+    "mns",
+    "bua",
+    "myv",
+    "mdf",
+    "chm",
+    "ba",
+    "inh",
+    "kbd",
+    "krc",
+    "av",
+    "sah",
+    "nog"
+   ],
+   "neighbours": [
+    "GE",
+    "CN",
+    "BY",
+    "UA",
+    "KZ",
+    "LV",
+    "PL",
+    "EE",
+    "LT",
+    "FI",
+    "MN",
+    "NO",
+    "AZ",
+    "KP"
+   ]
+  },
+  "RW": {
+   "iso3": "RWA",
+   "numeric": "646",
+   "capital": "Kigali",
+   "area": 26338,
+   "population": 14569341,
+   "continent": "AF",
+   "tld": ".rw",
+   "callingCodes": [
+    "+250"
+   ],
+   "currency": {
+    "code": "RWF",
+    "name": "Franc"
+   },
+   "languages": [
+    "rw",
+    "en-RW",
+    "fr-RW",
+    "sw"
+   ],
+   "neighbours": [
+    "TZ",
+    "CD",
+    "BI",
+    "UG"
+   ]
+  },
+  "SA": {
+   "iso3": "SAU",
+   "numeric": "682",
+   "capital": "Riyadh",
+   "area": 1960582,
+   "population": 36973555,
+   "continent": "AS",
+   "tld": ".sa",
+   "callingCodes": [
+    "+966"
+   ],
+   "currency": {
+    "code": "SAR",
+    "name": "Rial"
+   },
+   "languages": [
+    "ar-SA"
+   ],
+   "neighbours": [
+    "QA",
+    "OM",
+    "IQ",
+    "YE",
+    "JO",
+    "AE",
+    "KW"
+   ]
+  },
+  "SB": {
+   "iso3": "SLB",
+   "numeric": "090",
+   "capital": "Honiara",
+   "area": 28450,
+   "population": 838645,
+   "continent": "OC",
+   "tld": ".sb",
+   "callingCodes": [
+    "+677"
+   ],
+   "currency": {
+    "code": "SBD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-SB",
+    "tpi"
+   ],
+   "neighbours": []
+  },
+  "SC": {
+   "iso3": "SYC",
+   "numeric": "690",
+   "capital": "Victoria",
+   "area": 455,
+   "population": 122730,
+   "continent": "AF",
+   "tld": ".sc",
+   "callingCodes": [
+    "+248"
+   ],
+   "currency": {
+    "code": "SCR",
+    "name": "Rupee"
+   },
+   "languages": [
+    "en-SC",
+    "fr-SC"
+   ],
+   "neighbours": []
+  },
+  "SD": {
+   "iso3": "SDN",
+   "numeric": "729",
+   "capital": "Khartoum",
+   "area": 1861484,
+   "population": 51662147,
+   "continent": "AF",
+   "tld": ".sd",
+   "callingCodes": [
+    "+249"
+   ],
+   "currency": {
+    "code": "SDG",
+    "name": "Pound"
+   },
+   "languages": [
+    "ar-SD",
+    "en",
+    "fia"
+   ],
+   "neighbours": [
+    "SS",
+    "TD",
+    "EG",
+    "ET",
+    "ER",
+    "LY",
+    "CF"
+   ]
+  },
+  "SE": {
+   "iso3": "SWE",
+   "numeric": "752",
+   "capital": "Stockholm",
+   "area": 449964,
+   "population": 10596620,
+   "continent": "EU",
+   "tld": ".se",
+   "callingCodes": [
+    "+46"
+   ],
+   "currency": {
+    "code": "SEK",
+    "name": "Krona"
+   },
+   "languages": [
+    "sv-SE",
+    "se",
+    "sma",
+    "fi-SE"
+   ],
+   "neighbours": [
+    "NO",
+    "FI"
+   ]
+  },
+  "SG": {
+   "iso3": "SGP",
+   "numeric": "702",
+   "capital": "Singapore",
+   "area": 736,
+   "population": 6111175,
+   "continent": "AS",
+   "tld": ".sg",
+   "callingCodes": [
+    "+65"
+   ],
+   "currency": {
+    "code": "SGD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "cmn",
+    "en-SG",
+    "ms-SG",
+    "ta-SG",
+    "zh-SG"
+   ],
+   "neighbours": []
+  },
+  "SH": {
+   "iso3": "SHN",
+   "numeric": "654",
+   "capital": "Jamestown",
+   "area": 410,
+   "population": 7460,
+   "continent": "AF",
+   "tld": ".sh",
+   "callingCodes": [
+    "+290"
+   ],
+   "currency": {
+    "code": "SHP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en-SH"
+   ],
+   "neighbours": []
+  },
+  "SI": {
+   "iso3": "SVN",
+   "numeric": "705",
+   "capital": "Ljubljana",
+   "area": 20273,
+   "population": 2130986,
+   "continent": "EU",
+   "tld": ".si",
+   "callingCodes": [
+    "+386"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "sl",
+    "sh"
+   ],
+   "neighbours": [
+    "HU",
+    "IT",
+    "HR",
+    "AT"
+   ]
+  },
+  "SJ": {
+   "iso3": "SJM",
+   "numeric": "744",
+   "capital": "Longyearbyen",
+   "area": 62049,
+   "population": 2550,
+   "continent": "EU",
+   "tld": ".sj",
+   "callingCodes": [
+    "+47"
+   ],
+   "currency": {
+    "code": "NOK",
+    "name": "Krone"
+   },
+   "languages": [
+    "no",
+    "ru"
+   ],
+   "neighbours": []
+  },
+  "SK": {
+   "iso3": "SVK",
+   "numeric": "703",
+   "capital": "Bratislava",
+   "area": 48845,
+   "population": 5413813,
+   "continent": "EU",
+   "tld": ".sk",
+   "callingCodes": [
+    "+421"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "sk",
+    "hu"
+   ],
+   "neighbours": [
+    "PL",
+    "HU",
+    "CZ",
+    "UA",
+    "AT"
+   ]
+  },
+  "SL": {
+   "iso3": "SLE",
+   "numeric": "694",
+   "capital": "Freetown",
+   "area": 71740,
+   "population": 8819794,
+   "continent": "AF",
+   "tld": ".sl",
+   "callingCodes": [
+    "+232"
+   ],
+   "currency": {
+    "code": "SLE",
+    "name": "Leone"
+   },
+   "languages": [
+    "en-SL",
+    "men",
+    "tem"
+   ],
+   "neighbours": [
+    "LR",
+    "GN"
+   ]
+  },
+  "SM": {
+   "iso3": "SMR",
+   "numeric": "674",
+   "capital": "San Marino",
+   "area": 61.2,
+   "population": 34109,
+   "continent": "EU",
+   "tld": ".sm",
+   "callingCodes": [
+    "+378"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "it-SM"
+   ],
+   "neighbours": [
+    "IT"
+   ]
+  },
+  "SN": {
+   "iso3": "SEN",
+   "numeric": "686",
+   "capital": "Dakar",
+   "area": 196190,
+   "population": 18931966,
+   "continent": "AF",
+   "tld": ".sn",
+   "callingCodes": [
+    "+221"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-SN",
+    "wo",
+    "fuc",
+    "mnk"
+   ],
+   "neighbours": [
+    "GN",
+    "MR",
+    "GW",
+    "GM",
+    "ML"
+   ]
+  },
+  "SO": {
+   "iso3": "SOM",
+   "numeric": "706",
+   "capital": "Mogadishu",
+   "area": 637657,
+   "population": 19654739,
+   "continent": "AF",
+   "tld": ".so",
+   "callingCodes": [
+    "+252"
+   ],
+   "currency": {
+    "code": "SOS",
+    "name": "Shilling"
+   },
+   "languages": [
+    "so-SO",
+    "ar-SO",
+    "it",
+    "en-SO"
+   ],
+   "neighbours": [
+    "ET",
+    "KE",
+    "DJ"
+   ]
+  },
+  "SR": {
+   "iso3": "SUR",
+   "numeric": "740",
+   "capital": "Paramaribo",
+   "area": 163270,
+   "population": 639850,
+   "continent": "SA",
+   "tld": ".sr",
+   "callingCodes": [
+    "+597"
+   ],
+   "currency": {
+    "code": "SRD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "nl-SR",
+    "en",
+    "srn",
+    "hns",
+    "jv"
+   ],
+   "neighbours": [
+    "GY",
+    "BR",
+    "GF"
+   ]
+  },
+  "SS": {
+   "iso3": "SSD",
+   "numeric": "728",
+   "capital": "Juba",
+   "area": 644329,
+   "population": 12188788,
+   "continent": "AF",
+   "tld": ".ss",
+   "callingCodes": [
+    "+211"
+   ],
+   "currency": {
+    "code": "SSP",
+    "name": "Pound"
+   },
+   "languages": [
+    "en"
+   ],
+   "neighbours": [
+    "CD",
+    "CF",
+    "ET",
+    "KE",
+    "SD",
+    "UG"
+   ]
+  },
+  "ST": {
+   "iso3": "STP",
+   "numeric": "678",
+   "capital": "Sao Tome",
+   "area": 1001,
+   "population": 240254,
+   "continent": "AF",
+   "tld": ".st",
+   "callingCodes": [
+    "+239"
+   ],
+   "currency": {
+    "code": "STN",
+    "name": "Dobra"
+   },
+   "languages": [
+    "pt-ST"
+   ],
+   "neighbours": []
+  },
+  "SV": {
+   "iso3": "SLV",
+   "numeric": "222",
+   "capital": "San Salvador",
+   "area": 21040,
+   "population": 6365503,
+   "continent": "NA",
+   "tld": ".sv",
+   "callingCodes": [
+    "+503"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "es-SV"
+   ],
+   "neighbours": [
+    "GT",
+    "HN"
+   ]
+  },
+  "SX": {
+   "iso3": "SXM",
+   "numeric": "534",
+   "capital": "Philipsburg",
+   "area": 34,
+   "population": 43923,
+   "continent": "NA",
+   "tld": ".sx",
+   "callingCodes": [
+    "+599"
+   ],
+   "currency": {
+    "code": "XCG",
+    "name": "Guilder"
+   },
+   "languages": [
+    "nl",
+    "en"
+   ],
+   "neighbours": [
+    "MF"
+   ]
+  },
+  "SY": {
+   "iso3": "SYR",
+   "numeric": "760",
+   "capital": "Damascus",
+   "area": 185180,
+   "population": 25620427,
+   "continent": "AS",
+   "tld": ".sy",
+   "callingCodes": [
+    "+963"
+   ],
+   "currency": {
+    "code": "SYP",
+    "name": "Pound"
+   },
+   "languages": [
+    "ar-SY",
+    "ku",
+    "hy",
+    "arc",
+    "fr",
+    "en"
+   ],
+   "neighbours": [
+    "IQ",
+    "JO",
+    "IL",
+    "TR",
+    "LB"
+   ]
+  },
+  "SZ": {
+   "iso3": "SWZ",
+   "numeric": "748",
+   "capital": "Mbabane",
+   "area": 17363,
+   "population": 1256174,
+   "continent": "AF",
+   "tld": ".sz",
+   "callingCodes": [
+    "+268"
+   ],
+   "currency": {
+    "code": "SZL",
+    "name": "Lilangeni"
+   },
+   "languages": [
+    "en-SZ",
+    "ss-SZ"
+   ],
+   "neighbours": [
+    "ZA",
+    "MZ"
+   ]
+  },
+  "TC": {
+   "iso3": "TCA",
+   "numeric": "796",
+   "capital": "Cockburn Town",
+   "area": 948,
+   "population": 46855,
+   "continent": "NA",
+   "tld": ".tc",
+   "callingCodes": [
+    "+1-649"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-TC"
+   ],
+   "neighbours": []
+  },
+  "TD": {
+   "iso3": "TCD",
+   "numeric": "148",
+   "capital": "N'Djamena",
+   "area": 1284000,
+   "population": 21003705,
+   "continent": "AF",
+   "tld": ".td",
+   "callingCodes": [
+    "+235"
+   ],
+   "currency": {
+    "code": "XAF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-TD",
+    "ar-TD",
+    "sre"
+   ],
+   "neighbours": [
+    "NE",
+    "LY",
+    "CF",
+    "SD",
+    "CM",
+    "NG"
+   ]
+  },
+  "TF": {
+   "iso3": "ATF",
+   "numeric": "260",
+   "capital": "Port-aux-Francais",
+   "area": 7829,
+   "population": 140,
+   "continent": "AN",
+   "tld": ".tf",
+   "callingCodes": [],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr"
+   ],
+   "neighbours": []
+  },
+  "TG": {
+   "iso3": "TGO",
+   "numeric": "768",
+   "capital": "Lome",
+   "area": 56785,
+   "population": 8591626,
+   "continent": "AF",
+   "tld": ".tg",
+   "callingCodes": [
+    "+228"
+   ],
+   "currency": {
+    "code": "XOF",
+    "name": "Franc"
+   },
+   "languages": [
+    "fr-TG",
+    "ee",
+    "hna",
+    "kbp",
+    "dag",
+    "ha"
+   ],
+   "neighbours": [
+    "BJ",
+    "GH",
+    "BF"
+   ]
+  },
+  "TH": {
+   "iso3": "THA",
+   "numeric": "764",
+   "capital": "Bangkok",
+   "area": 514000,
+   "population": 71619863,
+   "continent": "AS",
+   "tld": ".th",
+   "callingCodes": [
+    "+66"
+   ],
+   "currency": {
+    "code": "THB",
+    "name": "Baht"
+   },
+   "languages": [
+    "th",
+    "en"
+   ],
+   "neighbours": [
+    "LA",
+    "MM",
+    "KH",
+    "MY"
+   ]
+  },
+  "TJ": {
+   "iso3": "TJK",
+   "numeric": "762",
+   "capital": "Dushanbe",
+   "area": 143100,
+   "population": 10786734,
+   "continent": "AS",
+   "tld": ".tj",
+   "callingCodes": [
+    "+992"
+   ],
+   "currency": {
+    "code": "TJS",
+    "name": "Somoni"
+   },
+   "languages": [
+    "tg",
+    "ru"
+   ],
+   "neighbours": [
+    "CN",
+    "AF",
+    "KG",
+    "UZ"
+   ]
+  },
+  "TK": {
+   "iso3": "TKL",
+   "numeric": "772",
+   "capital": null,
+   "area": 10,
+   "population": 1466,
+   "continent": "OC",
+   "tld": ".tk",
+   "callingCodes": [
+    "+690"
+   ],
+   "currency": {
+    "code": "NZD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "tkl",
+    "en-TK"
+   ],
+   "neighbours": []
+  },
+  "TL": {
+   "iso3": "TLS",
+   "numeric": "626",
+   "capital": "Dili",
+   "area": 15007,
+   "population": 1418517,
+   "continent": "OC",
+   "tld": ".tl",
+   "callingCodes": [
+    "+670"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "tet",
+    "pt-TL",
+    "id",
+    "en"
+   ],
+   "neighbours": [
+    "ID"
+   ]
+  },
+  "TM": {
+   "iso3": "TKM",
+   "numeric": "795",
+   "capital": "Ashgabat",
+   "area": 488100,
+   "population": 7618847,
+   "continent": "AS",
+   "tld": ".tm",
+   "callingCodes": [
+    "+993"
+   ],
+   "currency": {
+    "code": "TMT",
+    "name": "Manat"
+   },
+   "languages": [
+    "tk",
+    "ru",
+    "uz"
+   ],
+   "neighbours": [
+    "AF",
+    "IR",
+    "UZ",
+    "KZ"
+   ]
+  },
+  "TN": {
+   "iso3": "TUN",
+   "numeric": "788",
+   "capital": "Tunis",
+   "area": 163610,
+   "population": 12348573,
+   "continent": "AF",
+   "tld": ".tn",
+   "callingCodes": [
+    "+216"
+   ],
+   "currency": {
+    "code": "TND",
+    "name": "Dinar"
+   },
+   "languages": [
+    "ar-TN",
+    "fr"
+   ],
+   "neighbours": [
+    "DZ",
+    "LY"
+   ]
+  },
+  "TO": {
+   "iso3": "TON",
+   "numeric": "776",
+   "capital": "Nuku'alofa",
+   "area": 748,
+   "population": 103742,
+   "continent": "OC",
+   "tld": ".to",
+   "callingCodes": [
+    "+676"
+   ],
+   "currency": {
+    "code": "TOP",
+    "name": "Pa'anga"
+   },
+   "languages": [
+    "to",
+    "en-TO"
+   ],
+   "neighbours": []
+  },
+  "TR": {
+   "iso3": "TUR",
+   "numeric": "792",
+   "capital": "Ankara",
+   "area": 780580,
+   "population": 85878556,
+   "continent": "AS",
+   "tld": ".tr",
+   "callingCodes": [
+    "+90"
+   ],
+   "currency": {
+    "code": "TRY",
+    "name": "Lira"
+   },
+   "languages": [
+    "tr-TR",
+    "ku",
+    "diq",
+    "az",
+    "av"
+   ],
+   "neighbours": [
+    "SY",
+    "GE",
+    "IQ",
+    "IR",
+    "GR",
+    "AM",
+    "AZ",
+    "BG"
+   ]
+  },
+  "TT": {
+   "iso3": "TTO",
+   "numeric": "780",
+   "capital": "Port of Spain",
+   "area": 5128,
+   "population": 1367764,
+   "continent": "NA",
+   "tld": ".tt",
+   "callingCodes": [
+    "+1-868"
+   ],
+   "currency": {
+    "code": "TTD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-TT",
+    "hns",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "neighbours": []
+  },
+  "TV": {
+   "iso3": "TUV",
+   "numeric": "798",
+   "capital": "Funafuti",
+   "area": 26,
+   "population": 9492,
+   "continent": "OC",
+   "tld": ".tv",
+   "callingCodes": [
+    "+688"
+   ],
+   "currency": {
+    "code": "AUD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "tvl",
+    "en",
+    "sm",
+    "gil"
+   ],
+   "neighbours": []
+  },
+  "TW": {
+   "iso3": "TWN",
+   "numeric": "158",
+   "capital": "Taipei",
+   "area": 35980,
+   "population": 23451837,
+   "continent": "AS",
+   "tld": ".tw",
+   "callingCodes": [
+    "+886"
+   ],
+   "currency": {
+    "code": "TWD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "zh-TW",
+    "zh",
+    "nan",
+    "hak"
+   ],
+   "neighbours": []
+  },
+  "TZ": {
+   "iso3": "TZA",
+   "numeric": "834",
+   "capital": "Dodoma",
+   "area": 945087,
+   "population": 70545865,
+   "continent": "AF",
+   "tld": ".tz",
+   "callingCodes": [
+    "+255"
+   ],
+   "currency": {
+    "code": "TZS",
+    "name": "Shilling"
+   },
+   "languages": [
+    "sw-TZ",
+    "en",
+    "ar"
+   ],
+   "neighbours": [
+    "MZ",
+    "KE",
+    "CD",
+    "RW",
+    "ZM",
+    "BI",
+    "UG",
+    "MW"
+   ]
+  },
+  "UA": {
+   "iso3": "UKR",
+   "numeric": "804",
+   "capital": "Kyiv",
+   "area": 603700,
+   "population": 38980376,
+   "continent": "EU",
+   "tld": ".ua",
+   "callingCodes": [
+    "+380"
+   ],
+   "currency": {
+    "code": "UAH",
+    "name": "Hryvnia"
+   },
+   "languages": [
+    "uk",
+    "ru-UA",
+    "rom",
+    "pl",
+    "hu"
+   ],
+   "neighbours": [
+    "PL",
+    "MD",
+    "HU",
+    "SK",
+    "BY",
+    "RO",
+    "RU"
+   ]
+  },
+  "UG": {
+   "iso3": "UGA",
+   "numeric": "800",
+   "capital": "Kampala",
+   "area": 236040,
+   "population": 51384894,
+   "continent": "AF",
+   "tld": ".ug",
+   "callingCodes": [
+    "+256"
+   ],
+   "currency": {
+    "code": "UGX",
+    "name": "Shilling"
+   },
+   "languages": [
+    "en-UG",
+    "lg",
+    "sw",
+    "ar"
+   ],
+   "neighbours": [
+    "TZ",
+    "KE",
+    "SS",
+    "CD",
+    "RW"
+   ]
+  },
+  "UM": {
+   "iso3": "UMI",
+   "numeric": "581",
+   "capital": null,
+   "area": null,
+   "population": null,
+   "continent": "OC",
+   "tld": ".um",
+   "callingCodes": [
+    "+1"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-UM"
+   ],
+   "neighbours": []
+  },
+  "US": {
+   "iso3": "USA",
+   "numeric": "840",
+   "capital": "Washington",
+   "area": 9629091,
+   "population": 341784857,
+   "continent": "NA",
+   "tld": ".us",
+   "callingCodes": [
+    "+1"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-US",
+    "es-US",
+    "haw",
+    "fr"
+   ],
+   "neighbours": [
+    "CA",
+    "MX",
+    "CU"
+   ]
+  },
+  "UY": {
+   "iso3": "URY",
+   "numeric": "858",
+   "capital": "Montevideo",
+   "area": 176220,
+   "population": 3384688,
+   "continent": "SA",
+   "tld": ".uy",
+   "callingCodes": [
+    "+598"
+   ],
+   "currency": {
+    "code": "UYU",
+    "name": "Peso"
+   },
+   "languages": [
+    "es-UY"
+   ],
+   "neighbours": [
+    "BR",
+    "AR"
+   ]
+  },
+  "UZ": {
+   "iso3": "UZB",
+   "numeric": "860",
+   "capital": "Tashkent",
+   "area": 447400,
+   "population": 37053428,
+   "continent": "AS",
+   "tld": ".uz",
+   "callingCodes": [
+    "+998"
+   ],
+   "currency": {
+    "code": "UZS",
+    "name": "Som"
+   },
+   "languages": [
+    "uz",
+    "ru",
+    "tg"
+   ],
+   "neighbours": [
+    "TM",
+    "AF",
+    "KG",
+    "TJ",
+    "KZ"
+   ]
+  },
+  "VA": {
+   "iso3": "VAT",
+   "numeric": "336",
+   "capital": "Vatican City",
+   "area": 0.44,
+   "population": 921,
+   "continent": "EU",
+   "tld": ".va",
+   "callingCodes": [
+    "+379"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "la",
+    "it",
+    "fr"
+   ],
+   "neighbours": [
+    "IT"
+   ]
+  },
+  "VC": {
+   "iso3": "VCT",
+   "numeric": "670",
+   "capital": "Kingstown",
+   "area": 389,
+   "population": 99924,
+   "continent": "NA",
+   "tld": ".vc",
+   "callingCodes": [
+    "+1-784"
+   ],
+   "currency": {
+    "code": "XCD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-VC",
+    "fr"
+   ],
+   "neighbours": []
+  },
+  "VE": {
+   "iso3": "VEN",
+   "numeric": "862",
+   "capital": "Caracas",
+   "area": 912050,
+   "population": 28516896,
+   "continent": "SA",
+   "tld": ".ve",
+   "callingCodes": [
+    "+58"
+   ],
+   "currency": {
+    "code": "VES",
+    "name": "Bolivar Soberano"
+   },
+   "languages": [
+    "es-VE"
+   ],
+   "neighbours": [
+    "GY",
+    "BR",
+    "CO"
+   ]
+  },
+  "VG": {
+   "iso3": "VGB",
+   "numeric": "092",
+   "capital": "Road Town",
+   "area": 153,
+   "population": 39732,
+   "continent": "NA",
+   "tld": ".vg",
+   "callingCodes": [
+    "+1-284"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-VG"
+   ],
+   "neighbours": []
+  },
+  "VI": {
+   "iso3": "VIR",
+   "numeric": "850",
+   "capital": "Charlotte Amalie",
+   "area": 352,
+   "population": 103792,
+   "continent": "NA",
+   "tld": ".vi",
+   "callingCodes": [
+    "+1-340"
+   ],
+   "currency": {
+    "code": "USD",
+    "name": "Dollar"
+   },
+   "languages": [
+    "en-VI"
+   ],
+   "neighbours": []
+  },
+  "VN": {
+   "iso3": "VNM",
+   "numeric": "704",
+   "capital": "Hanoi",
+   "area": 329560,
+   "population": 101598527,
+   "continent": "AS",
+   "tld": ".vn",
+   "callingCodes": [
+    "+84"
+   ],
+   "currency": {
+    "code": "VND",
+    "name": "Dong"
+   },
+   "languages": [
+    "vi",
+    "en",
+    "fr",
+    "zh",
+    "km"
+   ],
+   "neighbours": [
+    "CN",
+    "LA",
+    "KH"
+   ]
+  },
+  "VU": {
+   "iso3": "VUT",
+   "numeric": "548",
+   "capital": "Port Vila",
+   "area": 12200,
+   "population": 335169,
+   "continent": "OC",
+   "tld": ".vu",
+   "callingCodes": [
+    "+678"
+   ],
+   "currency": {
+    "code": "VUV",
+    "name": "Vatu"
+   },
+   "languages": [
+    "bi",
+    "en-VU",
+    "fr-VU"
+   ],
+   "neighbours": []
+  },
+  "WF": {
+   "iso3": "WLF",
+   "numeric": "876",
+   "capital": "Mata Utu",
+   "area": 274,
+   "population": 16025,
+   "continent": "OC",
+   "tld": ".wf",
+   "callingCodes": [
+    "+681"
+   ],
+   "currency": {
+    "code": "XPF",
+    "name": "Franc"
+   },
+   "languages": [
+    "wls",
+    "fud",
+    "fr-WF"
+   ],
+   "neighbours": []
+  },
+  "WS": {
+   "iso3": "WSM",
+   "numeric": "882",
+   "capital": "Apia",
+   "area": 2944,
+   "population": 219306,
+   "continent": "OC",
+   "tld": ".ws",
+   "callingCodes": [
+    "+685"
+   ],
+   "currency": {
+    "code": "WST",
+    "name": "Tala"
+   },
+   "languages": [
+    "sm",
+    "en-WS"
+   ],
+   "neighbours": []
+  },
+  "XK": {
+   "iso3": "XKX",
+   "numeric": null,
+   "capital": "Pristina",
+   "area": 10908,
+   "population": 1576876,
+   "continent": "EU",
+   "tld": null,
+   "callingCodes": [],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "sq",
+    "sr"
+   ],
+   "neighbours": [
+    "RS",
+    "AL",
+    "MK",
+    "ME"
+   ]
+  },
+  "YE": {
+   "iso3": "YEM",
+   "numeric": "887",
+   "capital": "Sanaa",
+   "area": 527970,
+   "population": 41773878,
+   "continent": "AS",
+   "tld": ".ye",
+   "callingCodes": [
+    "+967"
+   ],
+   "currency": {
+    "code": "YER",
+    "name": "Rial"
+   },
+   "languages": [
+    "ar-YE"
+   ],
+   "neighbours": [
+    "SA",
+    "OM"
+   ]
+  },
+  "YT": {
+   "iso3": "MYT",
+   "numeric": "175",
+   "capital": "Mamoudzou",
+   "area": 374,
+   "population": 279471,
+   "continent": "AF",
+   "tld": ".yt",
+   "callingCodes": [
+    "+262"
+   ],
+   "currency": {
+    "code": "EUR",
+    "name": "Euro"
+   },
+   "languages": [
+    "fr-YT"
+   ],
+   "neighbours": []
+  },
+  "ZA": {
+   "iso3": "ZAF",
+   "numeric": "710",
+   "capital": "Pretoria",
+   "area": 1219912,
+   "population": 64747319,
+   "continent": "AF",
+   "tld": ".za",
+   "callingCodes": [
+    "+27"
+   ],
+   "currency": {
+    "code": "ZAR",
+    "name": "Rand"
+   },
+   "languages": [
+    "zu",
+    "xh",
+    "af",
+    "nso",
+    "en-ZA",
+    "tn",
+    "st",
+    "ts",
+    "ss",
+    "ve",
+    "nr"
+   ],
+   "neighbours": [
+    "ZW",
+    "SZ",
+    "MZ",
+    "BW",
+    "NA",
+    "LS"
+   ]
+  },
+  "ZM": {
+   "iso3": "ZMB",
+   "numeric": "894",
+   "capital": "Lusaka",
+   "area": 752614,
+   "population": 21913874,
+   "continent": "AF",
+   "tld": ".zm",
+   "callingCodes": [
+    "+260"
+   ],
+   "currency": {
+    "code": "ZMW",
+    "name": "Kwacha"
+   },
+   "languages": [
+    "en-ZM",
+    "bem",
+    "loz",
+    "lun",
+    "lue",
+    "ny",
+    "toi"
+   ],
+   "neighbours": [
+    "ZW",
+    "TZ",
+    "MZ",
+    "CD",
+    "NA",
+    "MW",
+    "AO"
+   ]
+  },
+  "ZW": {
+   "iso3": "ZWE",
+   "numeric": "716",
+   "capital": "Harare",
+   "area": 390580,
+   "population": 16950795,
+   "continent": "AF",
+   "tld": ".zw",
+   "callingCodes": [
+    "+263"
+   ],
+   "currency": {
+    "code": "ZWG",
+    "name": "Zimbabwe Gold"
+   },
+   "languages": [
+    "en-ZW",
+    "sn",
+    "nr",
+    "nd"
+   ],
+   "neighbours": [
+    "ZA",
+    "MZ",
+    "BW",
+    "ZM"
+   ]
+  }
+ }
+}

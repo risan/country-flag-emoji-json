@@ -1,0 +1,7894 @@
+{
+ "retrieved": "2026-12-30",
+ "records": {
+  "AC": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q695774",
+     "name": {
+      "en": "Georgetown",
+      "id": "Georgetown"
+     },
+     "lat": -7.928611111,
+     "lon": -14.411666666,
+     "roles": []
+    }
+   ]
+  },
+  "AD": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3052772",
+     "name": {
+      "en": "Emmanuel Macron",
+      "id": "Emmanuel Macron"
+     },
+     "since": "2017-05"
+    },
+    {
+     "id": "Q93244592",
+     "name": {
+      "en": "Josep-Lluís Serrano Pentinat",
+      "id": "Josep-Lluís Serrano Pentinat"
+     },
+     "since": "2025"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q21001195",
+     "name": {
+      "en": "Xavier Espot Zamora",
+      "id": "Xavier Espot Zamora"
+     },
+     "since": "2019-05-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1863",
+     "name": {
+      "en": "Andorra la Vella",
+      "id": "Andorra la Vella"
+     },
+     "lat": 42.507222222,
+     "lon": 1.522222222,
+     "roles": []
+    }
+   ]
+  },
+  "AE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1951896",
+     "name": {
+      "en": "Mohamed bin Zayed Al Nahyan",
+      "id": "Mohamed bin Zayed Al Nahyan"
+     },
+     "since": "2022-05-14"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1519",
+     "name": {
+      "en": "Abu Dhabi",
+      "id": "Abu Dhabi"
+     },
+     "lat": 24.451111111,
+     "lon": 54.396944444,
+     "roles": []
+    }
+   ]
+  },
+  "AF": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q24237654",
+     "name": {
+      "en": "Hibatullah Akhundzada",
+      "id": "Hibatullah Akhundzada"
+     },
+     "since": "2021-08-15"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q108444479",
+     "name": {
+      "en": "Hasan Akhund",
+      "id": "Hasan Akhund"
+     },
+     "since": "2023-07-17"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q5838",
+     "name": {
+      "en": "Kabul",
+      "id": "Kabul"
+     },
+     "lat": 34.532777777,
+     "lon": 69.165833333,
+     "roles": []
+    }
+   ]
+  },
+  "AG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q36262",
+     "name": {
+      "en": "St. John's",
+      "id": "St. John's"
+     },
+     "lat": 17.121111111,
+     "lon": -61.844722222,
+     "roles": []
+    }
+   ]
+  },
+  "AI": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q56235950",
+     "name": {
+      "en": "Cora Richardson-Hodge",
+      "id": "Cora Richardson-Hodge"
+     },
+     "since": "2025-02-27"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q30994",
+     "name": {
+      "en": "The Valley",
+      "id": "The Valley"
+     },
+     "lat": 18.220833333,
+     "lon": -63.051666666,
+     "roles": []
+    }
+   ]
+  },
+  "AL": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q107422711",
+     "name": {
+      "en": "Bajram Begaj",
+      "id": "Bajram Begaj"
+     },
+     "since": "2022-07-24"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q19689",
+     "name": {
+      "en": "Tirana",
+      "id": "Tirana"
+     },
+     "lat": 41.328333333,
+     "lon": 19.818055555,
+     "roles": []
+    }
+   ]
+  },
+  "AM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3553274",
+     "name": {
+      "en": "Vahagn Khachaturyan",
+      "id": "Vahagn Khachaturyan"
+     },
+     "since": "2022-03-13"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q7035479",
+     "name": {
+      "en": "Nikol Pashinyan",
+      "id": "Nikol Pashinyan"
+     },
+     "since": "2018-05-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1953",
+     "name": {
+      "en": "Yerevan",
+      "id": "Yerevan"
+     },
+     "lat": 40.181388888,
+     "lon": 44.514444444,
+     "roles": []
+    }
+   ]
+  },
+  "AO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q28650390",
+     "name": {
+      "en": "João Lourenço",
+      "id": "João Lourenço"
+     },
+     "since": "2017-08-23"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q28650390",
+     "name": {
+      "en": "João Lourenço",
+      "id": "João Lourenço"
+     },
+     "since": "2017-09-26"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3897",
+     "name": {
+      "en": "Luanda",
+      "id": "Luanda"
+     },
+     "lat": -8.815,
+     "lon": 13.23,
+     "roles": []
+    }
+   ]
+  },
+  "AQ": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "AR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q52395487",
+     "name": {
+      "en": "Javier Milei",
+      "id": "Javier Milei"
+     },
+     "since": "2023-12-10"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q52395487",
+     "name": {
+      "en": "Javier Milei",
+      "id": "Javier Milei"
+     },
+     "since": "2023-12-10"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1486",
+     "name": {
+      "en": "Buenos Aires",
+      "id": "Buenos Aires"
+     },
+     "lat": -34.599722222,
+     "lon": -58.381944444,
+     "roles": []
+    }
+   ]
+  },
+  "AS": {
+   "member": false,
+   "partOf": "US",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q131299388",
+     "name": {
+      "en": "Pula Nikolao Pula",
+      "id": "Pula Nikolao Pula"
+     },
+     "since": "2025"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q51678",
+     "name": {
+      "en": "Pago Pago",
+      "id": "Pago Pago"
+     },
+     "lat": -14.279444444,
+     "lon": -170.700555555,
+     "roles": []
+    }
+   ]
+  },
+  "AT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q78869",
+     "name": {
+      "en": "Alexander Van der Bellen",
+      "id": "Alexander Van der Bellen"
+     },
+     "since": "2017-01-26"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q64576653",
+     "name": {
+      "en": "Christian Stocker",
+      "id": "Christian Stocker"
+     },
+     "since": "2025-03-03"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1741",
+     "name": {
+      "en": "Vienna",
+      "id": "Wina"
+     },
+     "lat": 48.208333333,
+     "lon": 16.3725,
+     "roles": []
+    }
+   ]
+  },
+  "AU": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q335697",
+     "name": {
+      "en": "Anthony Albanese",
+      "id": "Anthony Albanese"
+     },
+     "since": "2022-05-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3114",
+     "name": {
+      "en": "Canberra",
+      "id": "Canberra"
+     },
+     "lat": -35.293055555,
+     "lon": 149.126944444,
+     "roles": []
+    }
+   ]
+  },
+  "AW": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q1268462",
+     "name": {
+      "en": "Mike Eman",
+      "id": "Mike Eman"
+     },
+     "since": "2025-03-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q131243",
+     "name": {
+      "en": "Oranjestad",
+      "id": "Oranjestad"
+     },
+     "lat": 12.518611111,
+     "lon": -70.035833333,
+     "roles": []
+    }
+   ]
+  },
+  "AX": {
+   "member": false,
+   "partOf": "FI",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q48329",
+     "name": {
+      "en": "Mariehamn",
+      "id": "Mariehamn"
+     },
+     "lat": 60.09861111,
+     "lon": 19.94444444,
+     "roles": []
+    }
+   ]
+  },
+  "AZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57371",
+     "name": {
+      "en": "Ilham Aliyev",
+      "id": "Ilham Aliyev"
+     },
+     "since": "2003-10-31"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q12850075",
+     "name": {
+      "en": "Ali Asadov",
+      "id": "Ali Asadov"
+     },
+     "since": "2018-10-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q9248",
+     "name": {
+      "en": "Baku",
+      "id": "Baku"
+     },
+     "lat": 40.366655555,
+     "lon": 49.835183333,
+     "roles": []
+    }
+   ]
+  },
+  "BA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q387491",
+     "name": {
+      "en": "Borjana Krišto",
+      "id": "Borjana Krišto"
+     },
+     "since": "2022-12-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q11194",
+     "name": {
+      "en": "Sarajevo",
+      "id": "Sarajevo"
+     },
+     "lat": 43.856388888,
+     "lon": 18.413055555,
+     "roles": []
+    }
+   ]
+  },
+  "BB": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q6827147",
+     "name": {
+      "en": "Mia Mottley",
+      "id": "Mia Mottley"
+     },
+     "since": "2018-05-25"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q36168",
+     "name": {
+      "en": "Bridgetown",
+      "id": "Bridgetown"
+     },
+     "lat": 13.0975,
+     "lon": -59.616666666,
+     "roles": []
+    }
+   ]
+  },
+  "BD": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q7686199",
+     "name": {
+      "en": "Tarique Rahman",
+      "id": "Tarique Rahman"
+     },
+     "since": "2026-02-17"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1354",
+     "name": {
+      "en": "Dhaka",
+      "id": "Dhaka"
+     },
+     "lat": 23.728888888,
+     "lon": 90.394444444,
+     "roles": []
+    }
+   ]
+  },
+  "BE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q155004",
+     "name": {
+      "en": "Philippe of Belgium",
+      "id": "Philippe of Belgium"
+     },
+     "since": "2013-07-21"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q336599",
+     "name": {
+      "en": "Bart De Wever",
+      "id": "Bart De Wever"
+     },
+     "since": "2025-02-03"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q239",
+     "name": {
+      "en": "Brussels",
+      "id": "Kota Brussel"
+     },
+     "lat": 50.846666666,
+     "lon": 4.351666666,
+     "roles": []
+    }
+   ]
+  },
+  "BF": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q114341246",
+     "name": {
+      "en": "Ibrahim Traoré",
+      "id": "Ibrahim Traoré"
+     },
+     "since": "2022-10-06"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3777",
+     "name": {
+      "en": "Ouagadougou",
+      "id": "Ouagadougou"
+     },
+     "lat": 12.368611111,
+     "lon": -1.5275,
+     "roles": []
+    }
+   ]
+  },
+  "BG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q433338",
+     "name": {
+      "en": "Iliana Iotova",
+      "id": "Iliana Iotova"
+     },
+     "since": "2026-01-23"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q26257557",
+     "name": {
+      "en": "Rumen Radev",
+      "id": "Rumen Radev"
+     },
+     "since": "2026-05-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q472",
+     "name": {
+      "en": "Sofia",
+      "id": "Sofia"
+     },
+     "lat": 42.697886,
+     "lon": 23.321726,
+     "roles": []
+    }
+   ]
+  },
+  "BH": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57352",
+     "name": {
+      "en": "Hamad bin Isa Al Khalifa",
+      "id": "Hamad bin Isa Al Khalifa"
+     },
+     "since": "1999-03-06"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q58140",
+     "name": {
+      "en": "Salman bin Hamad Al Khalifa",
+      "id": "Salman bin Hamad Al Khalifa"
+     },
+     "since": "2020-11-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3882",
+     "name": {
+      "en": "Manama",
+      "id": "Al-Manamah"
+     },
+     "lat": 26.216666666,
+     "lon": 50.583333333,
+     "roles": []
+    }
+   ]
+  },
+  "BI": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q27329764",
+     "name": {
+      "en": "Évariste Ndayishimiye",
+      "id": "Évariste Ndayishimiye"
+     },
+     "since": "2020-06-18"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q167551",
+     "name": {
+      "en": "Gitega",
+      "id": "Gitega"
+     },
+     "lat": -3.428333333,
+     "lon": 29.925,
+     "roles": []
+    }
+   ]
+  },
+  "BJ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q24951128",
+     "name": {
+      "en": "Romuald Wadagni",
+      "id": "Romuald Wadagni"
+     },
+     "since": "2026-05-24"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q43595",
+     "name": {
+      "en": "Cotonou",
+      "id": "Cotonou"
+     },
+     "lat": 6.366666666,
+     "lon": 2.416666666,
+     "roles": [
+      {
+       "en": "seat of government",
+       "id": "seat of government"
+      }
+     ]
+    },
+    {
+     "id": "Q3799",
+     "name": {
+      "en": "Porto-Novo",
+      "id": "Porto-Novo"
+     },
+     "lat": 6.483333333,
+     "lon": 2.616666666,
+     "roles": []
+    }
+   ]
+  },
+  "BL": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q34112",
+     "name": {
+      "en": "Gustavia",
+      "id": "Gustavia"
+     },
+     "lat": 17.898611111,
+     "lon": -62.849166666,
+     "roles": []
+    }
+   ]
+  },
+  "BM": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q30985",
+     "name": {
+      "en": "Hamilton",
+      "id": "Hamilton"
+     },
+     "lat": 32.295,
+     "lon": -64.783055555,
+     "roles": []
+    }
+   ]
+  },
+  "BN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q9279",
+     "name": {
+      "en": "Bandar Seri Begawan",
+      "id": "Bandar Seri Begawan"
+     },
+     "lat": 4.916666666,
+     "lon": 114.916666666,
+     "roles": []
+    }
+   ]
+  },
+  "BO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q110520817",
+     "name": {
+      "en": "Rodrigo Paz",
+      "id": "Rodrigo Paz"
+     },
+     "since": "2025-11-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q110520817",
+     "name": {
+      "en": "Rodrigo Paz",
+      "id": "Rodrigo Paz"
+     },
+     "since": "2025-11-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1491",
+     "name": {
+      "en": "La Paz",
+      "id": "La Paz, Bolivia"
+     },
+     "lat": -16.495833333,
+     "lon": -68.133333333,
+     "roles": [
+      {
+       "en": "executive branch",
+       "id": "cabang eksekutif"
+      }
+     ]
+    },
+    {
+     "id": "Q2907",
+     "name": {
+      "en": "Sucre",
+      "id": "Sucre, Bolivia"
+     },
+     "lat": -19.0475,
+     "lon": -65.26,
+     "roles": [
+      {
+       "en": "judiciary",
+       "id": "kehakiman"
+      }
+     ]
+    }
+   ]
+  },
+  "BQ": {
+   "member": false,
+   "partOf": "NL",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "BR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q37181",
+     "name": {
+      "en": "Luiz Inácio Lula da Silva",
+      "id": "Luiz Inácio Lula da Silva"
+     },
+     "since": "2023-01-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q37181",
+     "name": {
+      "en": "Luiz Inácio Lula da Silva",
+      "id": "Luiz Inácio Lula da Silva"
+     },
+     "since": "2023-01-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2844",
+     "name": {
+      "en": "Brasília",
+      "id": "Brasilia"
+     },
+     "lat": -15.793888888,
+     "lon": -47.882777777,
+     "roles": []
+    }
+   ]
+  },
+  "BS": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q7183082",
+     "name": {
+      "en": "Philip Davis",
+      "id": "Philip Davis"
+     },
+     "since": "2021-09-17"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2467",
+     "name": {
+      "en": "Nassau",
+      "id": "Nassau"
+     },
+     "lat": 25.078055555,
+     "lon": -77.338611111,
+     "roles": []
+    }
+   ]
+  },
+  "BT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57376",
+     "name": {
+      "en": "Jigme Khesar Namgyel Wangchuck",
+      "id": "Jigme Khesar Namgyel Wangchuck"
+     },
+     "since": "2008-11-06"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q7849613",
+     "name": {
+      "en": "Tshering Tobgay",
+      "id": "Tshering Tobgay"
+     },
+     "since": "2024-01-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q9270",
+     "name": {
+      "en": "Thimphu",
+      "id": "Thimphu"
+     },
+     "lat": 27.47135,
+     "lon": 89.63367,
+     "roles": []
+    }
+   ]
+  },
+  "BV": {
+   "member": false,
+   "partOf": "NO",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "BW": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q18618881",
+     "name": {
+      "en": "Duma Boko",
+      "id": "Duma Boko"
+     },
+     "since": "2024-11-01"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3919",
+     "name": {
+      "en": "Gaborone",
+      "id": "Gaborone"
+     },
+     "lat": -24.656944444,
+     "lon": 25.908611111,
+     "roles": []
+    }
+   ]
+  },
+  "BY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q2866",
+     "name": {
+      "en": "Alexander Lukashenko",
+      "id": "Alexander Lukashenko"
+     },
+     "since": "1994-07-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q56235580",
+     "name": {
+      "en": "Alexander Turchin",
+      "id": "Alexander Turchin"
+     },
+     "since": "2025-03-10"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2280",
+     "name": {
+      "en": "Minsk",
+      "id": "Minsk"
+     },
+     "lat": 53.902246,
+     "lon": 27.561837,
+     "roles": []
+    }
+   ]
+  },
+  "BZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q6266369",
+     "name": {
+      "en": "Johnny Briceño",
+      "id": "Johnny Briceño"
+     },
+     "since": "2020-11-12"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3043",
+     "name": {
+      "en": "Belmopan",
+      "id": "Belmopan"
+     },
+     "lat": 17.25,
+     "lon": -88.7675,
+     "roles": []
+    }
+   ]
+  },
+  "CA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q192533",
+     "name": {
+      "en": "Mark Carney",
+      "id": "Mark Carney"
+     },
+     "since": "2025-03-14"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1930",
+     "name": {
+      "en": "Ottawa",
+      "id": "Ottawa"
+     },
+     "lat": 45.424722222,
+     "lon": -75.695,
+     "roles": []
+    }
+   ]
+  },
+  "CC": {
+   "member": false,
+   "partOf": "AU",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q48675",
+     "name": {
+      "en": "West Island",
+      "id": "West Island"
+     },
+     "lat": -12.186944444,
+     "lon": 96.828333333,
+     "roles": []
+    }
+   ]
+  },
+  "CD": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q29032770",
+     "name": {
+      "en": "Félix Tshisekedi",
+      "id": "Félix Tshisekedi"
+     },
+     "since": "2019-01-24"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3838",
+     "name": {
+      "en": "Kinshasa",
+      "id": "Kinshasa"
+     },
+     "lat": -4.321944444,
+     "lon": 15.311944444,
+     "roles": []
+    }
+   ]
+  },
+  "CF": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57758",
+     "name": {
+      "en": "Faustin-Archange Touadéra",
+      "id": "Faustin-Archange Touadéra"
+     },
+     "since": "2016-03-30"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3832",
+     "name": {
+      "en": "Bangui",
+      "id": "Bangui"
+     },
+     "lat": 4.37325,
+     "lon": 18.562833333,
+     "roles": []
+    }
+   ]
+  },
+  "CG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57418",
+     "name": {
+      "en": "Denis Sassou Nguesso",
+      "id": "Denis Sassou Nguesso"
+     },
+     "since": "1997-10-25"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3844",
+     "name": {
+      "en": "Brazzaville",
+      "id": "Brazzaville"
+     },
+     "lat": -4.269444444,
+     "lon": 15.271111111,
+     "roles": []
+    }
+   ]
+  },
+  "CH": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q70",
+     "name": {
+      "en": "Bern",
+      "id": "Bern"
+     },
+     "lat": 46.94798,
+     "lon": 7.44743,
+     "roles": []
+    }
+   ]
+  },
+  "CI": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57413",
+     "name": {
+      "en": "Alassane Ouattara",
+      "id": "Alassane Ouattara"
+     },
+     "since": "2010-12-04"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q3434569",
+     "name": {
+      "en": "Robert Beugré Mambé",
+      "id": "Robert Beugré Mambé"
+     },
+     "since": "2023-10-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3768",
+     "name": {
+      "en": "Yamoussoukro",
+      "id": "Yamoussoukro"
+     },
+     "lat": 6.816111111,
+     "lon": -5.274166666,
+     "roles": []
+    }
+   ]
+  },
+  "CK": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q6766871",
+     "name": {
+      "en": "Mark Brown",
+      "id": "Mark Brown"
+     },
+     "since": "2020-10-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q170482",
+     "name": {
+      "en": "Avarua",
+      "id": "Avarua"
+     },
+     "lat": -21.207,
+     "lon": -159.771,
+     "roles": []
+    }
+   ]
+  },
+  "CL": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q5937916",
+     "name": {
+      "en": "José Antonio Kast",
+      "id": "José Antonio Kast"
+     },
+     "since": "2026-03-11"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5937916",
+     "name": {
+      "en": "José Antonio Kast",
+      "id": "José Antonio Kast"
+     },
+     "since": "2026-03-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2887",
+     "name": {
+      "en": "Santiago",
+      "id": "Santiago de Chile"
+     },
+     "lat": -33.4375,
+     "lon": -70.65,
+     "roles": []
+    }
+   ]
+  },
+  "CM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57272",
+     "name": {
+      "en": "Paul Biya",
+      "id": "Paul Biya"
+     },
+     "since": "1982-11-06"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q60441515",
+     "name": {
+      "en": "Joseph Ngute",
+      "id": "Joseph Ngute"
+     },
+     "since": "2019-01-04"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3808",
+     "name": {
+      "en": "Yaoundé",
+      "id": "Yaoundé"
+     },
+     "lat": 3.857777777,
+     "lon": 11.518055555,
+     "roles": []
+    }
+   ]
+  },
+  "CN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q15031",
+     "name": {
+      "en": "Xi Jinping",
+      "id": "Xi Jinping"
+     },
+     "since": "2013-03-14"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q4414390",
+     "name": {
+      "en": "Li Qiang",
+      "id": "Li Qiang"
+     },
+     "since": "2023-03-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q956",
+     "name": {
+      "en": "Beijing",
+      "id": "Beijing"
+     },
+     "lat": 39.90403,
+     "lon": 116.407526,
+     "roles": []
+    }
+   ]
+  },
+  "CO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q137204778",
+     "name": {
+      "en": "Abelardo de la Espriella",
+      "id": "Abelardo de la Espriella"
+     },
+     "since": "2026-08-07"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q137204778",
+     "name": {
+      "en": "Abelardo de la Espriella",
+      "id": "Abelardo de la Espriella"
+     },
+     "since": "2026-08-07"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2841",
+     "name": {
+      "en": "Bogotá",
+      "id": "Bogotá"
+     },
+     "lat": 4.60971,
+     "lon": -74.08175,
+     "roles": []
+    }
+   ]
+  },
+  "CP": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "CQ": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "CR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q114705150",
+     "name": {
+      "en": "Laura Fernández",
+      "id": "Laura Fernández"
+     },
+     "since": "2026-05-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q114705150",
+     "name": {
+      "en": "Laura Fernández",
+      "id": "Laura Fernández"
+     },
+     "since": "2026-05-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3070",
+     "name": {
+      "en": "San José",
+      "id": "San José, Kosta Rika"
+     },
+     "lat": 9.932738888,
+     "lon": -84.079613888,
+     "roles": []
+    }
+   ]
+  },
+  "CU": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1932603",
+     "name": {
+      "en": "Miguel Díaz-Canel",
+      "id": "Miguel Díaz-Canel"
+     },
+     "since": "2018-04-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q79358625",
+     "name": {
+      "en": "Manuel Marrero Cruz",
+      "id": "Manuel Marrero Cruz"
+     },
+     "since": "2019-12-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1563",
+     "name": {
+      "en": "Havana",
+      "id": "Havana"
+     },
+     "lat": 23.136666666,
+     "lon": -82.358888888,
+     "roles": []
+    }
+   ]
+  },
+  "CV": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57649",
+     "name": {
+      "en": "José Maria Neves",
+      "id": "José Maria Neves"
+     },
+     "since": "2021-11-09"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q139594211",
+     "name": {
+      "en": "Francisco Carvalho",
+      "id": "Francisco Carvalho"
+     },
+     "since": "2026-06-19"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3751",
+     "name": {
+      "en": "Praia",
+      "id": "Praia"
+     },
+     "lat": 14.917719444,
+     "lon": -23.509155555,
+     "roles": []
+    }
+   ]
+  },
+  "CW": {
+   "member": false,
+   "partOf": "NL",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q29030093",
+     "name": {
+      "en": "Gilmar Pisas",
+      "id": "Gilmar Pisas"
+     },
+     "since": "2021-03-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q132679",
+     "name": {
+      "en": "Willemstad",
+      "id": "Willemstad"
+     },
+     "lat": 12.108,
+     "lon": -68.935,
+     "roles": []
+    }
+   ]
+  },
+  "CX": {
+   "member": false,
+   "partOf": "AU",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q30980",
+     "name": {
+      "en": "Flying Fish Cove",
+      "id": "Flying Fish Cove"
+     },
+     "lat": -10.421666666,
+     "lon": 105.678055555,
+     "roles": []
+    }
+   ]
+  },
+  "CY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q48905549",
+     "name": {
+      "en": "Nikos Christodoulides",
+      "id": "Nikos Christodoulides"
+     },
+     "since": "2023-02-28"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q48905549",
+     "name": {
+      "en": "Nikos Christodoulides",
+      "id": "Nikos Christodoulides"
+     },
+     "since": "2023-02-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3856",
+     "name": {
+      "en": "Nicosia",
+      "id": "Nikosia"
+     },
+     "lat": 35.1725,
+     "lon": 33.365,
+     "roles": []
+    }
+   ]
+  },
+  "CZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q2080040",
+     "name": {
+      "en": "Petr Pavel",
+      "id": "Petr Pavel"
+     },
+     "since": "2023-03-09"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q10819807",
+     "name": {
+      "en": "Andrej Babiš",
+      "id": "Andrej Babiš"
+     },
+     "since": "2025-12-09"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1085",
+     "name": {
+      "en": "Prague",
+      "id": "Praha"
+     },
+     "lat": 50.0875,
+     "lon": 14.421388888,
+     "roles": []
+    }
+   ]
+  },
+  "DE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q76658",
+     "name": {
+      "en": "Frank-Walter Steinmeier",
+      "id": "Frank-Walter Steinmeier"
+     },
+     "since": "2017-03-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q566257",
+     "name": {
+      "en": "Friedrich Merz",
+      "id": "Friedrich Merz"
+     },
+     "since": "2025-05-06"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q64",
+     "name": {
+      "en": "Berlin",
+      "id": "Berlin"
+     },
+     "lat": 52.516666666,
+     "lon": 13.383333333,
+     "roles": [
+      {
+       "en": "de jure national capital",
+       "id": "de jure national capital"
+      },
+      {
+       "en": "seat of government",
+       "id": "seat of government"
+      }
+     ]
+    }
+   ]
+  },
+  "DG": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "DJ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57390",
+     "name": {
+      "en": "Ismaïl Omar Guelleh",
+      "id": "Ismaïl Omar Guelleh"
+     },
+     "since": "1999-05-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q10522744",
+     "name": {
+      "en": "Abdoulkader Kamil Mohamed",
+      "id": "Abdoulkader Kamil Mohamed"
+     },
+     "since": "2013-04-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3604",
+     "name": {
+      "en": "Djibouti",
+      "id": "Kota Djibouti"
+     },
+     "lat": 11.595,
+     "lon": 43.148055555,
+     "roles": []
+    }
+   ]
+  },
+  "DK": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1004037",
+     "name": {
+      "en": "Frederik X",
+      "id": "Frederik X"
+     },
+     "since": "2024-01-14"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5015",
+     "name": {
+      "en": "Mette Frederiksen",
+      "id": "Mette Frederiksen"
+     },
+     "since": "2019-06-27"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1748",
+     "name": {
+      "en": "Copenhagen",
+      "id": "Kopenhagen"
+     },
+     "lat": 55.676111111,
+     "lon": 12.568888888,
+     "roles": []
+    }
+   ]
+  },
+  "DM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q122208779",
+     "name": {
+      "en": "Sylvanie Burton",
+      "id": "Sylvanie Burton"
+     },
+     "since": "2023-10-02"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57823",
+     "name": {
+      "en": "Roosevelt Skerrit",
+      "id": "Roosevelt Skerrit"
+     },
+     "since": "2004-01-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q36281",
+     "name": {
+      "en": "Roseau",
+      "id": "Roseau"
+     },
+     "lat": 15.3,
+     "lon": -61.383333333,
+     "roles": []
+    }
+   ]
+  },
+  "DO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q16594097",
+     "name": {
+      "en": "Luis Abinader",
+      "id": "Luis Abinader"
+     },
+     "since": "2020-08-16"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q16594097",
+     "name": {
+      "en": "Luis Abinader",
+      "id": "Luis Abinader"
+     },
+     "since": "2020-08-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q34820",
+     "name": {
+      "en": "Santo Domingo",
+      "id": "Santo Domingo"
+     },
+     "lat": 18.4625,
+     "lon": -69.936111111,
+     "roles": []
+    }
+   ]
+  },
+  "DZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q2821166",
+     "name": {
+      "en": "Abdelmadjid Tebboune",
+      "id": "Abdelmadjid Tebboune"
+     },
+     "since": "2019-12-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q133540883",
+     "name": {
+      "en": "Sifi Ghrieb",
+      "id": "Sifi Ghrieb"
+     },
+     "since": "2025-08-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3561",
+     "name": {
+      "en": "Algiers",
+      "id": "Aljir"
+     },
+     "lat": 36.776388888,
+     "lon": 3.058611111,
+     "roles": []
+    }
+   ]
+  },
+  "EA": {
+   "member": false,
+   "partOf": "ES",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "EC": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q112075625",
+     "name": {
+      "en": "Daniel Noboa",
+      "id": "Daniel Noboa"
+     },
+     "since": "2023-11-23"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q112075625",
+     "name": {
+      "en": "Daniel Noboa",
+      "id": "Daniel Noboa"
+     },
+     "since": "2023-11-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2900",
+     "name": {
+      "en": "Quito",
+      "id": "Quito"
+     },
+     "lat": -0.22,
+     "lon": -78.5125,
+     "roles": []
+    }
+   ]
+  },
+  "EE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q16407395",
+     "name": {
+      "en": "Ülle Madise",
+      "id": "Ülle Madise"
+     },
+     "since": "2026-10-12"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q1789192",
+     "name": {
+      "en": "Kristen Michal",
+      "id": "Kristen Michal"
+     },
+     "since": "2024-07-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1770",
+     "name": {
+      "en": "Tallinn",
+      "id": "Tallinn"
+     },
+     "lat": 59.437222222,
+     "lon": 24.745,
+     "roles": []
+    }
+   ]
+  },
+  "EG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q307871",
+     "name": {
+      "en": "Abdel Fattah el-Sisi",
+      "id": "Abdel Fattah el-Sisi"
+     },
+     "since": "2014-06-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q54901515",
+     "name": {
+      "en": "Mostafa Madbouly",
+      "id": "Mostafa Madbouly"
+     },
+     "since": "2018-06-14"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q85",
+     "name": {
+      "en": "Cairo",
+      "id": "Kairo"
+     },
+     "lat": 30.044444444,
+     "lon": 31.235833333,
+     "roles": []
+    }
+   ]
+  },
+  "EH": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "ER": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57348",
+     "name": {
+      "en": "Isaias Afwerki",
+      "id": "Isaias Afwerki"
+     },
+     "since": "1993"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57348",
+     "name": {
+      "en": "Isaias Afwerki",
+      "id": "Isaias Afwerki"
+     },
+     "since": "1993"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3642",
+     "name": {
+      "en": "Asmara",
+      "id": "Asmara"
+     },
+     "lat": 15.333333333,
+     "lon": 38.916666666,
+     "roles": []
+    }
+   ]
+  },
+  "ES": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q191045",
+     "name": {
+      "en": "Felipe VI",
+      "id": "Felipe VI"
+     },
+     "since": "2014-06-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q6070218",
+     "name": {
+      "en": "Pedro Sánchez",
+      "id": "Pedro Sánchez"
+     },
+     "since": "2018-06-02"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2807",
+     "name": {
+      "en": "Madrid",
+      "id": "Madrid"
+     },
+     "lat": 40.416944444,
+     "lon": -3.703333333,
+     "roles": []
+    }
+   ]
+  },
+  "ET": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q124831090",
+     "name": {
+      "en": "Taye Atske Selassie",
+      "id": "Taye Atske Selassie"
+     },
+     "since": "2024-10-07"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q50365049",
+     "name": {
+      "en": "Abiy Ahmed",
+      "id": "Abiy Ahmed"
+     },
+     "since": "2018-04"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3624",
+     "name": {
+      "en": "Addis Ababa",
+      "id": "Addis Ababa"
+     },
+     "lat": 9.035833333,
+     "lon": 38.7525,
+     "roles": []
+    }
+   ]
+  },
+  "FI": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q503143",
+     "name": {
+      "en": "Alexander Stubb",
+      "id": "Alexander Stubb"
+     },
+     "since": "2024-03-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q6029546",
+     "name": {
+      "en": "Petteri Orpo",
+      "id": "Petteri Orpo"
+     },
+     "since": "2023-06-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1757",
+     "name": {
+      "en": "Helsinki",
+      "id": "Helsinki"
+     },
+     "lat": 60.170833333,
+     "lon": 24.9375,
+     "roles": []
+    }
+   ]
+  },
+  "FJ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q981549",
+     "name": {
+      "en": "Sitiveni Rabuka",
+      "id": "Sitiveni Rabuka"
+     },
+     "since": "2022-12-24"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q38807",
+     "name": {
+      "en": "Suva",
+      "id": "Suva"
+     },
+     "lat": -18.126666666,
+     "lon": 178.44,
+     "roles": []
+    }
+   ]
+  },
+  "FK": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q12245",
+     "name": {
+      "en": "Stanley",
+      "id": "Stanley"
+     },
+     "lat": -51.693861,
+     "lon": -57.849556,
+     "roles": []
+    }
+   ]
+  },
+  "FM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q7984081",
+     "name": {
+      "en": "Wesley Simina",
+      "id": "Wesley Simina"
+     },
+     "since": "2023"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q7984081",
+     "name": {
+      "en": "Wesley Simina",
+      "id": "Wesley Simina"
+     },
+     "since": "2023"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q42751",
+     "name": {
+      "en": "Palikir",
+      "id": "Palikir"
+     },
+     "lat": 6.917777777,
+     "lon": 158.185,
+     "roles": []
+    }
+   ]
+  },
+  "FO": {
+   "member": false,
+   "partOf": "DK",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q69304565",
+     "name": {
+      "en": "Beinir Johannesen",
+      "id": "Beinir Johannesen"
+     },
+     "since": "2026-04-13"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q10704",
+     "name": {
+      "en": "Tórshavn",
+      "id": "Tórshavn"
+     },
+     "lat": 62.00981,
+     "lon": -6.77135,
+     "roles": []
+    }
+   ]
+  },
+  "FR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3052772",
+     "name": {
+      "en": "Emmanuel Macron",
+      "id": "Emmanuel Macron"
+     },
+     "since": "2017-05-14"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q20089181",
+     "name": {
+      "en": "Sébastien Lecornu",
+      "id": "Sébastien Lecornu"
+     },
+     "since": "2025-09-09"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q90",
+     "name": {
+      "en": "Paris",
+      "id": "Paris"
+     },
+     "lat": 48.856666666,
+     "lon": 2.352222222,
+     "roles": []
+    }
+   ]
+  },
+  "GA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q122067521",
+     "name": {
+      "en": "Brice Oligui Nguema",
+      "id": "Brice Oligui Nguema"
+     },
+     "since": "2023-08-30"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57856",
+     "name": {
+      "en": "Raymond Ndong Sima",
+      "id": "Raymond Ndong Sima"
+     },
+     "since": "2023-09-07"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3825",
+     "name": {
+      "en": "Libreville",
+      "id": "Libreville"
+     },
+     "lat": 0.407777777,
+     "lon": 9.440277777,
+     "roles": []
+    }
+   ]
+  },
+  "GB": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q269909",
+     "name": {
+      "en": "Andy Burnham",
+      "id": "Andy Burnham"
+     },
+     "since": "2026-07-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q84",
+     "name": {
+      "en": "London",
+      "id": "London"
+     },
+     "lat": 51.507222222,
+     "lon": -0.1275,
+     "roles": []
+    }
+   ]
+  },
+  "GD": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q112679881",
+     "name": {
+      "en": "Dickon Mitchell",
+      "id": "Dickon Mitchell"
+     },
+     "since": "2022"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q41547",
+     "name": {
+      "en": "St. George's",
+      "id": "St. George's"
+     },
+     "lat": 12.0525,
+     "lon": -61.753055555,
+     "roles": []
+    }
+   ]
+  },
+  "GE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q711893",
+     "name": {
+      "en": "Mikheil Kavelashvili",
+      "id": "Mikheil Kavelashvili"
+     },
+     "since": "2024-12-29"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q27885302",
+     "name": {
+      "en": "Irakli Kobakhidze",
+      "id": "Irakli Kobakhidze"
+     },
+     "since": "2024-02-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q994",
+     "name": {
+      "en": "Tbilisi",
+      "id": "Tbilisi"
+     },
+     "lat": 41.7225,
+     "lon": 44.7925,
+     "roles": []
+    }
+   ]
+  },
+  "GF": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q44401",
+     "name": {
+      "en": "Cayenne",
+      "id": "Cayenne"
+     },
+     "lat": 4.938611111,
+     "lon": -52.335,
+     "roles": []
+    }
+   ]
+  },
+  "GG": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q174262",
+     "name": {
+      "en": "Saint Peter Port",
+      "id": "Saint Peter Port"
+     },
+     "lat": 49.46,
+     "lon": -2.55194,
+     "roles": []
+    }
+   ]
+  },
+  "GH": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q50678",
+     "name": {
+      "en": "John Mahama",
+      "id": "John Mahama"
+     },
+     "since": "2025-01-07"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3761",
+     "name": {
+      "en": "Accra",
+      "id": "Accra"
+     },
+     "lat": 5.55602,
+     "lon": -0.1969,
+     "roles": []
+    }
+   ]
+  },
+  "GI": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q140680112",
+     "name": {
+      "en": "Gemma Arias-Vasquez",
+      "id": "Gemma Arias-Vasquez"
+     },
+     "since": "2026-12-17"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1410",
+     "name": {
+      "en": "Gibraltar",
+      "id": "Gibraltar"
+     },
+     "lat": 36.14,
+     "lon": -5.35,
+     "roles": []
+    }
+   ]
+  },
+  "GL": {
+   "member": false,
+   "partOf": "DK",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q16262782",
+     "name": {
+      "en": "Jens-Frederik Nielsen",
+      "id": "Jens-Frederik Nielsen"
+     },
+     "since": "2025-03-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q226",
+     "name": {
+      "en": "Nuuk",
+      "id": "Nuuk"
+     },
+     "lat": 64.175,
+     "lon": -51.733333333,
+     "roles": []
+    }
+   ]
+  },
+  "GM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q27917049",
+     "name": {
+      "en": "Adama Barrow",
+      "id": "Adama Barrow"
+     },
+     "since": "2017-01-21"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q27917049",
+     "name": {
+      "en": "Adama Barrow",
+      "id": "Adama Barrow"
+     },
+     "since": "2017-01-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3726",
+     "name": {
+      "en": "Banjul",
+      "id": "Banjul"
+     },
+     "lat": 13.453055555,
+     "lon": -16.5775,
+     "roles": []
+    }
+   ]
+  },
+  "GN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q108418519",
+     "name": {
+      "en": "Mamady Doumbouya",
+      "id": "Mamady Doumbouya"
+     },
+     "since": "2021-10-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q22209348",
+     "name": {
+      "en": "Bah Oury",
+      "id": "Bah Oury"
+     },
+     "since": "2024-02-27"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3733",
+     "name": {
+      "en": "Conakry",
+      "id": "Conakry"
+     },
+     "lat": 9.509166666,
+     "lon": -13.712222222,
+     "roles": []
+    }
+   ]
+  },
+  "GP": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q167024",
+     "name": {
+      "en": "Basse-Terre",
+      "id": "Basse-Terre"
+     },
+     "lat": 15.996944444,
+     "lon": -61.732777777,
+     "roles": []
+    }
+   ]
+  },
+  "GQ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57385",
+     "name": {
+      "en": "Teodoro Obiang Nguema Mbasogo",
+      "id": "Teodoro Obiang Nguema Mbasogo"
+     },
+     "since": "1979-08-03"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q129263796",
+     "name": {
+      "en": "Manuel Osa Nsue Nsua",
+      "id": "Manuel Osa Nsue Nsua"
+     },
+     "since": "2024-08-17"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1140136",
+     "name": {
+      "en": "Ciudad de la Paz",
+      "id": "Ciudad de la Paz"
+     },
+     "lat": 1.591666666,
+     "lon": 10.822222222,
+     "roles": []
+    }
+   ]
+  },
+  "GR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q20995518",
+     "name": {
+      "en": "Konstantinos Tasoulas",
+      "id": "Konstantinos Tasoulas"
+     },
+     "since": "2025-03-13"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q552751",
+     "name": {
+      "en": "Kyriakos Mitsotakis",
+      "id": "Kyriakos Mitsotakis"
+     },
+     "since": "2019-06-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1524",
+     "name": {
+      "en": "Athens",
+      "id": "Athena"
+     },
+     "lat": 37.984166666,
+     "lon": 23.728055555,
+     "roles": []
+    }
+   ]
+  },
+  "GS": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q185672",
+     "name": {
+      "en": "Grytviken",
+      "id": "Grytviken"
+     },
+     "lat": -54.281472,
+     "lon": -36.508028,
+     "roles": []
+    },
+    {
+     "id": "Q393878",
+     "name": {
+      "en": "King Edward Point",
+      "id": "King Edward Point"
+     },
+     "lat": -54.282264,
+     "lon": -36.48714,
+     "roles": []
+    }
+   ]
+  },
+  "GT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q107254030",
+     "name": {
+      "en": "Bernardo Arévalo",
+      "id": "Bernardo Arévalo"
+     },
+     "since": "2024-01-15"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q107254030",
+     "name": {
+      "en": "Bernardo Arévalo",
+      "id": "Bernardo Arévalo"
+     },
+     "since": "2024-01-15"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1555",
+     "name": {
+      "en": "Guatemala City",
+      "id": "Kota Guatemala"
+     },
+     "lat": 14.641666666,
+     "lon": -90.513333333,
+     "roles": []
+    }
+   ]
+  },
+  "GU": {
+   "member": false,
+   "partOf": "US",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q21066675",
+     "name": {
+      "en": "Lou Leon Guerrero",
+      "id": "Lou Leon Guerrero"
+     },
+     "since": "2019-01-07"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q30988",
+     "name": {
+      "en": "Hagåtña",
+      "id": "Hagåtña"
+     },
+     "lat": 13.483333333,
+     "lon": 144.75,
+     "roles": []
+    }
+   ]
+  },
+  "GW": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q627337",
+     "name": {
+      "en": "Rui Duarte de Barros",
+      "id": "Rui Duarte de Barros"
+     },
+     "since": "2023-12-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3739",
+     "name": {
+      "en": "Bissau",
+      "id": "Bissau"
+     },
+     "lat": 11.86,
+     "lon": -15.583333333,
+     "roles": []
+    }
+   ]
+  },
+  "GY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q64840184",
+     "name": {
+      "en": "Irfaan Ali",
+      "id": "Irfaan Ali"
+     },
+     "since": "2020-08-02"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q98053664",
+     "name": {
+      "en": "Mark Phillips",
+      "id": "Mark Phillips"
+     },
+     "since": "2020-08-02"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q10717",
+     "name": {
+      "en": "Georgetown",
+      "id": "Georgetown"
+     },
+     "lat": 6.805833333,
+     "lon": -58.150833333,
+     "roles": []
+    }
+   ]
+  },
+  "HK": {
+   "member": false,
+   "partOf": "CN",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q9051824",
+     "name": {
+      "en": "John Lee Ka-chiu",
+      "id": "John Lee Ka-chiu"
+     },
+     "since": "2022-07-01"
+    }
+   ],
+   "capitals": []
+  },
+  "HM": {
+   "member": false,
+   "partOf": "AU",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "HN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q16146159",
+     "name": {
+      "en": "Nasry Asfura",
+      "id": "Nasry Asfura"
+     },
+     "since": "2026-01-27"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q16146159",
+     "name": {
+      "en": "Nasry Asfura",
+      "id": "Nasry Asfura"
+     },
+     "since": "2026-01-27"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3238",
+     "name": {
+      "en": "Tegucigalpa",
+      "id": "Tegucigalpa"
+     },
+     "lat": 14.105783333,
+     "lon": -87.204705555,
+     "roles": []
+    }
+   ]
+  },
+  "HR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57687",
+     "name": {
+      "en": "Zoran Milanović",
+      "id": "Zoran Milanović"
+     },
+     "since": "2020-02-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q11685764",
+     "name": {
+      "en": "Andrej Plenković",
+      "id": "Andrej Plenković"
+     },
+     "since": "2016-10-19"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1435",
+     "name": {
+      "en": "Zagreb",
+      "id": "Zagreb"
+     },
+     "lat": 45.813055555,
+     "lon": 15.977222222,
+     "roles": []
+    }
+   ]
+  },
+  "HT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q131140314",
+     "name": {
+      "en": "Alix Didier Fils-Aimé",
+      "id": "Alix Didier Fils-Aimé"
+     },
+     "since": "2024-11-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q34261",
+     "name": {
+      "en": "Port-au-Prince",
+      "id": "Port-au-Prince"
+     },
+     "lat": 18.546944444,
+     "lon": -72.340277777,
+     "roles": []
+    }
+   ]
+  },
+  "HU": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q788903",
+     "name": {
+      "en": "András Baka",
+      "id": "András Baka"
+     },
+     "since": "2026-08-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q124488292",
+     "name": {
+      "en": "Péter Magyar",
+      "id": "Péter Magyar"
+     },
+     "since": "2026-05-09"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1781",
+     "name": {
+      "en": "Budapest",
+      "id": "Budapest"
+     },
+     "lat": 47.498333333,
+     "lon": 19.040833333,
+     "roles": []
+    }
+   ]
+  },
+  "ID": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q2107268",
+     "name": {
+      "en": "Prabowo Subianto",
+      "id": "Prabowo Subianto"
+     },
+     "since": "2024-10-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q2107268",
+     "name": {
+      "en": "Prabowo Subianto",
+      "id": "Prabowo Subianto"
+     },
+     "since": "2024-10-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3630",
+     "name": {
+      "en": "Jakarta",
+      "id": "Jakarta"
+     },
+     "lat": -6.175277777,
+     "lon": 106.826944444,
+     "roles": []
+    }
+   ]
+  },
+  "IE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q5052598",
+     "name": {
+      "en": "Catherine Connolly",
+      "id": "Catherine Connolly"
+     },
+     "since": "2025-11-11"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q920403",
+     "name": {
+      "en": "Micheál Martin",
+      "id": "Micheál Martin"
+     },
+     "since": "2025-01-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1761",
+     "name": {
+      "en": "Dublin",
+      "id": "Dublin"
+     },
+     "lat": 53.349722222,
+     "lon": -6.260277777,
+     "roles": []
+    }
+   ]
+  },
+  "IL": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q983258",
+     "name": {
+      "en": "Isaac Herzog",
+      "id": "Isaac Herzog"
+     },
+     "since": "2021-07-07"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q796885",
+     "name": {
+      "en": "Gadi Eisenkot",
+      "id": "Gadi Eisenkot"
+     },
+     "since": "2026-12-10"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1218",
+     "name": {
+      "en": "Jerusalem",
+      "id": "Yerusalem"
+     },
+     "lat": 31.776679,
+     "lon": 35.234156,
+     "roles": []
+    }
+   ]
+  },
+  "IM": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q18569",
+     "name": {
+      "en": "Douglas",
+      "id": "Douglas"
+     },
+     "lat": 54.15,
+     "lon": -4.4775,
+     "roles": []
+    }
+   ]
+  },
+  "IN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q19901232",
+     "name": {
+      "en": "Droupadi Murmu",
+      "id": "Droupadi Murmu"
+     },
+     "since": "2022-07-25"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q1058",
+     "name": {
+      "en": "Narendra Modi",
+      "id": "Narendra Modi"
+     },
+     "since": "2014-05-26"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q987",
+     "name": {
+      "en": "New Delhi",
+      "id": "New Delhi"
+     },
+     "lat": 28.613888888,
+     "lon": 77.208888888,
+     "roles": []
+    }
+   ]
+  },
+  "IO": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q184851",
+     "name": {
+      "en": "Diego Garcia",
+      "id": "Diego Garcia"
+     },
+     "lat": -7.313333333,
+     "lon": 72.411111111,
+     "roles": []
+    }
+   ]
+  },
+  "IQ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q115579547",
+     "name": {
+      "en": "Nizar Amidi",
+      "id": "Nizar Amidi"
+     },
+     "since": "2022-10-17"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1530",
+     "name": {
+      "en": "Baghdad",
+      "id": "Bagdad"
+     },
+     "lat": 33.315277777,
+     "lon": 44.366111111,
+     "roles": []
+    }
+   ]
+  },
+  "IR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q2919350",
+     "name": {
+      "en": "Mojtaba Khamenei",
+      "id": "Mojtaba Khamenei"
+     },
+     "since": "2026-03-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5933752",
+     "name": {
+      "en": "Masoud Pezeshkian",
+      "id": "Masoud Pezeshkian"
+     },
+     "since": "2024-07-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3616",
+     "name": {
+      "en": "Tehran",
+      "id": "Teheran"
+     },
+     "lat": 35.688888888,
+     "lon": 51.389722222,
+     "roles": []
+    }
+   ]
+  },
+  "IS": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q24494577",
+     "name": {
+      "en": "Halla Tómasdóttir",
+      "id": "Halla Tómasdóttir"
+     },
+     "since": "2024-08-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q108856371",
+     "name": {
+      "en": "Kristrún Frostadóttir",
+      "id": "Kristrún Frostadóttir"
+     },
+     "since": "2024-12-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1764",
+     "name": {
+      "en": "Reykjavík",
+      "id": "Reykjavík"
+     },
+     "lat": 64.1475,
+     "lon": -21.935,
+     "roles": []
+    }
+   ]
+  },
+  "IT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3956186",
+     "name": {
+      "en": "Sergio Mattarella",
+      "id": "Sergio Mattarella"
+     },
+     "since": "2015-02-03"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q451791",
+     "name": {
+      "en": "Giorgia Meloni",
+      "id": "Giorgia Meloni"
+     },
+     "since": "2022-10-22"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q220",
+     "name": {
+      "en": "Rome",
+      "id": "Roma"
+     },
+     "lat": 41.893055555,
+     "lon": 12.482777777,
+     "roles": []
+    }
+   ]
+  },
+  "JE": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q147738",
+     "name": {
+      "en": "Saint Helier",
+      "id": "Saint Helier"
+     },
+     "lat": 49.185833333,
+     "lon": -2.11,
+     "roles": []
+    }
+   ]
+  },
+  "JM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q34692",
+     "name": {
+      "en": "Kingston",
+      "id": "Kingston"
+     },
+     "lat": 17.971388888,
+     "lon": -76.793055555,
+     "roles": []
+    }
+   ]
+  },
+  "JO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q97011032",
+     "name": {
+      "en": "Jafar Hassan",
+      "id": "Jafar Hassan"
+     },
+     "since": "2024-09-15"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3805",
+     "name": {
+      "en": "Amman",
+      "id": "Amman"
+     },
+     "lat": 31.930983,
+     "lon": 35.926084,
+     "roles": []
+    }
+   ]
+  },
+  "JP": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q217096",
+     "name": {
+      "en": "Naruhito",
+      "id": "Naruhito"
+     },
+     "since": "2019-05-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q1705028",
+     "name": {
+      "en": "Sanae Takaichi",
+      "id": "Sanae Takaichi"
+     },
+     "since": "2025-10-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1490",
+     "name": {
+      "en": "Tokyo",
+      "id": "Tokyo"
+     },
+     "lat": 35.689444444,
+     "lon": 139.691666666,
+     "roles": []
+    }
+   ]
+  },
+  "KE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q195725",
+     "name": {
+      "en": "William Ruto",
+      "id": "William Ruto"
+     },
+     "since": "2022-09-13"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q195725",
+     "name": {
+      "en": "William Ruto",
+      "id": "William Ruto"
+     },
+     "since": "2022-09-13"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3870",
+     "name": {
+      "en": "Nairobi",
+      "id": "Nairobi"
+     },
+     "lat": -1.286388888,
+     "lon": 36.817222222,
+     "roles": []
+    }
+   ]
+  },
+  "KG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q25597826",
+     "name": {
+      "en": "Sadyr Japarov",
+      "id": "Sadyr Japarov"
+     },
+     "since": "2021-01-28"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q112703041",
+     "name": {
+      "en": "Adylbek Kasymaliev",
+      "id": "Adylbek Kasymaliev"
+     },
+     "since": "2024-12-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q9361",
+     "name": {
+      "en": "Bishkek",
+      "id": "Bishkek"
+     },
+     "lat": 42.866666666,
+     "lon": 74.566666666,
+     "roles": []
+    }
+   ]
+  },
+  "KH": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57319",
+     "name": {
+      "en": "Norodom Sihamoni",
+      "id": "Norodom Sihamoni"
+     },
+     "since": "2004-10-14"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1850",
+     "name": {
+      "en": "Phnom Penh",
+      "id": "Phnom Penh"
+     },
+     "lat": 11.569583333,
+     "lon": 104.921027777,
+     "roles": []
+    }
+   ]
+  },
+  "KI": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q23034482",
+     "name": {
+      "en": "Taneti Maamau",
+      "id": "Taneti Maamau"
+     },
+     "since": "2016-03-11"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q23034482",
+     "name": {
+      "en": "Taneti Maamau",
+      "id": "Taneti Maamau"
+     },
+     "since": "2016-03-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q131233",
+     "name": {
+      "en": "South Tarawa",
+      "id": "Tarawa Selatan"
+     },
+     "lat": 1.333333333,
+     "lon": 172.966666666,
+     "roles": []
+    }
+   ]
+  },
+  "KM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q515602",
+     "name": {
+      "en": "Azali Assoumani",
+      "id": "Azali Assoumani"
+     },
+     "since": "2016"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q515602",
+     "name": {
+      "en": "Azali Assoumani",
+      "id": "Azali Assoumani"
+     },
+     "since": "2016-05-26"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3901",
+     "name": {
+      "en": "Moroni",
+      "id": "Moroni"
+     },
+     "lat": -11.703611111,
+     "lon": 43.253611111,
+     "roles": []
+    }
+   ]
+  },
+  "KN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q113443525",
+     "name": {
+      "en": "Terrance Drew",
+      "id": "Terrance Drew"
+     },
+     "since": "2022"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q41295",
+     "name": {
+      "en": "Basseterre",
+      "id": "Basseterre"
+     },
+     "lat": 17.298333333,
+     "lon": -62.734166666,
+     "roles": []
+    }
+   ]
+  },
+  "KP": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q56226",
+     "name": {
+      "en": "Kim Jong Un",
+      "id": "Kim Jong Un"
+     },
+     "since": "2011-12-30"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q18808",
+     "name": {
+      "en": "Pyongyang",
+      "id": "Pyongyang"
+     },
+     "lat": 39.016666666,
+     "lon": 125.7475,
+     "roles": []
+    }
+   ]
+  },
+  "KR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q12612463",
+     "name": {
+      "en": "Lee Jae Myung",
+      "id": "Lee Jae Myung"
+     },
+     "since": "2025-06-04"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q8684",
+     "name": {
+      "en": "Seoul",
+      "id": "Seoul"
+     },
+     "lat": 37.56,
+     "lon": 126.99,
+     "roles": []
+    }
+   ]
+  },
+  "KW": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q12243161",
+     "name": {
+      "en": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+      "id": "Mishal Al-Ahmad Al-Jaber Al-Sabah"
+     },
+     "since": "2023-12-16"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q35178",
+     "name": {
+      "en": "Kuwait City",
+      "id": "Kota Kuwait"
+     },
+     "lat": 29.375,
+     "lon": 47.98,
+     "roles": []
+    }
+   ]
+  },
+  "KY": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q109772130",
+     "name": {
+      "en": "André Ebanks",
+      "id": "André Ebanks"
+     },
+     "since": "2025-05-06"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q172996",
+     "name": {
+      "en": "George Town",
+      "id": "George Town, Kepulauan Cayman"
+     },
+     "lat": 19.296388888,
+     "lon": -81.381666666,
+     "roles": []
+    }
+   ]
+  },
+  "KZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q200881",
+     "name": {
+      "en": "Kassym-Jomart Tokayev",
+      "id": "Kassym-Jomart Tokayev"
+     },
+     "since": "2019-03-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q124436646",
+     "name": {
+      "en": "Oljas Bektenov",
+      "id": "Oljas Bektenov"
+     },
+     "since": "2024-02-06"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1520",
+     "name": {
+      "en": "Astana",
+      "id": "Astana"
+     },
+     "lat": 51.133333333,
+     "lon": 71.433333333,
+     "roles": []
+    }
+   ]
+  },
+  "LA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q104914585",
+     "name": {
+      "en": "Sonexay Siphandone",
+      "id": "Sonexay Siphandone"
+     },
+     "since": "2022-12-30"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q9326",
+     "name": {
+      "en": "Vientiane",
+      "id": "Vientiane"
+     },
+     "lat": 17.98,
+     "lon": 102.63,
+     "roles": []
+    }
+   ]
+  },
+  "LB": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q29033962",
+     "name": {
+      "en": "Joseph Aoun",
+      "id": "Joseph Aoun"
+     },
+     "since": "2025-01-09"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q638463",
+     "name": {
+      "en": "Nawaf Salam",
+      "id": "Nawaf Salam"
+     },
+     "since": "2025-02-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3820",
+     "name": {
+      "en": "Beirut",
+      "id": "Beirut"
+     },
+     "lat": 33.886944444,
+     "lon": 35.513055555,
+     "roles": []
+    }
+   ]
+  },
+  "LC": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q7184214",
+     "name": {
+      "en": "Philip J. Pierre",
+      "id": "Philip J. Pierre"
+     },
+     "since": "2021-07-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q41699",
+     "name": {
+      "en": "Castries",
+      "id": "Castries"
+     },
+     "lat": 14.010833333,
+     "lon": -60.989444444,
+     "roles": []
+    }
+   ]
+  },
+  "LI": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57454",
+     "name": {
+      "en": "Hans-Adam II of Liechtenstein",
+      "id": "Hans-Adam II of Liechtenstein"
+     },
+     "since": "1989-11-13"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1844",
+     "name": {
+      "en": "Vaduz",
+      "id": "Vaduz"
+     },
+     "lat": 47.140555555,
+     "lon": 9.522222222,
+     "roles": []
+    }
+   ]
+  },
+  "LK": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q4777855",
+     "name": {
+      "en": "Anura Kumara Dissanayake",
+      "id": "Anura Kumara Dissanayake"
+     },
+     "since": "2024-09-23"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q35381",
+     "name": {
+      "en": "Colombo",
+      "id": "Kolombo"
+     },
+     "lat": 6.926666666,
+     "lon": 79.860555555,
+     "roles": [
+      {
+       "en": "executive branch",
+       "id": "cabang eksekutif"
+      }
+     ]
+    },
+    {
+     "id": "Q41963",
+     "name": {
+      "en": "Sri Jayawardenepura Kotte",
+      "id": "Sri Jayawardenapura Kotte"
+     },
+     "lat": 6.9,
+     "lon": 79.916388888,
+     "roles": [
+      {
+       "en": "legislature",
+       "id": "Lembaga legislatif"
+      }
+     ]
+    }
+   ]
+  },
+  "LR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q2630483",
+     "name": {
+      "en": "Joseph Boakai",
+      "id": "Joseph Boakai"
+     },
+     "since": "2024-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q2630483",
+     "name": {
+      "en": "Joseph Boakai",
+      "id": "Joseph Boakai"
+     },
+     "since": "2024-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3748",
+     "name": {
+      "en": "Monrovia",
+      "id": "Monrovia"
+     },
+     "lat": 6.310555555,
+     "lon": -10.804722222,
+     "roles": []
+    }
+   ]
+  },
+  "LS": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57537",
+     "name": {
+      "en": "Letsie III",
+      "id": "Letsie III"
+     },
+     "since": "1996-02-07"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q114588964",
+     "name": {
+      "en": "Sam Matekane",
+      "id": "Sam Matekane"
+     },
+     "since": "2022-10-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3909",
+     "name": {
+      "en": "Maseru",
+      "id": "Maseru"
+     },
+     "lat": -29.31,
+     "lon": 27.48,
+     "roles": []
+    }
+   ]
+  },
+  "LT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q9268379",
+     "name": {
+      "en": "Gitanas Nausėda",
+      "id": "Gitanas Nausėda"
+     },
+     "since": "2019-07-12"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q1936326",
+     "name": {
+      "en": "Mindaugas Sinkevičius",
+      "id": "Mindaugas Sinkevičius"
+     },
+     "since": "2026-07-14"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q216",
+     "name": {
+      "en": "Vilnius",
+      "id": "Vilnius"
+     },
+     "lat": 54.687222222,
+     "lon": 25.28,
+     "roles": []
+    }
+   ]
+  },
+  "LU": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q592101",
+     "name": {
+      "en": "Luc Frieden",
+      "id": "Luc Frieden"
+     },
+     "since": "2023-11-17"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1842",
+     "name": {
+      "en": "Luxembourg",
+      "id": "Luksemburg"
+     },
+     "lat": 49.611388888,
+     "lon": 6.13,
+     "roles": []
+    }
+   ]
+  },
+  "LV": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3047551",
+     "name": {
+      "en": "Edgars Rinkēvičs",
+      "id": "Edgars Rinkēvičs"
+     },
+     "since": "2023-07-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q115604300",
+     "name": {
+      "en": "Andris Kulbergs",
+      "id": "Andris Kulbergs"
+     },
+     "since": "2026-05-28"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1773",
+     "name": {
+      "en": "Riga",
+      "id": "Riga"
+     },
+     "lat": 56.9475,
+     "lon": 24.106944444,
+     "roles": []
+    }
+   ]
+  },
+  "LY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q105319610",
+     "name": {
+      "en": "Mohamed al-Menfi",
+      "id": "Mohamed al-Menfi"
+     },
+     "since": "2021-03-15"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3579",
+     "name": {
+      "en": "Tripoli",
+      "id": "Tripoli"
+     },
+     "lat": 32.8875,
+     "lon": 13.1875,
+     "roles": []
+    }
+   ]
+  },
+  "MA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57553",
+     "name": {
+      "en": "Mohammed VI of Morocco",
+      "id": "Mohammed VI of Morocco"
+     },
+     "since": "1999-07-23"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q3067221",
+     "name": {
+      "en": "Fatima Ezzahra El Mansouri",
+      "id": "Fatima Ezzahra El Mansouri"
+     },
+     "since": "2026-09-29"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3551",
+     "name": {
+      "en": "Rabat",
+      "id": "Rabat"
+     },
+     "lat": 34.021111111,
+     "lon": -6.841388888,
+     "roles": []
+    }
+   ]
+  },
+  "MC": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3910",
+     "name": {
+      "en": "Albert II of Monaco",
+      "id": "Albert II of Monaco"
+     },
+     "since": "2005-04-06"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q235",
+     "name": {
+      "en": "Monaco",
+      "id": "Monako"
+     },
+     "lat": 43.731111111,
+     "lon": 7.42,
+     "roles": []
+    }
+   ]
+  },
+  "MD": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q15071069",
+     "name": {
+      "en": "Maia Sandu",
+      "id": "Maia Sandu"
+     },
+     "since": "2020-12-24"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q140480413",
+     "name": {
+      "en": "Vasile Tofan",
+      "id": "Vasile Tofan"
+     },
+     "since": "2026-07-22"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q21197",
+     "name": {
+      "en": "Chișinău",
+      "id": "Kishinev"
+     },
+     "lat": 47.022777777,
+     "lon": 28.835277777,
+     "roles": []
+    }
+   ]
+  },
+  "ME": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q104417661",
+     "name": {
+      "en": "Jakov Milatović",
+      "id": "Jakov Milatović"
+     },
+     "since": "2023-05-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q101225458",
+     "name": {
+      "en": "Milojko Spajić",
+      "id": "Milojko Spajić"
+     },
+     "since": "2023-10-31"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q23564",
+     "name": {
+      "en": "Podgorica",
+      "id": "Podgorica"
+     },
+     "lat": 42.441388888,
+     "lon": 19.262777777,
+     "roles": []
+    }
+   ]
+  },
+  "MF": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q200605",
+     "name": {
+      "en": "Marigot",
+      "id": "Marigot"
+     },
+     "lat": 18.066666666,
+     "lon": -63.084722222,
+     "roles": []
+    }
+   ]
+  },
+  "MG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q136500275",
+     "name": {
+      "en": "Michael Randrianirina",
+      "id": "Michael Randrianirina"
+     },
+     "since": "2025-10-14"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3915",
+     "name": {
+      "en": "Antananarivo",
+      "id": "Antananarivo"
+     },
+     "lat": -18.91,
+     "lon": 47.525,
+     "roles": []
+    }
+   ]
+  },
+  "MH": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q20090884",
+     "name": {
+      "en": "Hilda Heine",
+      "id": "Hilda Heine"
+     },
+     "since": "2024-01-03"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q20090884",
+     "name": {
+      "en": "Hilda Heine",
+      "id": "Hilda Heine"
+     },
+     "since": "2024-01-03"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q12919",
+     "name": {
+      "en": "Majuro",
+      "id": "Majuro"
+     },
+     "lat": 7.0918,
+     "lon": 171.3802,
+     "roles": []
+    }
+   ]
+  },
+  "MK": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q12277168",
+     "name": {
+      "en": "Gordana Siljanovska-Davkova",
+      "id": "Gordana Siljanovska-Davkova"
+     },
+     "since": "2024-05-12"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q46675558",
+     "name": {
+      "en": "Hristijan Mickoski",
+      "id": "Hristijan Mickoski"
+     },
+     "since": "2024-06-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q384",
+     "name": {
+      "en": "Skopje",
+      "id": "Skopje"
+     },
+     "lat": 41.996111111,
+     "lon": 21.431666666,
+     "roles": []
+    }
+   ]
+  },
+  "ML": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q98497406",
+     "name": {
+      "en": "Assimi Goita",
+      "id": "Assimi Goita"
+     },
+     "since": "2021-05-24"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q113577661",
+     "name": {
+      "en": "Abdoulaye Maiga",
+      "id": "Abdoulaye Maiga"
+     },
+     "since": "2022-08-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3703",
+     "name": {
+      "en": "Bamako",
+      "id": "Bamako"
+     },
+     "lat": 12.645833333,
+     "lon": -7.992222222,
+     "roles": []
+    }
+   ]
+  },
+  "MM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q37400",
+     "name": {
+      "en": "Naypyidaw",
+      "id": "Naypyidaw"
+     },
+     "lat": 19.7475,
+     "lon": 96.115,
+     "roles": []
+    }
+   ]
+  },
+  "MN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q110962738",
+     "name": {
+      "en": "Nyam-Osoryn Uchral",
+      "id": "Nyam-Osoryn Uchral"
+     },
+     "since": "2026-03-30"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q23430",
+     "name": {
+      "en": "Ulaanbaatar",
+      "id": "Ulaanbaatar"
+     },
+     "lat": 47.921357,
+     "lon": 106.905515,
+     "roles": []
+    }
+   ]
+  },
+  "MO": {
+   "member": false,
+   "partOf": "CN",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q7407632",
+     "name": {
+      "en": "Sam Hou Fai",
+      "id": "Sam Hou Fai"
+     },
+     "since": "2024-12-20"
+    }
+   ],
+   "capitals": []
+  },
+  "MP": {
+   "member": false,
+   "partOf": "US",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q108413751",
+     "name": {
+      "en": "David M. Apatang",
+      "id": "David M. Apatang"
+     },
+     "since": "2025-07-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q49755159",
+     "name": {
+      "en": "Saipan",
+      "id": "Saipan"
+     },
+     "lat": 15.21233,
+     "lon": 145.7545,
+     "roles": []
+    }
+   ]
+  },
+  "MQ": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q81621",
+     "name": {
+      "en": "Fort-de-France",
+      "id": "Fort-de-France"
+     },
+     "lat": 14.6,
+     "lon": -61.066666666,
+     "roles": []
+    }
+   ]
+  },
+  "MR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q12241106",
+     "name": {
+      "en": "Mohamed Ould Ghazouani",
+      "id": "Mohamed Ould Ghazouani"
+     },
+     "since": "2019-08-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q66793577",
+     "name": {
+      "en": "Mokhtar Ould Djay",
+      "id": "Mokhtar Ould Djay"
+     },
+     "since": "2024-08-02"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3688",
+     "name": {
+      "en": "Nouakchott",
+      "id": "Nouakchott"
+     },
+     "lat": 18.08581,
+     "lon": -15.9785,
+     "roles": []
+    }
+   ]
+  },
+  "MS": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [
+    {
+     "id": "Q98425237",
+     "name": {
+      "en": "Harriet Cross",
+      "id": "Harriet Cross"
+     },
+     "since": "2025-04-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q31006",
+     "name": {
+      "en": "Brades",
+      "id": "Brades"
+     },
+     "lat": 16.792777777,
+     "lon": -62.210555555,
+     "roles": []
+    },
+    {
+     "id": "Q30990",
+     "name": {
+      "en": "Plymouth",
+      "id": "Plymouth"
+     },
+     "lat": 16.706416666,
+     "lon": -62.215838888,
+     "roles": []
+    }
+   ]
+  },
+  "MT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1647394",
+     "name": {
+      "en": "Myriam Spiteri Debono",
+      "id": "Myriam Spiteri Debono"
+     },
+     "since": "2024-04-04"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q37860840",
+     "name": {
+      "en": "Robert Abela",
+      "id": "Robert Abela"
+     },
+     "since": "2020"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q23800",
+     "name": {
+      "en": "Valletta",
+      "id": "Valletta"
+     },
+     "lat": 35.897777777,
+     "lon": 14.5125,
+     "roles": []
+    }
+   ]
+  },
+  "MU": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q131403499",
+     "name": {
+      "en": "Dharam Gokhool",
+      "id": "Dharam Gokhool"
+     },
+     "since": "2024-12-06"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3929",
+     "name": {
+      "en": "Port Louis",
+      "id": "Port Louis"
+     },
+     "lat": -20.161944444,
+     "lon": 57.498888888,
+     "roles": []
+    }
+   ]
+  },
+  "MV": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q116293030",
+     "name": {
+      "en": "Mohamed Muizzu",
+      "id": "Mohamed Muizzu"
+     },
+     "since": "2023-11-17"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q116293030",
+     "name": {
+      "en": "Mohamed Muizzu",
+      "id": "Mohamed Muizzu"
+     },
+     "since": "2023-11-17"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q9347",
+     "name": {
+      "en": "Malé",
+      "id": "Malé"
+     },
+     "lat": 4.175,
+     "lon": 73.508333333,
+     "roles": []
+    }
+   ]
+  },
+  "MW": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3876",
+     "name": {
+      "en": "Lilongwe",
+      "id": "Lilongwe"
+     },
+     "lat": -13.986388888,
+     "lon": 33.768055555,
+     "roles": []
+    }
+   ]
+  },
+  "MX": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q5771800",
+     "name": {
+      "en": "Claudia Sheinbaum",
+      "id": "Claudia Sheinbaum"
+     },
+     "since": "2024-10-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5771800",
+     "name": {
+      "en": "Claudia Sheinbaum",
+      "id": "Claudia Sheinbaum"
+     },
+     "since": "2024-09-30"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1489",
+     "name": {
+      "en": "Mexico City",
+      "id": "Kota Meksiko"
+     },
+     "lat": 19.353773,
+     "lon": -99.13589,
+     "roles": []
+    }
+   ]
+  },
+  "MY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q2657043",
+     "name": {
+      "en": "Ibrahim Iskandar of Johor",
+      "id": "Ibrahim Iskandar of Johor"
+     },
+     "since": "2024-01-31"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q299574",
+     "name": {
+      "en": "Anwar Ibrahim",
+      "id": "Anwar Ibrahim"
+     },
+     "since": "2022-11-24"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1865",
+     "name": {
+      "en": "Kuala Lumpur",
+      "id": "Kuala Lumpur"
+     },
+     "lat": 3.147777777,
+     "lon": 101.695277777,
+     "roles": []
+    },
+    {
+     "id": "Q182378",
+     "name": {
+      "en": "Putrajaya",
+      "id": "Putrajaya"
+     },
+     "lat": 2.93,
+     "lon": 101.69,
+     "roles": []
+    }
+   ]
+  },
+  "MZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q97058466",
+     "name": {
+      "en": "Daniel Chapo",
+      "id": "Daniel Chapo"
+     },
+     "since": "2025-01-15"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q6761049",
+     "name": {
+      "en": "Maria Benvinda Levy",
+      "id": "Maria Benvinda Levy"
+     },
+     "since": "2025-01-15"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3889",
+     "name": {
+      "en": "Maputo",
+      "id": "Maputo"
+     },
+     "lat": -25.968888888,
+     "lon": 32.573333333,
+     "roles": []
+    }
+   ]
+  },
+  "NA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q527020",
+     "name": {
+      "en": "Netumbo Nandi-Ndaitwah",
+      "id": "Netumbo Nandi-Ndaitwah"
+     },
+     "since": "2025-03-21"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5360975",
+     "name": {
+      "en": "Elijah Ngurare",
+      "id": "Elijah Ngurare"
+     },
+     "since": "2025-03-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3935",
+     "name": {
+      "en": "Windhoek",
+      "id": "Windhoek"
+     },
+     "lat": -22.57,
+     "lon": 17.083611111,
+     "roles": []
+    }
+   ]
+  },
+  "NC": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q9733",
+     "name": {
+      "en": "Nouméa",
+      "id": "Nouméa"
+     },
+     "lat": -22.266666666,
+     "lon": 166.45,
+     "roles": []
+    }
+   ]
+  },
+  "NE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q2646711",
+     "name": {
+      "en": "Ali Lamine Zeine",
+      "id": "Ali Lamine Zeine"
+     },
+     "since": "2023-08-08"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3674",
+     "name": {
+      "en": "Niamey",
+      "id": "Niamey"
+     },
+     "lat": 13.515,
+     "lon": 2.1175,
+     "roles": []
+    }
+   ]
+  },
+  "NF": {
+   "member": false,
+   "partOf": "AU",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q30963",
+     "name": {
+      "en": "Kingston",
+      "id": "Kingston, Pulau Norfolk"
+     },
+     "lat": -29.05,
+     "lon": 167.966666666,
+     "roles": []
+    }
+   ]
+  },
+  "NG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3510872",
+     "name": {
+      "en": "Bola Tinubu",
+      "id": "Bola Tinubu"
+     },
+     "since": "2023-05-29"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q3510872",
+     "name": {
+      "en": "Bola Tinubu",
+      "id": "Bola Tinubu"
+     },
+     "since": "2023-05-29"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3787",
+     "name": {
+      "en": "Abuja",
+      "id": "Abuja"
+     },
+     "lat": 9.055555555,
+     "lon": 7.491388888,
+     "roles": []
+    }
+   ]
+  },
+  "NI": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57402",
+     "name": {
+      "en": "Daniel Ortega",
+      "id": "Daniel Ortega"
+     },
+     "since": "2007-01-10"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57402",
+     "name": {
+      "en": "Daniel Ortega",
+      "id": "Daniel Ortega"
+     },
+     "since": "2007-01-10"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q131546626",
+     "name": {
+      "en": "Managua",
+      "id": "Managua"
+     },
+     "lat": 12.154680555,
+     "lon": -86.273725,
+     "roles": []
+    }
+   ]
+  },
+  "NL": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q154952",
+     "name": {
+      "en": "Willem-Alexander of the Netherlands",
+      "id": "Willem-Alexander of the Netherlands"
+     },
+     "since": "2013-04-30"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q28860866",
+     "name": {
+      "en": "Rob Jetten",
+      "id": "Rob Jetten"
+     },
+     "since": "2026-02-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q727",
+     "name": {
+      "en": "Amsterdam",
+      "id": "Amsterdam"
+     },
+     "lat": 52.366666666,
+     "lon": 4.883333333,
+     "roles": []
+    }
+   ]
+  },
+  "NO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q165241",
+     "name": {
+      "en": "Haakon VIII",
+      "id": "Haakon VIII"
+     },
+     "since": "2026-08-28"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q467948",
+     "name": {
+      "en": "Jonas Gahr Støre",
+      "id": "Jonas Gahr Støre"
+     },
+     "since": "2021-10-14"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q585",
+     "name": {
+      "en": "Oslo",
+      "id": "Oslo"
+     },
+     "lat": 59.913333333,
+     "lon": 10.738888888,
+     "roles": []
+    }
+   ]
+  },
+  "NP": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3183124",
+     "name": {
+      "en": "Ram Chandra Paudel",
+      "id": "Ram Chandra Paudel"
+     },
+     "since": "2023"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3037",
+     "name": {
+      "en": "Kathmandu",
+      "id": "Kathmandu"
+     },
+     "lat": 27.71,
+     "lon": 85.32,
+     "roles": []
+    }
+   ]
+  },
+  "NR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q58096",
+     "name": {
+      "en": "David Adeang",
+      "id": "David Adeang"
+     },
+     "since": "2023-09-30"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q58096",
+     "name": {
+      "en": "David Adeang",
+      "id": "David Adeang"
+     },
+     "since": "2023-10-30"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q31026",
+     "name": {
+      "en": "Yaren District",
+      "id": "Yaren"
+     },
+     "lat": -0.5477,
+     "lon": 166.920867,
+     "roles": []
+    }
+   ]
+  },
+  "NU": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q19876617",
+     "name": {
+      "en": "Dalton Tagelagi",
+      "id": "Dalton Tagelagi"
+     },
+     "since": "2020-06-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q30966",
+     "name": {
+      "en": "Alofi",
+      "id": "Alofi"
+     },
+     "lat": -19.056,
+     "lon": -169.921,
+     "roles": []
+    }
+   ]
+  },
+  "NZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q74370310",
+     "name": {
+      "en": "Christopher Luxon",
+      "id": "Christopher Luxon"
+     },
+     "since": "2023-11-27"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q23661",
+     "name": {
+      "en": "Wellington",
+      "id": "Wellington"
+     },
+     "lat": -41.288888888,
+     "lon": 174.777222222,
+     "roles": []
+    }
+   ]
+  },
+  "OM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q12250314",
+     "name": {
+      "en": "Haitham bin Tariq",
+      "id": "Haitham bin Tariq"
+     },
+     "since": "2020-01-11"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q12250314",
+     "name": {
+      "en": "Haitham bin Tariq",
+      "id": "Haitham bin Tariq"
+     },
+     "since": "2020-01-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3826",
+     "name": {
+      "en": "Muscat",
+      "id": "Muskat"
+     },
+     "lat": 23.613888888,
+     "lon": 58.592222222,
+     "roles": []
+    }
+   ]
+  },
+  "PA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q108454869",
+     "name": {
+      "en": "José Raúl Mulino",
+      "id": "José Raúl Mulino"
+     },
+     "since": "2024-07-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q108454869",
+     "name": {
+      "en": "José Raúl Mulino",
+      "id": "José Raúl Mulino"
+     },
+     "since": "2024-07-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3306",
+     "name": {
+      "en": "Panama City",
+      "id": "Kota Panama"
+     },
+     "lat": 8.971111111,
+     "lon": -79.534722222,
+     "roles": []
+    }
+   ]
+  },
+  "PE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q235137",
+     "name": {
+      "en": "Keiko Fujimori",
+      "id": "Keiko Fujimori"
+     },
+     "since": "2026-07-28"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q2868",
+     "name": {
+      "en": "Lima",
+      "id": "Lima"
+     },
+     "lat": -12.06,
+     "lon": -77.0375,
+     "roles": []
+    }
+   ]
+  },
+  "PF": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q130800",
+     "name": {
+      "en": "Papeete",
+      "id": "Papeete"
+     },
+     "lat": -17.539722222,
+     "lon": -149.568888888,
+     "roles": []
+    }
+   ]
+  },
+  "PG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q6138903",
+     "name": {
+      "en": "James Marape",
+      "id": "James Marape"
+     },
+     "since": "2019-05-30"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q36526",
+     "name": {
+      "en": "Port Moresby",
+      "id": "Port Moresby"
+     },
+     "lat": -9.478888888,
+     "lon": 147.149444444,
+     "roles": []
+    }
+   ]
+  },
+  "PH": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q983324",
+     "name": {
+      "en": "Bongbong Marcos",
+      "id": "Bongbong Marcos"
+     },
+     "since": "2022-06-30"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q983324",
+     "name": {
+      "en": "Bongbong Marcos",
+      "id": "Bongbong Marcos"
+     },
+     "since": "2022-06-30"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1461",
+     "name": {
+      "en": "Manila",
+      "id": "Manila"
+     },
+     "lat": 14.595833333,
+     "lon": 120.977222222,
+     "roles": []
+    }
+   ]
+  },
+  "PK": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57373",
+     "name": {
+      "en": "Asif Ali Zardari",
+      "id": "Asif Ali Zardari"
+     },
+     "since": "2024"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q2096387",
+     "name": {
+      "en": "Shehbaz Sharif",
+      "id": "Shehbaz Sharif"
+     },
+     "since": "2022-04-11"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1362",
+     "name": {
+      "en": "Islamabad",
+      "id": "Islamabad"
+     },
+     "lat": 33.698888888,
+     "lon": 73.036944444,
+     "roles": []
+    }
+   ]
+  },
+  "PL": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q17704749",
+     "name": {
+      "en": "Karol Nawrocki",
+      "id": "Karol Nawrocki"
+     },
+     "since": "2025-08-06"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q946",
+     "name": {
+      "en": "Donald Tusk",
+      "id": "Donald Tusk"
+     },
+     "since": "2023-12-13"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q270",
+     "name": {
+      "en": "Warsaw",
+      "id": "Warsawa"
+     },
+     "lat": 52.23,
+     "lon": 21.011111111,
+     "roles": []
+    }
+   ]
+  },
+  "PM": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q185678",
+     "name": {
+      "en": "Saint-Pierre",
+      "id": "Saint-Pierre, Saint-Pierre dan Miquelon"
+     },
+     "lat": 46.777777777,
+     "lon": -56.177777777,
+     "roles": []
+    }
+   ]
+  },
+  "PN": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q48273",
+     "name": {
+      "en": "Adamstown",
+      "id": "Adamstown"
+     },
+     "lat": -25.066666666,
+     "lon": -130.1,
+     "roles": []
+    }
+   ]
+  },
+  "PR": {
+   "member": false,
+   "partOf": "US",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q16215793",
+     "name": {
+      "en": "Jenniffer González-Colón",
+      "id": "Jenniffer González-Colón"
+     },
+     "since": "2025"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q41211",
+     "name": {
+      "en": "San Juan",
+      "id": "San Juan, Puerto Riko"
+     },
+     "lat": 18.465277777,
+     "lon": -66.116666666,
+     "roles": []
+    }
+   ]
+  },
+  "PS": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q127998",
+     "name": {
+      "en": "Mahmoud Abbas",
+      "id": "Mahmoud Abbas"
+     },
+     "since": "2005-01-15"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q212938",
+     "name": {
+      "en": "East Jerusalem",
+      "id": "Yerusalem Timur"
+     },
+     "lat": 31.78336,
+     "lon": 35.23388,
+     "roles": [
+      {
+       "en": "de jure",
+       "id": "de jure"
+      }
+     ]
+    },
+    {
+     "id": "Q158119",
+     "name": {
+      "en": "Ramallah",
+      "id": "Ramallah"
+     },
+     "lat": 31.896944444,
+     "lon": 35.201666666,
+     "roles": [
+      {
+       "en": "de facto",
+       "id": "de facto"
+      }
+     ]
+    }
+   ]
+  },
+  "PT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1580316",
+     "name": {
+      "en": "António José Seguro",
+      "id": "António José Seguro"
+     },
+     "since": "2026-03-09"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q11764394",
+     "name": {
+      "en": "Luís Montenegro",
+      "id": "Luís Montenegro"
+     },
+     "since": "2024-04-02"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q597",
+     "name": {
+      "en": "Lisbon",
+      "id": "Lisboa"
+     },
+     "lat": 38.708042,
+     "lon": -9.139016,
+     "roles": []
+    }
+   ]
+  },
+  "PW": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q26703072",
+     "name": {
+      "en": "Surangel Whipps Jr.",
+      "id": "Surangel Whipps Jr."
+     },
+     "since": "2021-01-21"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q26703072",
+     "name": {
+      "en": "Surangel Whipps Jr.",
+      "id": "Surangel Whipps Jr."
+     },
+     "since": "2021-01-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q515229",
+     "name": {
+      "en": "Ngerulmud",
+      "id": "Ngerulmud"
+     },
+     "lat": 7.500556,
+     "lon": 134.624167,
+     "roles": []
+    }
+   ]
+  },
+  "PY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q51885479",
+     "name": {
+      "en": "Pedro Alliana",
+      "id": "Pedro Alliana"
+     },
+     "since": "2026-11-07"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q51885479",
+     "name": {
+      "en": "Pedro Alliana",
+      "id": "Pedro Alliana"
+     },
+     "since": "2026-11-07"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2933",
+     "name": {
+      "en": "Asunción",
+      "id": "Asunción"
+     },
+     "lat": -25.28,
+     "lon": -57.634444444,
+     "roles": []
+    }
+   ]
+  },
+  "QA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1855372",
+     "name": {
+      "en": "Tamim bin Hamad Al Thani",
+      "id": "Tamim bin Hamad Al Thani"
+     },
+     "since": "2013-06-25"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q23020336",
+     "name": {
+      "en": "Mohammed bin Abdulrahman bin Jassim Al Thani",
+      "id": "Mohammed bin Abdulrahman bin Jassim Al Thani"
+     },
+     "since": "2023"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3861",
+     "name": {
+      "en": "Doha",
+      "id": "Doha"
+     },
+     "lat": 25.286111111,
+     "lon": 51.529444444,
+     "roles": []
+    }
+   ]
+  },
+  "RE": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q47045",
+     "name": {
+      "en": "Saint-Denis",
+      "id": "Saint-Denis"
+     },
+     "lat": -20.878888888,
+     "lon": 55.448055555,
+     "roles": []
+    }
+   ]
+  },
+  "RO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q11163124",
+     "name": {
+      "en": "Nicușor Dan",
+      "id": "Nicușor Dan"
+     },
+     "since": "2025-05-26"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q121140873",
+     "name": {
+      "en": "Luca Niculescu",
+      "id": "Luca Niculescu"
+     },
+     "since": "2026-10-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q19660",
+     "name": {
+      "en": "Bucharest",
+      "id": "Bukares"
+     },
+     "lat": 44.413361111,
+     "lon": 26.097777777,
+     "roles": []
+    }
+   ]
+  },
+  "RS": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q142195374",
+     "name": {
+      "en": "Aleksandar Čupić",
+      "id": "Aleksandar Čupić"
+     },
+     "since": "2026-11-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q42478807",
+     "name": {
+      "en": "Đuro Macut",
+      "id": "Đuro Macut"
+     },
+     "since": "2025-04-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3711",
+     "name": {
+      "en": "Belgrade",
+      "id": "Beograd"
+     },
+     "lat": 44.817777777,
+     "lon": 20.456944444,
+     "roles": []
+    }
+   ]
+  },
+  "RU": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q7747",
+     "name": {
+      "en": "Vladimir Putin",
+      "id": "Vladimir Putin"
+     },
+     "since": "2012-05-07"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q4298520",
+     "name": {
+      "en": "Mikhail Mishustin",
+      "id": "Mikhail Mishustin"
+     },
+     "since": "2020-01-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q649",
+     "name": {
+      "en": "Moscow",
+      "id": "Moskow"
+     },
+     "lat": 55.750555555,
+     "lon": 37.6175,
+     "roles": []
+    }
+   ]
+  },
+  "RW": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1231345",
+     "name": {
+      "en": "Paul Kagame",
+      "id": "Paul Kagame"
+     },
+     "since": "2000-03-24"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q135454730",
+     "name": {
+      "en": "Justin Nsengiyumva",
+      "id": "Justin Nsengiyumva"
+     },
+     "since": "2025-07-25"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3859",
+     "name": {
+      "en": "Kigali",
+      "id": "Kigali"
+     },
+     "lat": -1.9525,
+     "lon": 30.115,
+     "roles": []
+    }
+   ]
+  },
+  "SA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q367825",
+     "name": {
+      "en": "Salman of Saudi Arabia",
+      "id": "Salman of Saudi Arabia"
+     },
+     "since": "2015-01-23"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3692",
+     "name": {
+      "en": "Riyadh",
+      "id": "Riyadh"
+     },
+     "lat": 24.638333333,
+     "lon": 46.715,
+     "roles": []
+    }
+   ]
+  },
+  "SB": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q40921",
+     "name": {
+      "en": "Honiara",
+      "id": "Honiara"
+     },
+     "lat": -9.433333,
+     "lon": 159.95,
+     "roles": []
+    }
+   ]
+  },
+  "SC": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q16190544",
+     "name": {
+      "en": "Patrick Herminie",
+      "id": "Patrick Herminie"
+     },
+     "since": "2025-10-26"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q16190544",
+     "name": {
+      "en": "Patrick Herminie",
+      "id": "Patrick Herminie"
+     },
+     "since": "2025-10-26"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3940",
+     "name": {
+      "en": "Victoria",
+      "id": "Victoria, Seychelles"
+     },
+     "lat": -4.623611111,
+     "lon": 55.454444444,
+     "roles": []
+    }
+   ]
+  },
+  "SD": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1963",
+     "name": {
+      "en": "Khartoum",
+      "id": "Khartoum"
+     },
+     "lat": 15.60308,
+     "lon": 32.52654,
+     "roles": []
+    }
+   ]
+  },
+  "SE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q45068",
+     "name": {
+      "en": "Carl XVI Gustaf",
+      "id": "Carl XVI Gustaf"
+     },
+     "since": "1973-09-15"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q1780398",
+     "name": {
+      "en": "Ulf Kristersson",
+      "id": "Ulf Kristersson"
+     },
+     "since": "2022-10-18"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1754",
+     "name": {
+      "en": "Stockholm",
+      "id": "Stockholm"
+     },
+     "lat": 59.329444444,
+     "lon": 18.068611111,
+     "roles": []
+    }
+   ]
+  },
+  "SG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q983752",
+     "name": {
+      "en": "Tharman Shanmugaratnam",
+      "id": "Tharman Shanmugaratnam"
+     },
+     "since": "2023-09-14"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q6504758",
+     "name": {
+      "en": "Lawrence Wong",
+      "id": "Lawrence Wong"
+     },
+     "since": "2024-05-15"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q334",
+     "name": {
+      "en": "Singapore",
+      "id": "Singapura"
+     },
+     "lat": 1.3,
+     "lon": 103.8,
+     "roles": []
+    }
+   ]
+  },
+  "SH": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q30970",
+     "name": {
+      "en": "Jamestown",
+      "id": "Jamestown, Saint Helena"
+     },
+     "lat": -15.925138888,
+     "lon": -5.717916666,
+     "roles": []
+    }
+   ]
+  },
+  "SI": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q12797332",
+     "name": {
+      "en": "Nataša Pirc Musar",
+      "id": "Nataša Pirc Musar"
+     },
+     "since": "2022-12-22"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57627",
+     "name": {
+      "en": "Janez Janša",
+      "id": "Janez Janša"
+     },
+     "since": "2026-06-04"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q437",
+     "name": {
+      "en": "Ljubljana",
+      "id": "Ljubljana"
+     },
+     "lat": 46.051388888,
+     "lon": 14.506111111,
+     "roles": []
+    }
+   ]
+  },
+  "SJ": {
+   "member": false,
+   "partOf": "NO",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "SK": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q17330556",
+     "name": {
+      "en": "Peter Pellegrini",
+      "id": "Peter Pellegrini"
+     },
+     "since": "2024-06-15"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57606",
+     "name": {
+      "en": "Robert Fico",
+      "id": "Robert Fico"
+     },
+     "since": "2023-10-25"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1780",
+     "name": {
+      "en": "Bratislava",
+      "id": "Bratislava"
+     },
+     "lat": 48.1516988,
+     "lon": 17.1093063,
+     "roles": []
+    }
+   ]
+  },
+  "SL": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q283829",
+     "name": {
+      "en": "Julius Maada Bio",
+      "id": "Julius Maada Bio"
+     },
+     "since": "2018-04-04"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3780",
+     "name": {
+      "en": "Freetown",
+      "id": "Freetown"
+     },
+     "lat": 8.487222222,
+     "lon": -13.235555555,
+     "roles": []
+    }
+   ]
+  },
+  "SM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1848",
+     "name": {
+      "en": "San Marino",
+      "id": "San Marino"
+     },
+     "lat": 43.932011111,
+     "lon": 12.44845,
+     "roles": []
+    }
+   ]
+  },
+  "SN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q124382437",
+     "name": {
+      "en": "Bassirou Diomaye Faye",
+      "id": "Bassirou Diomaye Faye"
+     },
+     "since": "2024-04-02"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q124382437",
+     "name": {
+      "en": "Bassirou Diomaye Faye",
+      "id": "Bassirou Diomaye Faye"
+     },
+     "since": "2024-04-02"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3718",
+     "name": {
+      "en": "Dakar",
+      "id": "Dakar"
+     },
+     "lat": 14.672555555,
+     "lon": -17.432,
+     "roles": []
+    }
+   ]
+  },
+  "SO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q319153",
+     "name": {
+      "en": "Hassan Sheikh Mohamud",
+      "id": "Hassan Sheikh Mohamud"
+     },
+     "since": "2022-05-15"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q112598575",
+     "name": {
+      "en": "Hamza Abdi Barre",
+      "id": "Hamza Abdi Barre"
+     },
+     "since": "2022-06-25"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q2449",
+     "name": {
+      "en": "Mogadishu",
+      "id": "Mogadishu"
+     },
+     "lat": 2.039166666,
+     "lon": 45.341944444,
+     "roles": []
+    }
+   ]
+  },
+  "SR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q440403",
+     "name": {
+      "en": "Jennifer Geerlings-Simons",
+      "id": "Jennifer Geerlings-Simons"
+     },
+     "since": "2025-07-16"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q440403",
+     "name": {
+      "en": "Jennifer Geerlings-Simons",
+      "id": "Jennifer Geerlings-Simons"
+     },
+     "since": "2025-07-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3001",
+     "name": {
+      "en": "Paramaribo",
+      "id": "Paramaribo"
+     },
+     "lat": 5.866666666,
+     "lon": -55.166666666,
+     "roles": []
+    }
+   ]
+  },
+  "SS": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57315",
+     "name": {
+      "en": "Salva Kiir",
+      "id": "Salva Kiir"
+     },
+     "since": "2011-07-09"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57315",
+     "name": {
+      "en": "Salva Kiir",
+      "id": "Salva Kiir"
+     },
+     "since": "2011-07-09"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1947",
+     "name": {
+      "en": "Juba",
+      "id": "Juba, Sudan Selatan"
+     },
+     "lat": 4.853888888,
+     "lon": 31.5825,
+     "roles": []
+    }
+   ]
+  },
+  "ST": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q27982047",
+     "name": {
+      "en": "Carlos Vila Nova",
+      "id": "Carlos Vila Nova"
+     },
+     "since": "2021-10-02"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q131749390",
+     "name": {
+      "en": "Américo Ramos",
+      "id": "Américo Ramos"
+     },
+     "since": "2025-01-12"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3932",
+     "name": {
+      "en": "São Tomé",
+      "id": "São Tomé"
+     },
+     "lat": 0.3375,
+     "lon": 6.728333333,
+     "roles": []
+    }
+   ]
+  },
+  "SV": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q17712353",
+     "name": {
+      "en": "Nayib Bukele",
+      "id": "Nayib Bukele"
+     },
+     "since": "2019-06-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q17712353",
+     "name": {
+      "en": "Nayib Bukele",
+      "id": "Nayib Bukele"
+     },
+     "since": "2019-06-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3110",
+     "name": {
+      "en": "San Salvador",
+      "id": "San Salvador"
+     },
+     "lat": 13.697597222,
+     "lon": -89.191155555,
+     "roles": []
+    }
+   ]
+  },
+  "SX": {
+   "member": false,
+   "partOf": "NL",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q124343904",
+     "name": {
+      "en": "Luc Mercelina",
+      "id": "Luc Mercelina"
+     },
+     "since": "2024-05-03"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q30958",
+     "name": {
+      "en": "Philipsburg",
+      "id": "Philipsburg, Sint Maarten"
+     },
+     "lat": 18.024166666,
+     "lon": -63.043333333,
+     "roles": []
+    }
+   ]
+  },
+  "SY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q7934206",
+     "name": {
+      "en": "Ahmed al-Sharaa",
+      "id": "Ahmed al-Sharaa"
+     },
+     "since": "2025-01-29"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3766",
+     "name": {
+      "en": "Damascus",
+      "id": "Damaskus"
+     },
+     "lat": 33.513055555,
+     "lon": 36.291944444,
+     "roles": []
+    }
+   ]
+  },
+  "SZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57340",
+     "name": {
+      "en": "Mswati III",
+      "id": "Mswati III"
+     },
+     "since": "1986-04-25"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q123342092",
+     "name": {
+      "en": "Russell Dlamini",
+      "id": "Russell Dlamini"
+     },
+     "since": "2023-11-04"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q101418",
+     "name": {
+      "en": "Lobamba",
+      "id": "Lobamba"
+     },
+     "lat": -26.44648,
+     "lon": 31.206411,
+     "roles": [
+      {
+       "en": "legislature",
+       "id": "Lembaga legislatif"
+      }
+     ]
+    },
+    {
+     "id": "Q3904",
+     "name": {
+      "en": "Mbabane",
+      "id": "Mbabane"
+     },
+     "lat": -26.316666666,
+     "lon": 31.133333333,
+     "roles": [
+      {
+       "en": "executive branch",
+       "id": "cabang eksekutif"
+      }
+     ]
+    }
+   ]
+  },
+  "TA": {
+   "member": false,
+   "partOf": "SH",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q498153",
+     "name": {
+      "en": "Edinburgh of the Seven Seas",
+      "id": "Edinburgh of the Seven Seas"
+     },
+     "lat": -37.067277777,
+     "lon": -12.31,
+     "roles": []
+    }
+   ]
+  },
+  "TC": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q7972058",
+     "name": {
+      "en": "Washington Misick",
+      "id": "Washington Misick"
+     },
+     "since": "2021-02-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q34205",
+     "name": {
+      "en": "Cockburn Town",
+      "id": "Cockburn Town"
+     },
+     "lat": 21.460277777,
+     "lon": -71.141388888,
+     "roles": []
+    }
+   ]
+  },
+  "TD": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3659",
+     "name": {
+      "en": "N'Djamena",
+      "id": "N'Djamena"
+     },
+     "lat": 12.11,
+     "lon": 15.05,
+     "roles": []
+    }
+   ]
+  },
+  "TF": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q839559",
+     "name": {
+      "en": "Port-aux-Français",
+      "id": "Port-aux-Français"
+     },
+     "lat": -49.35,
+     "lon": 70.216666666,
+     "roles": []
+    }
+   ]
+  },
+  "TG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q6169516",
+     "name": {
+      "en": "Jean-Lucien Savi de Tové",
+      "id": "Jean-Lucien Savi de Tové"
+     },
+     "since": "2025-05-03"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q4414",
+     "name": {
+      "en": "Faure Gnassingbé",
+      "id": "Faure Gnassingbé"
+     },
+     "since": "2025-05-03"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3792",
+     "name": {
+      "en": "Lomé",
+      "id": "Lomé"
+     },
+     "lat": 6.13,
+     "lon": 1.215833333,
+     "roles": []
+    }
+   ]
+  },
+  "TH": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q548733",
+     "name": {
+      "en": "Vajiralongkorn",
+      "id": "Vajiralongkorn"
+     },
+     "since": "2016-10-13"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1861",
+     "name": {
+      "en": "Bangkok",
+      "id": "Bangkok"
+     },
+     "lat": 13.75,
+     "lon": 100.516666666,
+     "roles": []
+    }
+   ]
+  },
+  "TJ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q15222839",
+     "name": {
+      "en": "Qohir Rasulzoda",
+      "id": "Qohir Rasulzoda"
+     },
+     "since": "2013-11-23"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q9365",
+     "name": {
+      "en": "Dushanbe",
+      "id": "Dushanbe"
+     },
+     "lat": 38.573055555,
+     "lon": 68.786388888,
+     "roles": []
+    }
+   ]
+  },
+  "TK": {
+   "member": false,
+   "partOf": "NZ",
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q125145901",
+     "name": {
+      "en": "Alapati Tavite",
+      "id": "Alapati Tavite"
+     },
+     "since": "2026-03-09"
+    }
+   ],
+   "capitals": []
+  },
+  "TL": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q11665",
+     "name": {
+      "en": "José Ramos-Horta",
+      "id": "José Ramos-Horta"
+     },
+     "since": "2022-05-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q11509",
+     "name": {
+      "en": "Xanana Gusmão",
+      "id": "Xanana Gusmão"
+     },
+     "since": "2023"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q9310",
+     "name": {
+      "en": "Dili",
+      "id": "Dili"
+     },
+     "lat": -8.553611111,
+     "lon": 125.578333333,
+     "roles": []
+    }
+   ]
+  },
+  "TM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q51874548",
+     "name": {
+      "en": "Serdar Berdimuhamedow",
+      "id": "Serdar Berdimuhamedow"
+     },
+     "since": "2022-03-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q51874548",
+     "name": {
+      "en": "Serdar Berdimuhamedow",
+      "id": "Serdar Berdimuhamedow"
+     },
+     "since": "2022-03-19"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q23438",
+     "name": {
+      "en": "Ashgabat",
+      "id": "Ashgabat"
+     },
+     "lat": 37.95,
+     "lon": 58.383333333,
+     "roles": []
+    }
+   ]
+  },
+  "TN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q16120878",
+     "name": {
+      "en": "Kais Saied",
+      "id": "Kais Saied"
+     },
+     "since": "2019-10-23"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q108892374",
+     "name": {
+      "en": "Sara Zaafarani",
+      "id": "Sara Zaafarani"
+     },
+     "since": "2025-03-21"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3572",
+     "name": {
+      "en": "Tunis",
+      "id": "Tunis"
+     },
+     "lat": 36.800833333,
+     "lon": 10.18,
+     "roles": []
+    }
+   ]
+  },
+  "TO": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q208497",
+     "name": {
+      "en": "Tupou VI",
+      "id": "Tupou VI"
+     },
+     "since": "2012-03-18"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5437258",
+     "name": {
+      "en": "Fatafehi Fakafānua",
+      "id": "Fatafehi Fakafānua"
+     },
+     "since": "2025-12-18"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q38834",
+     "name": {
+      "en": "Nukuʻalofa",
+      "id": "Nukuʻalofa"
+     },
+     "lat": -21.1343401,
+     "lon": -175.201808,
+     "roles": []
+    }
+   ]
+  },
+  "TR": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q39259",
+     "name": {
+      "en": "Recep Tayyip Erdoğan",
+      "id": "Recep Tayyip Erdoğan"
+     },
+     "since": "2014-08-28"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q39259",
+     "name": {
+      "en": "Recep Tayyip Erdoğan",
+      "id": "Recep Tayyip Erdoğan"
+     },
+     "since": "2018-06-24"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3640",
+     "name": {
+      "en": "Ankara",
+      "id": "Ankara"
+     },
+     "lat": 39.93576,
+     "lon": 32.83869,
+     "roles": []
+    }
+   ]
+  },
+  "TT": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q97400315",
+     "name": {
+      "en": "Christine Kangaloo",
+      "id": "Christine Kangaloo"
+     },
+     "since": "2023-03-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q57712",
+     "name": {
+      "en": "Kamla Persad-Bissessar",
+      "id": "Kamla Persad-Bissessar"
+     },
+     "since": "2025-05-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q39178",
+     "name": {
+      "en": "Port of Spain",
+      "id": "Port of Spain"
+     },
+     "lat": 10.666666666,
+     "lon": -61.516666666,
+     "roles": []
+    }
+   ]
+  },
+  "TV": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5441662",
+     "name": {
+      "en": "Feleti Teo",
+      "id": "Feleti Teo"
+     },
+     "since": "2024-02-26"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q34126",
+     "name": {
+      "en": "Funafuti",
+      "id": "Funafuti"
+     },
+     "lat": -8.504777777,
+     "lon": 179.117361111,
+     "roles": []
+    }
+   ]
+  },
+  "TW": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3847080",
+     "name": {
+      "en": "Lai Ching-te",
+      "id": "Lai Ching-te"
+     },
+     "since": "2024-05-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q5116472",
+     "name": {
+      "en": "Cho Jung-tai",
+      "id": "Cho Jung-tai"
+     },
+     "since": "2024-05-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1867",
+     "name": {
+      "en": "Taipei",
+      "id": "Taipei"
+     },
+     "lat": 25.0375,
+     "lon": 121.5625,
+     "roles": []
+    }
+   ]
+  },
+  "TZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q16193885",
+     "name": {
+      "en": "Samia Suluhu Hassan",
+      "id": "Samia Suluhu Hassan"
+     },
+     "since": "2021-03-19"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q16193885",
+     "name": {
+      "en": "Samia Suluhu Hassan",
+      "id": "Samia Suluhu Hassan"
+     },
+     "since": "2021-03-19"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3866",
+     "name": {
+      "en": "Dodoma",
+      "id": "Dodoma"
+     },
+     "lat": -6.1835,
+     "lon": 35.746,
+     "roles": []
+    }
+   ]
+  },
+  "UA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q3874799",
+     "name": {
+      "en": "Volodymyr Zelenskyy",
+      "id": "Volodymyr Zelenskyy"
+     },
+     "since": "2019-05-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q124101558",
+     "name": {
+      "en": "Serhii Koretskyi",
+      "id": "Serhii Koretskyi"
+     },
+     "since": "2026-07-16"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1899",
+     "name": {
+      "en": "Kyiv",
+      "id": "Kyiv"
+     },
+     "lat": 50.45,
+     "lon": 30.523611111,
+     "roles": []
+    }
+   ]
+  },
+  "UG": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57274",
+     "name": {
+      "en": "Yoweri Museveni",
+      "id": "Yoweri Museveni"
+     },
+     "since": "1986-01-29"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q62481397",
+     "name": {
+      "en": "Robinah Nabbanja",
+      "id": "Robinah Nabbanja"
+     },
+     "since": "2021-06"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3894",
+     "name": {
+      "en": "Kampala",
+      "id": "Kampala"
+     },
+     "lat": 0.313611111,
+     "lon": 32.581111111,
+     "roles": []
+    }
+   ]
+  },
+  "UM": {
+   "member": false,
+   "partOf": "US",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "UN": {
+   "member": false,
+   "partOf": "US",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": []
+  },
+  "US": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q22686",
+     "name": {
+      "en": "Donald Trump",
+      "id": "Donald Trump"
+     },
+     "since": "2025-01-20"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q22686",
+     "name": {
+      "en": "Donald Trump",
+      "id": "Donald Trump"
+     },
+     "since": "2025-01-20"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q61",
+     "name": {
+      "en": "Washington, D.C.",
+      "id": "Washington, D.C."
+     },
+     "lat": 38.895,
+     "lon": -77.036666666,
+     "roles": []
+    }
+   ]
+  },
+  "UY": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q19946921",
+     "name": {
+      "en": "Yamandú Orsi",
+      "id": "Yamandú Orsi"
+     },
+     "since": "2025-03-01"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q19946921",
+     "name": {
+      "en": "Yamandú Orsi",
+      "id": "Yamandú Orsi"
+     },
+     "since": "2025-03-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q1335",
+     "name": {
+      "en": "Montevideo",
+      "id": "Montevideo"
+     },
+     "lat": -34.905916666,
+     "lon": -56.191311111,
+     "roles": []
+    }
+   ]
+  },
+  "UZ": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q57808",
+     "name": {
+      "en": "Shavkat Mirziyoyev",
+      "id": "Shavkat Mirziyoyev"
+     },
+     "since": "2016-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q269",
+     "name": {
+      "en": "Tashkent",
+      "id": "Tashkent"
+     },
+     "lat": 41.311111111,
+     "lon": 69.279722222,
+     "roles": []
+    }
+   ]
+  },
+  "VA": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q6109517",
+     "name": {
+      "en": "Pope Leo XIV",
+      "id": "Pope Leo XIV"
+     },
+     "since": "2025-05-08"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q109385659",
+     "name": {
+      "en": "Raffaella Petrini",
+      "id": "Raffaella Petrini"
+     },
+     "since": "2025-03-01"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q237",
+     "name": {
+      "en": "Vatican City",
+      "id": "Vatikan"
+     },
+     "lat": 41.904,
+     "lon": 12.453,
+     "roles": []
+    }
+   ]
+  },
+  "VC": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q43274",
+     "name": {
+      "en": "Charles III",
+      "id": "Charles III"
+     },
+     "since": "2022-09-08"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q41474",
+     "name": {
+      "en": "Kingstown",
+      "id": "Kingstown"
+     },
+     "lat": 13.15527,
+     "lon": -61.22742,
+     "roles": []
+    }
+   ]
+  },
+  "VE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q15081116",
+     "name": {
+      "en": "Delcy Rodríguez",
+      "id": "Delcy Rodríguez"
+     },
+     "since": "2026-01-03"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1533",
+     "name": {
+      "en": "Caracas",
+      "id": "Caracas"
+     },
+     "lat": 10.506111111,
+     "lon": -66.914444444,
+     "roles": []
+    }
+   ]
+  },
+  "VG": {
+   "member": false,
+   "partOf": "GB",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q109887658",
+     "name": {
+      "en": "Natalio Wheatley",
+      "id": "Natalio Wheatley"
+     },
+     "since": "2022-05-05"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q179431",
+     "name": {
+      "en": "Road Town",
+      "id": "Road Town"
+     },
+     "lat": 18.433333333,
+     "lon": -64.616666666,
+     "roles": []
+    }
+   ]
+  },
+  "VI": {
+   "member": false,
+   "partOf": "US",
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q59302363",
+     "name": {
+      "en": "Albert Bryan Jr.",
+      "id": "Albert Bryan Jr."
+     },
+     "since": "2019-01-07"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q51681",
+     "name": {
+      "en": "Charlotte Amalie",
+      "id": "Charlotte Amalie"
+     },
+     "lat": 18.35,
+     "lon": -64.95,
+     "roles": []
+    }
+   ]
+  },
+  "VN": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q10831196",
+     "name": {
+      "en": "Tô Lâm",
+      "id": "Tô Lâm"
+     },
+     "since": "2024-05-22"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q1858",
+     "name": {
+      "en": "Hanoi",
+      "id": "Hanoi"
+     },
+     "lat": 21.0245,
+     "lon": 105.84117,
+     "roles": []
+    }
+   ]
+  },
+  "VU": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q113239716",
+     "name": {
+      "en": "Nikenike Vurobaravu",
+      "id": "Nikenike Vurobaravu"
+     },
+     "since": "2022-07-23"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q37806",
+     "name": {
+      "en": "Port Vila",
+      "id": "Port Vila"
+     },
+     "lat": -17.73333,
+     "lon": 168.316667,
+     "roles": []
+    }
+   ]
+  },
+  "WF": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q31002",
+     "name": {
+      "en": "Mata-Utu",
+      "id": "Mata-Utu"
+     },
+     "lat": -13.2827,
+     "lon": -176.1737,
+     "roles": []
+    }
+   ]
+  },
+  "WS": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q32014514",
+     "name": {
+      "en": "Tuimalealiʻifano Vaʻaletoʻa Sualauvi II",
+      "id": "Tuimalealiʻifano Vaʻaletoʻa Sualauvi II"
+     },
+     "since": "2017-07-21"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q36260",
+     "name": {
+      "en": "Apia",
+      "id": "Apia"
+     },
+     "lat": -13.833333333,
+     "lon": -171.833333333,
+     "roles": []
+    }
+   ]
+  },
+  "XK": {
+   "member": false,
+   "partOf": null,
+   "headOfState": [],
+   "headOfGovernment": [
+    {
+     "id": "Q441633",
+     "name": {
+      "en": "Albin Kurti",
+      "id": "Albin Kurti"
+     },
+     "since": "2021-03-22"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q25270",
+     "name": {
+      "en": "Pristina",
+      "id": "Pristina"
+     },
+     "lat": 42.666666666,
+     "lon": 21.166666666,
+     "roles": []
+    }
+   ]
+  },
+  "YE": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q12213376",
+     "name": {
+      "en": "Rashad al-Alimi",
+      "id": "Rashad al-Alimi"
+     },
+     "since": "2022-04-07"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q131694",
+     "name": {
+      "en": "Aden",
+      "id": "Aden"
+     },
+     "lat": 12.8,
+     "lon": 45.033333333,
+     "roles": [
+      {
+       "en": "de facto",
+       "id": "de facto"
+      }
+     ]
+    },
+    {
+     "id": "Q2471",
+     "name": {
+      "en": "Sanaa",
+      "id": "Sana'a"
+     },
+     "lat": 15.35,
+     "lon": 44.2,
+     "roles": [
+      {
+       "en": "de jure",
+       "id": "de jure"
+      }
+     ]
+    }
+   ]
+  },
+  "YT": {
+   "member": false,
+   "partOf": "FR",
+   "headOfState": [],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q132676",
+     "name": {
+      "en": "Mamoudzou",
+      "id": "Mamoudzou"
+     },
+     "lat": -12.781388888,
+     "lon": 45.231666666,
+     "roles": []
+    }
+   ]
+  },
+  "ZA": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q1148669",
+     "name": {
+      "en": "Cyril Ramaphosa",
+      "id": "Cyril Ramaphosa"
+     },
+     "since": "2018-02-15"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q1148669",
+     "name": {
+      "en": "Cyril Ramaphosa",
+      "id": "Cyril Ramaphosa"
+     },
+     "since": "2018-02-15"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q37701",
+     "name": {
+      "en": "Bloemfontein",
+      "id": "Bloemfontein"
+     },
+     "lat": -29.1,
+     "lon": 26.216666666,
+     "roles": [
+      {
+       "en": "judiciary",
+       "id": "kehakiman"
+      }
+     ]
+    },
+    {
+     "id": "Q5465",
+     "name": {
+      "en": "Cape Town",
+      "id": "Cape Town"
+     },
+     "lat": -33.925277777,
+     "lon": 18.423888888,
+     "roles": [
+      {
+       "en": "legislature",
+       "id": "Lembaga legislatif"
+      }
+     ]
+    },
+    {
+     "id": "Q3926",
+     "name": {
+      "en": "Pretoria",
+      "id": "Pretoria"
+     },
+     "lat": -25.746388888,
+     "lon": 28.188055555,
+     "roles": [
+      {
+       "en": "executive branch",
+       "id": "cabang eksekutif"
+      }
+     ]
+    }
+   ]
+  },
+  "ZM": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q717185",
+     "name": {
+      "en": "Hakainde Hichilema",
+      "id": "Hakainde Hichilema"
+     },
+     "since": "2021-08-24"
+    }
+   ],
+   "headOfGovernment": [],
+   "capitals": [
+    {
+     "id": "Q3881",
+     "name": {
+      "en": "Lusaka",
+      "id": "Lusaka"
+     },
+     "lat": -15.416666666,
+     "lon": 28.283333333,
+     "roles": []
+    }
+   ]
+  },
+  "ZW": {
+   "member": true,
+   "partOf": null,
+   "headOfState": [
+    {
+     "id": "Q510523",
+     "name": {
+      "en": "Emmerson Mnangagwa",
+      "id": "Emmerson Mnangagwa"
+     },
+     "since": "2017-11-24"
+    }
+   ],
+   "headOfGovernment": [
+    {
+     "id": "Q510523",
+     "name": {
+      "en": "Emmerson Mnangagwa",
+      "id": "Emmerson Mnangagwa"
+     },
+     "since": "2017-11-24"
+    }
+   ],
+   "capitals": [
+    {
+     "id": "Q3921",
+     "name": {
+      "en": "Harare",
+      "id": "Harare"
+     },
+     "lat": -17.829166666,
+     "lon": 31.052222222,
+     "roles": []
+    }
+   ]
+  }
+ }
+}

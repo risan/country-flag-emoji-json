@@ -1,0 +1,122 @@
+/* What only this site needs, on top of global.css and grid.css, which it shares with its sister sites. */
+
+/* Six pages: more than the header of the sister sites has, so the icons go earlier and the tab bar has six cells. */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .site-header .wrap {
+    gap: var(--s-4);
+  }
+
+  .site-nav a {
+    padding: 2px var(--s-3) 0;
+  }
+
+  .site-nav a svg {
+    display: none;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1099px) {
+  .site-freshness {
+    display: none;
+  }
+}
+
+@media (max-width: 719px) {
+  .tab-bar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* The flag in the logo of the header, without the blue square of the favicon. */
+.wordmark .logo-mark {
+  flex: none;
+}
+
+/* A section heading of the pages with text and tables. */
+.page h2 {
+  margin: var(--s-6) 0 var(--s-3);
+  font-size: var(--fs-md);
+}
+
+.page .lede {
+  margin-top: var(--s-2);
+}
+
+.page .table-scroll {
+  margin-top: var(--s-3);
+}
+
+/* The selects of the toolbar have the corners of the buttons beside them. */
+.grid-explorer .toolbar .grid-select__trigger {
+  border-radius: var(--r-1);
+}
+
+.flag-img {
+  flex: none;
+  object-fit: contain;
+}
+
+/* The buttons that copy a text show "Copied" for a moment. */
+button[data-copy][data-copied] {
+  color: var(--up);
+}
+
+/* The population chart, like the charts of the sister sites. */
+.chart-panel {
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-1);
+  background: var(--surface);
+}
+
+/* Highlighted code, which brings the colours of both themes. */
+.api-code {
+  margin: var(--s-3) 0 0;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-1);
+  background-color: var(--surface) !important;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+}
+
+:root[data-theme='dark'] .api-code span[style*='--shiki-dark'] {
+  color: var(--shiki-dark) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .api-code span[style*='--shiki-dark'] {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+/* The classes of the map, from the lowest to the one below the accent, and a small loss. Plain colours: older phones
+   cannot mix them, and then every class would look the same. They are the accent (or soga) over the surface. */
+:root {
+  --map-0: #e2e3ea;
+  --map-1: #c6c8db;
+  --map-2: #a5a9ca;
+  --map-3: #8087b7;
+  --map-4: #5760a1;
+  --map-loss: #caad98;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --map-0: #2a2b36;
+    --map-1: #3d4054;
+    --map-2: #535776;
+    --map-3: #6c719c;
+    --map-4: #878ec6;
+    --map-loss: #71543e;
+  }
+}
+
+:root[data-theme='dark'] {
+  --map-0: #2a2b36;
+  --map-1: #3d4054;
+  --map-2: #535776;
+  --map-3: #6c719c;
+  --map-4: #878ec6;
+  --map-loss: #71543e;
+}

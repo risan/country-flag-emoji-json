@@ -1,0 +1,65 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { listArchives } from '../../../lib/archives.js';
+import { countriesCsv, countriesJson, populationCsv } from '../../../lib/exports.js';
+import { formatBytes } from '../../../lib/format.js';
+import { localePaths } from '../../../lib/i18n.js';
+import { icon } from '../../../lib/icons.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const [countriesZip, flagsZip] = listArchives();
+const size = (text) => Buffer.byteLength(text);
+const FILES = [
+  ['/download/countries.zip', 'countries.zip', m.download_countries_zip(), countriesZip.bytes.length],
+  ['/download/flags.zip', 'flags.zip', m.download_flags_zip(), flagsZip.bytes.length],
+  ['/csv/countries.csv', 'countries.csv', m.download_countries_csv(), size(countriesCsv())],
+  ['/csv/population.csv', 'population.csv', m.download_population_csv(), size(populationCsv())],
+  ['/api/countries.json', 'countries.json', m.download_countries_json(), size(countriesJson())],
+];
+---
+
+<Base title={m.download_title()} description={m.download_lede()} section="download">
+  <div class="page">
+    <h1 class="page-title">{m.download_title()}</h1>
+    <p class="lede">{m.download_lede()}</p>
+
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col">{m.download_archive()}</th>
+            <th scope="col">{m.download_contents()}</th>
+            <th scope="col" class="num">{m.download_size()}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FILES.map(([href, name, contents, bytes]) => (
+            <tr>
+              <td class="file">
+                <a class="mono" href={href} download data-pagepulse-click="Download data">
+                  <Fragment set:html={icon('download', { size: 14 })} />{name}
+                </a>
+              </td>
+              <td>{contents}</td>
+              <td class="num">{formatBytes(bytes)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .file {
+    white-space: nowrap;
+  }
+
+  .file a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+</style>

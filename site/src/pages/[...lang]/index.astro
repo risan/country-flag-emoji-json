@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import Explorer from '../../components/Explorer.vue';
+import '../../styles/grid.css';
+import { countries, places, populationOf } from '../../lib/data.js';
+import { formatCompact, formatNumber } from '../../lib/format.js';
+import { countryHref, localeOfPath, localePaths, localizeHref } from '../../lib/i18n.js';
+import { capitalsOf, continentLabels, currencyName, statusLabels } from '../../lib/labels.js';
+import { trendOf } from '../../lib/metrics.js';
+import { SOURCES } from '../../lib/sources.js';
+import * as m from '../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const locale = localeOfPath(Astro.url.pathname);
+const otherLocale = locale === 'en' ? 'id' : 'en';
+const collator = new Intl.Collator(locale);
+
+const listed = places
+  .map((country) => {
+    const currency = country.currency?.code;
+
+    return {
+      code: country.code,
+      name: country.name[locale],
+      href: countryHref(country.code, locale),
+      codes: [country.code, country.iso3],
+      names: [country.name[locale], country.name[otherLocale]],
+      other: [
+        country.capital,
+        ...country.capitals.flatMap((capital) => [capital.name.en, capital.name.id]),
+        ...(currency ? [currency, currencyName(currency, 'en'), currencyName(currency, 'id')] : []),
+      ].filter(Boolean),
+      status: country.status,
+      continent: country.continent,
+      capital: capitalsOf(country, locale).map((capital) => capital.name).join(', ') || null,
+      population: country.population?.value ?? null,
+      year: country.population?.year ?? null,
+      trend: trendOf(populationOf(country.code)),
+      area: country.area,
+      density: country.density,
+      currency: currency ?? null,
+      currencyName: currency ? currencyName(currency, locale) : null,
+    };
+  })
+  .sort((a, b) => collator.compare(a.name, b.name));
+
+// Before the site had country pages, a link such as /#GB-SCT opened a flag on this page.
+const flagLinks = Object.fromEntries(
+  countries.map(({ code, status }) => [
+    code,
+    status === 'other' ? `${localizeHref('/flags/', locale)}#${code}` : countryHref(code, locale),
+  ]),
+);
+
+const bold = (text) => `<b>${text}</b>`;
+const people = places.reduce((total, country) => total + (country.population?.value ?? 0), 0);
+const currencies = new Set(places.map((country) => country.currency?.code).filter(Boolean));
+
+const labels = {
+  locale,
+  search: m.search_label(),
+  placeholder: m.search_placeholder(),
+  clearSearch: m.clear_search(),
+  facts: [
+    m.stat_countries({ count: bold(formatNumber(places.length, locale)) }),
+    m.stat_people({ count: bold(formatCompact(people, locale)) }),
+    m.stat_currencies({ count: bold(formatNumber(currencies.size, locale)) }),
+    m.stat_sources({ count: bold(formatNumber(SOURCES.length, locale)) }),
+  ],
+  downloadHref: localizeHref('/download/', locale),
+  downloadAll: m.home_download(),
+  status: m.status_label(),
+  statusFilters: [
+    { value: 'all', label: m.status_all() },
+    { value: 'member', label: m.status_members() },
+    { value: 'territory', label: m.status_territories() },
+  ],
+  statuses: statusLabels(),
+  continent: m.continent_label(),
+  continentAll: m.continent_all(),
+  continents: continentLabels(),
+  columns: {
+    code: m.col_code(),
+    name: m.col_name(),
+    capital: m.col_capital(),
+    population: m.col_population(),
+    trend: m.col_trend(),
+    area: m.col_area(),
+    density: m.col_density(),
+    currency: m.col_currency(),
+    continent: m.col_continent(),
+  },
+  chooseColumns: m.columns_toggle(),
+  columnOptions: {
+    capital: m.col_capital(),
+    population: m.col_population(),
+    trend: m.col_trend_chart(),
+    area: m.col_area(),
+    density: m.col_density(),
+    currency: m.col_currency(),
+    continent: m.col_continent(),
+  },
+  csvTitle: m.csv_title(),
+  caption: m.grid_caption(),
+  sortDefault: m.sort_default(),
+  sortBy: m.sort_by(),
+  sortDirection: m.sort_direction(),
+  sortAsc: m.sort_asc(),
+  sortDesc: m.sort_desc(),
+  trend: m.trend_label({ name: '{name}', start: '{start}', end: '{end}' }),
+  trendUnavailable: m.trend_unavailable(),
+  note: m.population_note(),
+  empty: m.no_matches(),
+  reset: m.reset_filters(),
+  rowsShown: m.rows_shown({ count: '{count}' }),
+  rowsShownOne: m.rows_shown_one(),
+  pageSize: m.page_size(),
+  first: m.first_page(),
+  prev: m.prev_page(),
+  next: m.next_page(),
+  last: m.last_page(),
+};
+---
+
+<Base title={m.home_page_title()} section="countries">
+  <script is:inline define:vars={{ flagLinks }}>
+    const flagLink = flagLinks[location.hash.slice(1).toUpperCase()];
+
+    if (flagLink) {
+      location.replace(flagLink);
+    }
+  </script>
+  <div class="intro grid-intro">
+    <h1 class="page-title">{m.home_title()}</h1>
+    <p class="lede">{m.home_lede()}</p>
+  </div>
+  <Explorer client:load countries={listed} labels={labels} />
+</Base>

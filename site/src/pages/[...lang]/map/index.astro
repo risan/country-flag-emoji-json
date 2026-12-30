@@ -1,0 +1,667 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { places } from '../../../lib/data.js';
+import { formatArea, formatChange, formatCompact, formatDensity, formatNumber } from '../../../lib/format.js';
+import { countryHref, localeOfPath, localePaths } from '../../../lib/i18n.js';
+import { icon } from '../../../lib/icons.js';
+import { MAP_SCALES, mapClass } from '../../../lib/metrics.js';
+import { MAP_SIZE, worldMap } from '../../../lib/world.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const locale = localeOfPath(Astro.url.pathname);
+const [width, height] = MAP_SIZE;
+const world = worldMap(places);
+
+const METRICS = [
+  {
+    key: 'density',
+    label: m.metric_density(),
+    title: m.metric_density_long(),
+    value: (country) => country.density,
+    format: formatDensity,
+    limit: formatNumber,
+  },
+  {
+    key: 'population',
+    label: m.metric_population(),
+    title: m.metric_population_long(),
+    value: (country) => country.population?.value ?? null,
+    format: formatCompact,
+    limit: formatCompact,
+  },
+  {
+    key: 'area',
+    label: m.metric_area(),
+    title: m.metric_area_long(),
+    value: (country) => country.area,
+    format: formatArea,
+    limit: formatCompact,
+  },
+  {
+    key: 'change',
+    label: m.metric_change(),
+    title: m.metric_change_long(),
+    value: (country) => country.change,
+    format: formatChange,
+    limit: formatChange,
+  },
+];
+
+// The classes of the legend: below the first limit, between two, and from the last one up.
+const legendOf = ({ key, limit }) => {
+  const limits = MAP_SCALES[key].map((value) => limit(value, locale));
+
+  return [
+    m.map_under({ value: limits[0] }),
+    ...limits.slice(1).map((to, index) => m.map_range({ from: limits[index], to })),
+    m.map_over({ value: limits.at(-1) }),
+  ];
+};
+
+const listed = places.map((country) => ({
+  code: country.code,
+  name: country.name[locale],
+  href: countryHref(country.code, locale),
+  metrics: Object.fromEntries(
+    METRICS.map((metric) => {
+      const value = metric.value(country);
+
+      return [
+        metric.key,
+        { value, text: value === null ? '–' : metric.format(value, locale), class: mapClass(metric.key, value) },
+      ];
+    }),
+  ),
+}));
+const byCode = new Map(listed.map((country) => [country.code, country]));
+const ordered = [...listed].sort(
+  (a, b) => (b.metrics.density.value ?? -Infinity) - (a.metrics.density.value ?? -Infinity),
+);
+const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}`;
+---
+
+<Base title={m.map_title()} description={m.map_lede()} section="map">
+  <div class="intro">
+    <h1 class="page-title">{m.map_title()}</h1>
+    <p class="lede">{m.map_lede()}</p>
+  </div>
+
+  <div id="map-root" data-metric="density">
+    <div class="controls">
+      <div class="seg" role="group" aria-label={m.map_metric()}>
+        {METRICS.map((metric) => (
+          <button type="button" data-metric-button={metric.key} aria-pressed={metric.key === 'density' ? 'true' : 'false'}>{metric.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="map-column">
+        <div class="map-frame">
+          <svg id="world" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={m.map_label()}>
+            <g>
+              <path class="sphere" d={world.sphere} />
+              {world.paths.map(({ code, d }) => (
+                <path class={`land ${classOf(code)}`} data-code={code} d={d} />
+              ))}
+              {world.dots.map(({ code, x, y }) => (
+                <circle class={`dot ${classOf(code)}`} data-code={code} cx={x} cy={y} r="3" />
+              ))}
+            </g>
+          </svg>
+          <div class="zoom">
+            <button type="button" class="btn btn-sm" data-zoom="in" aria-label={m.map_zoom_in()} title={m.map_zoom_in()}><Fragment set:html={icon('plus', { size: 14 })} /></button>
+            <button type="button" class="btn btn-sm" data-zoom="out" aria-label={m.map_zoom_out()} title={m.map_zoom_out()}><Fragment set:html={icon('minus', { size: 14 })} /></button>
+            <button type="button" class="btn btn-sm" data-zoom="reset" aria-label={m.map_zoom_reset()} title={m.map_zoom_reset()}><Fragment set:html={icon('rotate-ccw', { size: 14 })} /></button>
+          </div>
+        </div>
+        <div class="chart-tip" id="tip" hidden>
+          <button type="button" class="icon-btn tip-close" aria-label={m.map_close()} title={m.map_close()}><Fragment set:html={icon('x', { size: 14 })} /></button>
+          <b class="tip-name"></b>
+          <dl>
+            {METRICS.map((metric) => (
+              <div data-tip={metric.key}><dt>{metric.label}</dt><dd></dd></div>
+            ))}
+          </dl>
+          <a class="tip-open" href="/">{m.map_open()}</a>
+        </div>
+
+        {METRICS.map((metric) => (
+          <ul class="legend" data-legend={metric.key} hidden={metric.key !== 'density'} aria-label={metric.title}>
+            <li class="legend-title">{metric.title}</li>
+            {legendOf(metric).map((text, index) => (
+              <li><span class={`key-box c${index}`}></span>{text}</li>
+            ))}
+            <li><span class="key-box cnone"></span>{m.map_no_data()}</li>
+          </ul>
+        ))}
+      </div>
+
+      <div class="list" tabindex="0" role="region" aria-label={m.map_list_label()}>
+        <ol id="list">
+          {ordered.map((country) => (
+            <li
+              data-code={country.code}
+              {...Object.fromEntries(
+                METRICS.flatMap(({ key }) => [
+                  [`data-${key}`, country.metrics[key].text],
+                  [`data-${key}-class`, country.metrics[key].class],
+                  [`data-${key}-value`, country.metrics[key].value],
+                ]),
+              )}
+            >
+              <a href={country.href}>{country.name}</a>
+              <span>{country.metrics.density.text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { select } from 'd3-selection';
+  import { zoom, zoomIdentity, zoomTransform } from 'd3-zoom';
+
+  const root = document.querySelector('#map-root');
+  const svg = root.querySelector('#world');
+  const group = svg.querySelector('g');
+  const frame = root.querySelector('.map-frame');
+  const tip = root.querySelector('#tip');
+  const list = root.querySelector('#list');
+  const [width, height] = [svg.viewBox.baseVal.width, svg.viewBox.baseVal.height];
+  const items = new Map([...list.children].map((item) => [item.dataset.code, item]));
+  const shapes = Map.groupBy
+    ? Map.groupBy(svg.querySelectorAll('[data-code]'), (shape) => shape.dataset.code)
+    : groupShapes();
+  let metric = 'density';
+  let pointerType = 'mouse';
+  let tapped = null;
+
+  // Map.groupBy is new: an older phone needs this.
+  function groupShapes() {
+    const found = new Map();
+
+    for (const shape of svg.querySelectorAll('[data-code]')) {
+      found.set(shape.dataset.code, [...(found.get(shape.dataset.code) ?? []), shape]);
+    }
+
+    return found;
+  }
+
+  // A dot keeps its size on the screen at every zoom and width.
+  function sizeDots() {
+    const { k } = zoomTransform(svg);
+    const radius = ((svg.clientWidth < 600 ? 2 : 3.5) * width) / svg.clientWidth / k;
+
+    for (const dot of svg.querySelectorAll('.dot')) {
+      dot.setAttribute('r', radius.toFixed(2));
+    }
+  }
+
+  const behaviour = zoom()
+    .extent([
+      [0, 0],
+      [width, height],
+    ])
+    .translateExtent([
+      [0, 0],
+      [width, height],
+    ])
+    .scaleExtent([1, 16])
+    // One finger on the whole world scrolls the page; on a zoomed map it moves the map.
+    .filter(
+      (event) =>
+        !event.button && (event.type !== 'touchstart' || event.touches.length > 1 || zoomTransform(svg).k > 1),
+    )
+    .on('zoom', ({ transform }) => {
+      group.setAttribute('transform', transform.toString());
+      svg.style.touchAction = transform.k > 1 ? 'none' : 'pan-y';
+      hideTip();
+      sizeDots();
+    });
+
+  select(svg).call(behaviour).on('dblclick.zoom', null);
+
+  for (const button of root.querySelectorAll('[data-zoom]')) {
+    button.addEventListener('click', () => {
+      if (button.dataset.zoom === 'reset') {
+        select(svg).call(behaviour.transform, zoomIdentity);
+      } else {
+        select(svg).call(behaviour.scaleBy, button.dataset.zoom === 'in' ? 2 : 0.5);
+      }
+    });
+  }
+
+  function highlight(code, on) {
+    for (const shape of shapes.get(code) ?? []) {
+      shape.classList.toggle('is-active', on);
+    }
+  }
+
+  let active = null;
+
+  function hideTip() {
+    if (active) {
+      highlight(active, false);
+    }
+
+    active = null;
+    tapped = null;
+    tip.hidden = true;
+  }
+
+  function showTip(code, event) {
+    const item = items.get(code);
+
+    if (active !== code) {
+      hideTip();
+      active = code;
+      highlight(code, true);
+      tip.querySelector('.tip-name').textContent = item.querySelector('a').textContent;
+      tip.querySelector('.tip-open').href = item.querySelector('a').href;
+
+      for (const row of tip.querySelectorAll('[data-tip]')) {
+        row.querySelector('dd').textContent = item.getAttribute(`data-${row.dataset.tip}`);
+      }
+    }
+
+    tip.hidden = false;
+    // A finger needs the map free for its second tap, so the box goes below the map.
+    tip.classList.toggle('is-docked', pointerType !== 'mouse');
+
+    if (pointerType !== 'mouse') {
+      tip.style.left = '';
+      tip.style.top = '';
+
+      return;
+    }
+
+    const box = frame.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+
+    tip.style.left = `${Math.max(0, Math.min(x + 14, box.width - tip.offsetWidth))}px`;
+    tip.style.top = `${y + 14 + tip.offsetHeight > box.height ? Math.max(0, y - tip.offsetHeight - 10) : y + 14}px`;
+  }
+
+  const codeAt = (event) => {
+    const code = event.target.closest?.('[data-code]')?.dataset.code;
+
+    return items.has(code) ? code : null;
+  };
+
+  tip.querySelector('.tip-close').addEventListener('click', hideTip);
+  svg.addEventListener('pointerdown', (event) => {
+    pointerType = event.pointerType;
+  });
+  svg.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+
+    const code = codeAt(event);
+
+    if (code) {
+      showTip(code, event);
+    } else {
+      hideTip();
+    }
+  });
+  frame.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') {
+      hideTip();
+    }
+  });
+  // A mouse opens the country at once. A finger first sees the numbers, and opens it with a second tap or the link.
+  svg.addEventListener('click', (event) => {
+    const code = codeAt(event);
+
+    if (!code) {
+      hideTip();
+    } else if (pointerType === 'mouse' || tapped === code) {
+      location.href = items.get(code).querySelector('a').href;
+    } else {
+      showTip(code, event);
+      tapped = code;
+    }
+  });
+
+  for (const type of ['mouseover', 'focusin', 'mouseout', 'focusout']) {
+    list.addEventListener(type, (event) => {
+      const code = event.target.closest('li')?.dataset.code;
+
+      if (code) {
+        highlight(code, type === 'mouseover' || type === 'focusin');
+      }
+    });
+  }
+
+  function show(next) {
+    metric = next;
+    root.dataset.metric = metric;
+    hideTip();
+
+    for (const button of root.querySelectorAll('[data-metric-button]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.metricButton === metric));
+    }
+
+    for (const legend of root.querySelectorAll('[data-legend]')) {
+      legend.hidden = legend.dataset.legend !== metric;
+    }
+
+    for (const [code, item] of items) {
+      item.querySelector('span').textContent = item.getAttribute(`data-${metric}`);
+
+      for (const shape of shapes.get(code) ?? []) {
+        shape.setAttribute(
+          'class',
+          `${shape.classList.contains('dot') ? 'dot' : 'land'} c${item.getAttribute(`data-${metric}-class`)}`,
+        );
+      }
+    }
+
+    // The largest first; a country without a number goes to the end.
+    const valueOf = (item) => {
+      const text = item.getAttribute(`data-${metric}-value`);
+
+      return text === null ? -Infinity : Number(text);
+    };
+
+    list.append(...[...items.values()].sort((a, b) => valueOf(b) - valueOf(a)));
+    list.parentElement.scrollTop = 0;
+  }
+
+  for (const button of root.querySelectorAll('[data-metric-button]')) {
+    button.addEventListener('click', () => {
+      const url = new URL(location.href);
+
+      show(button.dataset.metricButton);
+
+      if (metric === 'density') {
+        url.searchParams.delete('by');
+      } else {
+        url.searchParams.set('by', metric);
+      }
+
+      history.replaceState(history.state, '', url);
+    });
+  }
+
+  new ResizeObserver(sizeDots).observe(svg);
+
+  const requested = new URLSearchParams(location.search).get('by');
+
+  if (root.querySelector(`[data-legend="${CSS.escape(requested ?? '')}"]`)) {
+    show(requested);
+  }
+
+  root.dataset.ready = '';
+</script>
+
+<style>
+  .controls {
+    margin-bottom: var(--s-3);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: var(--s-4);
+  }
+
+  /* The box with the numbers is placed against this, over the map. */
+  .map-column {
+    position: relative;
+  }
+
+  .map-frame {
+    position: relative;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-1);
+    background: var(--paper);
+  }
+
+  #world {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .sphere {
+    fill: var(--surface);
+    stroke: var(--rule-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .land {
+    stroke: var(--surface);
+    stroke-width: 0.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .dot {
+    stroke: var(--ink-2);
+    stroke-width: 0.75;
+    vector-effect: non-scaling-stroke;
+  }
+
+  [data-code] {
+    cursor: pointer;
+  }
+
+  :global(#world .is-active) {
+    stroke: var(--check);
+    stroke-width: 1.75;
+  }
+
+  /* The classes of the values. The colour of the SVG and of the boxes of the legend is the same. */
+  #map-root :global(.c0) {
+    --fill: var(--map-0);
+  }
+
+  #map-root :global(.c1) {
+    --fill: var(--map-1);
+  }
+
+  #map-root :global(.c2) {
+    --fill: var(--map-2);
+  }
+
+  #map-root :global(.c3) {
+    --fill: var(--map-3);
+  }
+
+  #map-root :global(.c4) {
+    --fill: var(--map-4);
+  }
+
+  #map-root :global(.c5) {
+    --fill: var(--accent);
+  }
+
+  /* A loss has the other colour of the palette. */
+  #map-root[data-metric='change'] :global(.c0) {
+    --fill: var(--soga);
+  }
+
+  #map-root[data-metric='change'] :global(.c1) {
+    --fill: var(--map-loss);
+  }
+
+  #map-root :global(.cnone) {
+    --fill: var(--rule);
+  }
+
+  #map-root :global(:is(.land, .dot)) {
+    fill: var(--fill);
+  }
+
+  .legend .key-box {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--rule-strong);
+    background: var(--fill);
+  }
+
+  .zoom {
+    position: absolute;
+    right: var(--s-3);
+    bottom: var(--s-3);
+    display: flex;
+    gap: var(--s-1);
+  }
+
+  .zoom .btn {
+    width: 28px;
+    padding: 0;
+  }
+
+  #tip {
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  /* In the flow of the page, so that the box covers neither the legend nor the list. */
+  #tip.is-docked {
+    position: relative;
+    margin-top: var(--s-2);
+    pointer-events: auto;
+  }
+
+  .tip-close {
+    position: absolute;
+    top: var(--s-2);
+    right: var(--s-2);
+    display: none;
+  }
+
+  #tip.is-docked .tip-close {
+    display: inline-flex;
+  }
+
+  /* The name stays clear of the button. */
+  .tip-name {
+    display: block;
+    padding-right: var(--s-7);
+  }
+
+  #tip dl {
+    margin: var(--s-1) 0 0;
+  }
+
+  #tip dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+  }
+
+  #tip dt {
+    color: var(--muted);
+  }
+
+  #tip dd {
+    margin: 0;
+  }
+
+  /* Only a finger needs the link, a mouse opens the country by a click. */
+  .tip-open {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    #tip {
+      pointer-events: auto;
+    }
+
+    .tip-open {
+      display: inline-block;
+      margin-top: var(--s-2);
+      font-weight: var(--fw-strong);
+    }
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-4);
+    margin: var(--s-3) 0 0;
+    padding: 0;
+    color: var(--ink-2);
+    font-size: var(--fs-xs);
+    list-style: none;
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .legend-title {
+    color: var(--muted);
+  }
+
+  /* On a small map the zoom buttons would cover a part of the world. */
+  @media (max-width: 599px) {
+    .zoom {
+      position: static;
+      justify-content: flex-end;
+      padding: var(--s-2);
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  /* The list is as tall as the map beside it, and scrolls inside. */
+  .list {
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--r-1);
+    background: var(--surface);
+    font-size: var(--fs-sm);
+  }
+
+  #list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: row;
+  }
+
+  #list li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding: var(--s-2) var(--s-4);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  #list a {
+    overflow: hidden;
+    color: var(--ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 899px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .list {
+      height: 360px;
+      min-height: 0;
+    }
+  }
+</style>

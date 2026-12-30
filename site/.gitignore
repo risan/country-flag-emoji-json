@@ -1,6 +1,7 @@
 node_modules
-dist
-.astro
+dist/
+.astro/
 .cloudflare/
-.env
-public/images
+src/paraglide/
+test-results/
+.env*

@@ -1,0 +1,101 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SOURCE_FILES } from '../../../lib/data.js';
+import { formatDate } from '../../../lib/format.js';
+import { anchor, localeOfPath, localePaths } from '../../../lib/i18n.js';
+import { SOURCES } from '../../../lib/sources.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const locale = localeOfPath(Astro.url.pathname);
+const USES = {
+  cldr: m.source_cldr(),
+  geonames: m.source_geonames(),
+  worldbank: m.source_worldbank(),
+  wikidata: m.source_wikidata(),
+  naturalearth: m.source_naturalearth(),
+  openmoji: m.source_openmoji(),
+};
+---
+
+<Base title={m.sources_title()} description={m.sources_lede()} section="sources">
+  <div class="page">
+    <h1 class="page-title">{m.sources_title()}</h1>
+    <p class="lede">{m.sources_lede()}</p>
+
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col">{m.col_source_name()}</th>
+            <th scope="col">{m.col_source_data()}</th>
+            <th scope="col">{m.col_source_date()}</th>
+            <th scope="col">{m.col_source_license()}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {SOURCES.map((source) => (
+            <tr id={source.id}>
+              <td><a href={source.url} rel="noopener">{source.name}</a></td>
+              <td class="uses">{USES[source.id]}</td>
+              <td class="nowrap">{source.file ? formatDate(SOURCE_FILES[source.file].retrieved, locale) : m.source_version({ version: source.version })}</td>
+              <td class="nowrap"><a href={source.licenseUrl} rel="noopener">{source.license ?? m.public_domain()}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{m.sources_borders_title()}</h2>
+    <div class="prose">
+      <p>{m.sources_borders()}</p>
+      <p>{m.sources_disputed()}</p>
+      <p>{m.sources_status()}</p>
+    </div>
+
+    <h2>{m.sources_leaders_title()}</h2>
+    <p class="prose">{m.sources_leaders()}</p>
+
+    <h2 id="notices">{m.sources_notices_title()}</h2>
+    <p class="prose"><Fragment set:html={m.sources_notices({ file: anchor('/licenses.txt', 'licenses.txt') })} /></p>
+  </div>
+</Base>
+
+<style>
+  .uses {
+    min-width: 220px;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* Four columns do not fit a phone, so each source becomes a block. The column names stay for screen readers. */
+  @media (max-width: 599px) {
+    .tbl thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .tbl tbody tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding-block: var(--s-3);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .tbl tbody td {
+      height: auto;
+      padding-block: 2px;
+      border: 0;
+    }
+
+    .uses {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
