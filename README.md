@@ -5,6 +5,8 @@
 
 Country flag emojis in JSON format and SVG images. 262 flags from [Unicode 18.0](https://www.unicode.org/emoji/charts/emoji-list.html#country-flag), with SVG images from [OpenMoji](https://openmoji.org/).
 
+Browse the flags and facts about every country at [country.datatins.com](https://country.datatins.com).
+
 ## Files
 
 All files live in the [`dist`](https://github.com/risan/country-flag-emoji-json/tree/main/dist) directory. They are served by the [jsDelivr](https://www.jsdelivr.com/package/npm/country-flag-emoji-json?path=dist) CDN:
@@ -108,6 +110,35 @@ body {
 - New flag: Sark (`CQ`).
 - Names follow Unicode 18.0. For example, `Turkey` is now `Türkiye`.
 - SVG images are updated to OpenMoji 17.0.0.
+
+## Country data
+
+The [`data`](data) directory has facts about each flag's country or territory. The site uses it. It is not part of the
+npm package.
+
+| Source | Used for | License |
+| --- | --- | --- |
+| [Unicode CLDR](https://cldr.unicode.org/) | Names in English and Indonesian | [Unicode License v3](https://www.unicode.org/license.txt) |
+| [GeoNames](https://www.geonames.org/) | ISO codes, capital, area, continent, domain, calling code, currency, languages, neighbours | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL) | Population of each year since 1960 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Wikidata](https://www.wikidata.org/) | Leaders, capitals, UN membership | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+`data/countries.json` has one record for each flag. A value that no source has is `null` or an empty list.
+
+GitHub Actions updates the data every Monday ([`update.yml`](.github/workflows/update.yml)). To do it by hand:
+
+```bash
+node scripts/data/names.mjs
+node scripts/data/geonames.mjs
+node scripts/data/population.mjs
+node scripts/data/wikidata.mjs
+node scripts/data/merge.mjs
+node --test scripts/data/*.test.mjs
+```
+
+A script replaces its file in `data/sources/` only when the new result passes its checks. The Wikidata script also stops
+when a country loses a leader, or when more than 15 leaders change at once. When such a change is real, delete
+`data/sources/wikidata.json` and run it again.
 
 ## Generate the files
 
