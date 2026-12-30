@@ -1,0 +1,211 @@
+---
+import { Code } from 'astro:components';
+import Base from '../../../layouts/Base.astro';
+import { byCode, countries, packageVersion } from '../../../lib/data.js';
+import { anchor, countryHref, localeOfPath, localePaths } from '../../../lib/i18n.js';
+import { icon } from '../../../lib/icons.js';
+import { normalize } from '../../../lib/search.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths();
+
+const locale = localeOfPath(Astro.url.pathname);
+const cdn = `https://cdn.jsdelivr.net/npm/country-flag-emoji-json@${packageVersion}/dist`;
+const flags = countries
+  .map((country) => ({ ...country, label: country.name[locale], isPlace: byCode.get(country.code).status !== 'other' }))
+  .sort((a, b) => a.label.localeCompare(b.label, locale));
+
+const FILES = [
+  ['index.json', m.docs_file_index()],
+  ['by-code.json', m.docs_file_by_code()],
+  ['images/ID.svg', m.docs_file_image()],
+];
+const INSTALL = `npm install country-flag-emoji-json`;
+const IMPORT = `// CommonJS
+const flags = require('country-flag-emoji-json');
+const flagsByCode = require('country-flag-emoji-json/dist/by-code.json');
+
+// ES modules (Node.js 18.20+ or a bundler)
+import flags from 'country-flag-emoji-json' with { type: 'json' };`;
+const CODE_THEMES = { light: 'github-light', dark: 'github-dark' };
+const polyfill = anchor('https://www.npmjs.com/package/country-flag-emoji-polyfill', 'country-flag-emoji-polyfill');
+---
+
+<Base title={m.flags_page_title()} description={m.flags_lede()} section="flags">
+  <div class="intro">
+    <h1 class="page-title">{m.flags_title({ count: String(flags.length) })}</h1>
+    <p class="lede">{m.flags_lede()}</p>
+  </div>
+
+  <div class="bar">
+    <div class="search">
+      <Fragment set:html={icon('search', { size: 16 })} />
+      <input id="q" type="search" aria-label={m.flags_search()} placeholder={m.flags_placeholder()} autocomplete="off" spellcheck="false" />
+    </div>
+    <p class="muted" id="count" aria-live="polite" data-template={m.flags_count({ count: '{count}' })}>{m.flags_count({ count: String(flags.length) })}</p>
+    <a href="#docs">{m.docs_title()}</a>
+  </div>
+
+  <ul class="flags" id="flags">
+    {flags.map((flag, index) => (
+      <li data-search={normalize(`${flag.name.en} ${flag.name.id} ${flag.code} ${flag.emoji}`)}>
+        <img class="flag-img" src={`/flags/${flag.code}.svg`} alt="" width="32" height="32" loading={index < 40 ? 'eager' : 'lazy'} />
+        <span class="name">
+          {flag.isPlace ? <a href={countryHref(flag.code, locale)}>{flag.label}</a> : <span>{flag.label}</span>}
+          <span class="mono muted">{flag.code}</span>
+        </span>
+        <button class="icon-btn" type="button" data-copy={flag.emoji} data-copied-label={m.copied()} aria-label={m.copy_emoji_of({ name: flag.label })} title={m.copy_emoji()}>
+          <Fragment set:html={icon('copy', { size: 14 })} />
+        </button>
+        <a class="icon-btn" href={`/flags/${flag.code}.svg`} aria-label={m.svg_of({ name: flag.label })} title={m.open_svg()}>
+          <Fragment set:html={icon('external-link', { size: 14 })} />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="muted" id="empty" hidden>{m.flags_empty()}</p>
+
+  <section class="page docs" id="docs">
+    <h2>{m.docs_title()}</h2>
+    <p class="prose">
+      <Fragment set:html={m.docs_intro({ package: anchor('https://www.npmjs.com/package/country-flag-emoji-json', 'country-flag-emoji-json') })} />
+    </p>
+
+    <div class="table-scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th scope="col">{m.docs_files()}</th>
+            <th scope="col">{m.download_contents()}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FILES.map(([file, about]) => (
+            <tr>
+              <td><a class="mono url" href={`${cdn}/${file}`}>{`${cdn}/${file}`}</a></td>
+              <td>{about}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>{m.docs_install()}</h2>
+    <Code code={INSTALL} lang="sh" themes={CODE_THEMES} class="api-code" wrap />
+    <Code code={IMPORT} lang="js" themes={CODE_THEMES} class="api-code" wrap />
+
+    <h2>{m.docs_special_title()}</h2>
+    <p class="prose">{m.docs_special()}</p>
+
+    <h2>{m.docs_windows_title()}</h2>
+    <p class="prose"><Fragment set:html={m.docs_windows({ polyfill })} /></p>
+
+    <h2>{m.docs_upgrade_title()}</h2>
+    <p class="prose">{m.docs_upgrade()}</p>
+
+    <p class="prose muted small">
+      <Fragment set:html={m.docs_license({ openmoji: anchor('https://openmoji.org/', 'OpenMoji') })} />
+    </p>
+  </section>
+</Base>
+
+<script>
+  import { normalize } from '../../../lib/search.js';
+
+  const input = document.querySelector('#q');
+  const count = document.querySelector('#count');
+  const items = [...document.querySelectorAll('#flags > li')];
+
+  function filter() {
+    const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+
+    for (const item of items) {
+      const matches = terms.every((term) => item.dataset.search.includes(term));
+
+      item.hidden = !matches;
+      shown += matches ? 1 : 0;
+    }
+
+    count.textContent = count.dataset.template.replace('{count}', String(shown));
+    document.querySelector('#empty').hidden = shown > 0;
+  }
+
+  input.addEventListener('input', filter);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === '/' && !event.target.closest('input, textarea, select')) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+  // A browser can keep the words of the box after a reload.
+  filter();
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-5);
+    margin-bottom: var(--s-4);
+  }
+
+  .bar .search {
+    flex: 0 1 360px;
+    min-width: 220px;
+  }
+
+  .flags {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    background: var(--surface);
+    list-style: none;
+  }
+
+  .flags li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-width: 0;
+    padding: var(--s-2) var(--s-3);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .flags .flag-img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .name > :first-child {
+    overflow: hidden;
+    color: var(--ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .name .mono {
+    font-size: var(--fs-2xs);
+  }
+
+  .url {
+    overflow-wrap: anywhere;
+  }
+
+  .docs {
+    margin-top: var(--section-gap);
+  }
+</style>
