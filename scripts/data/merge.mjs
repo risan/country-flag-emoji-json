@@ -28,11 +28,16 @@ function latestPopulation(years, facts) {
   return facts?.population ? { value: facts.population, year: null, source: 'geonames' } : null;
 }
 
-export function mergeCountries(flags, { names, geonames, population, wikidata }) {
+// `hidden` is the hand-kept list of leaders that every check of Wikidata passes although they left the office.
+export function mergeCountries(flags, { names, geonames, population, wikidata }, hidden = []) {
   return flags.map(({ code, emoji }) => {
     const facts = geonames[code];
     const live = wikidata[code];
     const status = statusOf(code, facts, live);
+    const leaders = (role) =>
+      (live?.[role] ?? []).filter(
+        (holder) => !hidden.some((entry) => entry.country === code && entry.role === role && entry.id === holder.id),
+      );
 
     return {
       code,
@@ -52,8 +57,8 @@ export function mergeCountries(flags, { names, geonames, population, wikidata })
       currency: facts?.currency ?? null,
       languages: facts?.languages ?? [],
       neighbours: facts?.neighbours ?? [],
-      headOfState: live?.headOfState ?? [],
-      headOfGovernment: live?.headOfGovernment ?? [],
+      headOfState: leaders('headOfState'),
+      headOfGovernment: leaders('headOfGovernment'),
     };
   });
 }
@@ -66,7 +71,8 @@ async function main() {
     sources[name] = (await readJson(sourceUrl(name))).records;
   }
 
-  const countries = mergeCountries(flags, sources);
+  const hidden = await readJson(new URL('data/leader-exclusions.json', ROOT));
+  const countries = mergeCountries(flags, sources, hidden);
 
   check(countries.length === flags.length, 'Merge: not one record for each flag');
   await writeJson(new URL('data/countries.json', ROOT), countries);

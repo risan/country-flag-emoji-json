@@ -138,14 +138,20 @@ node --test scripts/data/*.test.mjs
 
 A script replaces its file in `data/sources/` only when the new result passes its checks.
 
-A leader shows only when two Wikidata entries agree. The entry of the country (P35 or P6, best rank) names the person
-with a start date and no end date. The person is alive and has that office (P1906 or P1313 of the country) as a position
-held (P39) without an end date. When one person is head of state and head of government, the start date of one entry
-counts for both.
+A leader shows only when all of this is true:
 
-A change waits in `data/sources/wikidata.json` (`pending`) and is published when a run at least six days later finds the
-same. The Wikidata script also stops when more than 15 leaders change at once, or more than 10 offices lose a leader.
-When such a change is real, delete `data/sources/wikidata.json` and run it again. That run publishes everything at once.
+- The entry of the country (P35 or P6, best rank) names the person, with a start date and no end date. When one person is
+  head of state and head of government, the start date of one entry counts for both.
+- The person is alive and has that office (P1906 or P1313 of the country) as a position held (P39) without an end date.
+- Nobody else took that office later, unless the country's entry still names them too. Many ended terms have no end date.
+- The person is not in [`data/leader-exclusions.json`](data/leader-exclusions.json), a hand-kept list for old entries
+  that pass every other check. It hides only that person in that role.
+
+A new leader waits in `data/sources/wikidata.json` (`pending`) and is published when a run at least six days later finds
+the same. A leader who is no longer found goes at once. The Wikidata script stops, and keeps the old file, when more
+than 10 offices lose a leader at once, more than 15 offices change, or fewer than 140 countries have a head of state or
+110 a head of government. When such a change is real, delete `data/sources/wikidata.json` and run it again. That run
+publishes everything at once.
 
 ## Generate the files
 

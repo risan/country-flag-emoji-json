@@ -211,7 +211,7 @@
   "sources_disputed": "Beberapa wilayah dipersengketakan, misalnya Sahara Barat, Kashmir, Palestina, Kosovo, Taiwan, dan Siprus Utara. Peta menggambarnya seperti Natural Earth. Siprus Utara diwarnai dengan angka Siprus, dan Somaliland dengan angka Somalia, karena sumber lain menghitungnya di sana.",
   "sources_status": "Keanggotaan PBB mengikuti Wikidata. Palestina, Taiwan, Vatikan, dan Kosovo ditandai sebagai negara di luar PBB. Tempat lain yang didaftar GeoNames ditandai sebagai wilayah.",
   "sources_leaders_title": "Pemimpin",
-  "sources_leaders": "Pemimpin hanya ditampilkan jika entri negara dan entri orangnya di Wikidata sama-sama menyatakan bahwa orang itu sedang menjabat. Pemimpin baru tampil sekitar seminggu setelah ada di Wikidata.",
+  "sources_leaders": "Pemimpin hanya ditampilkan jika entri negara dan entri orangnya di Wikidata sejalan dan tidak ada pejabat yang lebih baru; beberapa entri lama juga kami sembunyikan secara manual. Pemimpin baru tampil sekitar seminggu setelah ada di Wikidata.",
   "not_found_title": "Halaman tidak ditemukan",
   "not_found_text": "Halaman ini tidak ada.",
   "back_home": "Semua negara"

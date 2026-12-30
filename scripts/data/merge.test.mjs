@@ -41,3 +41,21 @@ test('a value that no source has is null or empty, never a guess', () => {
   assert.deepEqual(union.headOfState, []);
   assert.deepEqual(taiwan.capitals, []);
 });
+
+test('a leader in the hand-kept list is left out, only there and only in that role', () => {
+  const holders = [{ id: 'Q1' }, { id: 'Q2' }];
+  const [country] = mergeCountries(
+    [{ code: 'DK', emoji: 'DK' }],
+    {
+      ...sources,
+      wikidata: { DK: { member: true, headOfState: holders, headOfGovernment: holders, capitals: [] } },
+    },
+    [
+      { country: 'DK', role: 'headOfGovernment', id: 'Q1' },
+      { country: 'GL', role: 'headOfState', id: 'Q2' },
+    ],
+  );
+
+  assert.deepEqual(country.headOfGovernment, [{ id: 'Q2' }]);
+  assert.deepEqual(country.headOfState, holders);
+});

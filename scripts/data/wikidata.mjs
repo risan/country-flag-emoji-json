@@ -9,8 +9,9 @@ const ALIASES = { Q756617: 'DK' };
 const OFFICES = { headOfState: 'P35', headOfGovernment: 'P6' };
 const MAX_LEADER_CHANGES = 15;
 const MAX_LOST_LEADERS = 10;
-// One query for all persons times out.
+// One query for all persons or all offices times out.
 const PERSONS_PER_QUERY = 100;
+const OFFICES_PER_QUERY = 50;
 // Six days and not seven, because a weekly run does not start at the same minute each time.
 const WAIT_DAYS = 6;
 
@@ -58,12 +59,23 @@ const officesQuery = (items) => `SELECT ?item ?property ?office WHERE {
 }`;
 
 // The positions on the entry of each person, and whether that person has died.
-const positionsQuery = (persons) => `SELECT ?person ?office ?end ?death WHERE {
+const positionsQuery = (persons) => `SELECT ?person ?office ?start ?precision ?end ?death WHERE {
   VALUES ?person { ${persons.map((person) => `wd:${person}`).join(' ')} }
   ?person p:P39 ?held . ?held ps:P39 ?office ; wikibase:rank ?rank .
   FILTER(?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?held pqv:P580 [ wikibase:timeValue ?start ; wikibase:timePrecision ?precision ] }
   OPTIONAL { ?held pq:P582 ?end }
   OPTIONAL { ?person wdt:P570 ?death }
+}`;
+
+// Everybody whose entry has one of the offices with a start date and no end, to see who took an office last.
+const holdersQuery = (offices) => `SELECT ?office ?person ?start ?precision ?personEn WHERE {
+  VALUES ?office { ${offices.map((office) => `wd:${office}`).join(' ')} }
+  ?person p:P39 ?held . ?held ps:P39 ?office ; wikibase:rank ?rank ;
+    pqv:P580 [ wikibase:timeValue ?start ; wikibase:timePrecision ?precision ] .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  FILTER NOT EXISTS { ?held pq:P582 ?end }
+  OPTIONAL { ?person rdfs:label ?personEn FILTER(LANG(?personEn) = "en") }
 }`;
 
 const value = (binding, key) => binding[key]?.value;
@@ -218,9 +230,30 @@ export function currentCapitals(statements) {
   return [...capitals.values()].sort((a, b) => a.name.en.localeCompare(b.name.en));
 }
 
+// The date of the later one of two, as far as both say it: "2024" is not earlier than "2024-03-01".
+function isLater(date, other) {
+  const length = Math.min(date.length, other.length);
+
+  return date.slice(0, length) > other.slice(0, length);
+}
+
+// Somebody who took the office after this person, and is no current entry of the country.
+function newerHolder(statement, own, holders, entries, date) {
+  const mine = own.filter((position) => position.start).map(since);
+  const start = mine.sort().at(-1) ?? since(statement);
+
+  return holders.find(
+    (holder) =>
+      value(holder, 'person') !== value(statement, 'value') &&
+      !entries.has(value(holder, 'person')) &&
+      value(holder, 'start').slice(0, 10) <= date &&
+      isLater(since(holder), start),
+  );
+}
+
 // Anyone can edit Wikidata, so a leader needs two entries that agree: the country names the person, and the person has
-// that office as a current position and is alive.
-export function buildRecords(items, bindings, offices, positions, date = today()) {
+// that office as a current position and is alive. Many ended terms have no end date, so a later holder also counts.
+export function buildRecords(items, bindings, offices, positions, holders, date = today()) {
   const codeOfItem = new Map([
     ...Object.entries(items).map(([code, { item }]) => [item, code]),
     ...Object.entries(ALIASES),
@@ -237,14 +270,32 @@ export function buildRecords(items, bindings, offices, positions, date = today()
     offices,
     (row) => `${codeOfItem.get(entity(value(row, 'item')))} ${value(row, 'property')}`,
   );
-  const held = new Set(
-    positions.filter((row) => !row.end && !row.death).map((row) => `${value(row, 'person')} ${value(row, 'office')}`),
+  const openPositions = Map.groupBy(
+    positions.filter((row) => !row.end && !row.death),
+    (row) => `${value(row, 'person')} ${value(row, 'office')}`,
   );
+  const holdersOf = Map.groupBy(holders, (row) => value(row, 'office'));
   const leaders = (code, office, other) => {
-    const own = officesOf.get(`${code} ${office}`) ?? [];
-    const proven = withStart(current(of(code, office)), current(of(code, other))).filter((statement) =>
-      own.some((row) => held.has(`${value(statement, 'value')} ${value(row, 'office')}`)),
+    const ownOffices = (officesOf.get(`${code} ${office}`) ?? []).map((row) => value(row, 'office'));
+    const entries = new Set(
+      [...current(of(code, office)), ...current(of(code, other))].map((statement) => value(statement, 'value')),
     );
+    const proven = withStart(current(of(code, office)), current(of(code, other))).filter((statement) => {
+      const newer = ownOffices.flatMap((id) => {
+        const own = openPositions.get(`${value(statement, 'value')} ${id}`);
+
+        return own ? [newerHolder(statement, own, holdersOf.get(id) ?? [], entries, date)] : [];
+      });
+
+      if (newer.length && newer.every(Boolean)) {
+        console.log(
+          `Wikidata: ${code} ${office}: ${names(statement, 'value').en} is left out, ` +
+            `${value(newer[0], 'personEn') ?? entity(value(newer[0], 'person'))} took the office on ${since(newer[0])}`,
+        );
+      }
+
+      return newer.some((holder) => !holder);
+    });
 
     return currentHolders(proven, date);
   };
@@ -266,13 +317,15 @@ export function buildRecords(items, bindings, offices, positions, date = today()
 }
 
 // Anyone can edit Wikidata, so a new holder of an office waits for one weekly run: a wrong edit rarely lasts that long.
-// `pending` has what waits, with the day it was first seen. It stays in data/sources/ and is not part of the API.
+// A holder who is no longer found goes at once. `pending` has who waits, with the day of the first sight. It stays in
+// data/sources/ and is not part of the API.
 export function holdNewLeaders(old, records, date = today()) {
   if (!old) {
     return records;
   }
 
   const days = (from) => (Date.parse(date) - Date.parse(from)) / 86_400_000;
+  const isSame = (holder, other) => JSON.stringify(holder) === JSON.stringify(other);
 
   return Object.fromEntries(
     Object.entries(records).map(([code, country]) => {
@@ -286,16 +339,21 @@ export function holdNewLeaders(old, records, date = today()) {
       const pending = {};
 
       for (const office of Object.keys(OFFICES)) {
-        const found = JSON.stringify(country[office]);
-        const waiting = before.pending?.[office];
-        const seenBefore = JSON.stringify(waiting?.holders) === found;
+        const waiting = before.pending?.[office] ?? [];
 
-        if (found === JSON.stringify(before[office]) || (seenBefore && days(waiting.seen) >= WAIT_DAYS)) {
-          continue;
-        }
+        published[office] = country[office].flatMap((holder) => {
+          const shown = before[office]?.find((other) => other.id === holder.id);
+          // JSON leaves out a field that is undefined.
+          const earlier = waiting.find((other) => isSame({ ...other, seen: undefined }, holder));
 
-        published[office] = before[office];
-        pending[office] = seenBefore ? waiting : { holders: country[office], seen: date };
+          if (isSame(shown, holder) || (earlier && days(earlier.seen) >= WAIT_DAYS)) {
+            return [holder];
+          }
+
+          pending[office] = [...(pending[office] ?? []), earlier ?? { ...holder, seen: date }];
+
+          return shown ? [shown] : [];
+        });
       }
 
       return [code, Object.keys(pending).length ? { ...published, pending } : published];
@@ -310,9 +368,9 @@ function leaderDiff(before, after) {
 
   for (const code of new Set([...Object.keys(before), ...Object.keys(after)])) {
     for (const office of Object.keys(OFFICES)) {
-      const ids = (holders) => holders.map((holder) => holder.id).join();
+      const ids = (holders) => [...new Set(holders.map((holder) => holder.id))].sort().join();
       const published = before[code]?.[office] ?? [];
-      const seen = before[code]?.pending?.[office]?.holders ?? published;
+      const seen = [...published, ...(before[code]?.pending?.[office] ?? [])];
       const now = after[code]?.[office] ?? [];
 
       // A change that already waits was counted by the run that found it.
@@ -350,11 +408,13 @@ export function validate(records) {
   const members = count((country) => country.member);
   const withCapital = count((country) => country.capitals.length > 0);
   const withState = count((country) => country.headOfState.length > 0);
+  const withGovernment = count((country) => country.headOfGovernment.length > 0);
 
   check(entries.length >= 250, `Wikidata: ${entries.length} countries`);
   check(members >= 190 && members <= 197, `Wikidata: ${members} UN members`);
   check(withCapital >= 230, `Wikidata: only ${withCapital} countries have a capital`);
-  check(withState >= 150, `Wikidata: only ${withState} countries have a head of state`);
+  check(withState >= 140, `Wikidata: only ${withState} countries have a head of state`);
+  check(withGovernment >= 110, `Wikidata: only ${withGovernment} countries have a head of government`);
 }
 
 // The query service answers with a gateway error or too slowly now and then. A query that runs out of time can also
@@ -418,7 +478,15 @@ async function main() {
     positions.push(...(await ask(positionsQuery(persons.slice(start, start + PERSONS_PER_QUERY)))));
   }
 
-  const records = buildRecords(items, statements, await ask(officesQuery(countries)), positions);
+  const offices = await ask(officesQuery(countries));
+  const officeIds = [...new Set(offices.map((row) => entity(value(row, 'office'))).filter((id) => /^Q\d+$/.test(id)))];
+  const holders = [];
+
+  for (let start = 0; start < officeIds.length; start += OFFICES_PER_QUERY) {
+    holders.push(...(await ask(holdersQuery(officeIds.slice(start, start + OFFICES_PER_QUERY)))));
+  }
+
+  const records = buildRecords(items, statements, offices, positions, holders);
   const old = await readJsonIfPresent(sourceUrl('wikidata'));
 
   validate(records);
