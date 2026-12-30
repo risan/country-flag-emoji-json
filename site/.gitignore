@@ -4,3 +4,4 @@ dist/
 .cloudflare/
 src/paraglide/
 test-results/
+.env*

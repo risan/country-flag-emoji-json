@@ -1,6 +1,16 @@
 // Leaders, capitals and UN membership from Wikidata (CC0).
 import { setTimeout } from 'node:timers/promises';
-import { check, fetchJson, isMain, readFlags, readJsonIfPresent, saveSource, sourceUrl, today } from './common.mjs';
+import {
+  check,
+  checkNothingLost,
+  fetchJson,
+  isMain,
+  readFlags,
+  readJsonIfPresent,
+  saveSource,
+  sourceUrl,
+  today,
+} from './common.mjs';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
 const UNITED_NATIONS = 'Q1065';
@@ -134,30 +144,12 @@ function bestRank(statements) {
   return preferred.length ? preferred : statements;
 }
 
-const words = (text) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .match(/[a-z]+/g) ?? [];
+// Anyone can edit the label of a person, so the name is the title of their English Wikipedia article, without the part
+// in brackets that tells two people apart. Without an article there is no name.
+const articleName = (statement) => value(statement, 'valueTitle')?.replace(/ \([^)]*\)$/, '');
 
-// A label is easy to vandalise. The title of the Wikipedia article or the name in all languages then still has the real
-// name of the person, and the two have no word in common.
-function holderName(statement) {
-  const label = names(statement, 'value').en;
-  const own = words(label ?? '');
-  const others = [value(statement, 'valueTitle')?.replace(/ \(.*\)$/, ''), value(statement, 'valueMul')].filter(
-    (name) => words(name ?? '').length,
-  );
-
-  if (!label || !others.length || others.some((name) => words(name).some((word) => own.includes(word)))) {
-    return names(statement, 'value');
-  }
-
-  console.warn(`Wikidata: the English name of ${entity(value(statement, 'value'))} looks wrong, using ${others[0]}`);
-
-  return { en: others[0], id: value(statement, 'valueId') ?? others[0] };
-}
+// A date in the future does not count yet.
+const isStarted = (statement, date) => !statement.start || value(statement, 'start').slice(0, 10) <= date;
 
 // The statements of one office that are of the best rank and have no end.
 const current = (statements) => bestRank(statements).filter((statement) => !statement.end);
@@ -177,14 +169,12 @@ function withStart(statements, others) {
 
 export function currentHolders(statements, date = today()) {
   const holders = current(statements)
-    .filter(
-      (statement) => statement.start && value(statement, 'start').slice(0, 10) <= date && names(statement, 'value').en,
-    )
+    .filter((statement) => statement.start && isStarted(statement, date) && articleName(statement))
     // A person can have two current statements, such as one for each term. The latest start wins.
     .sort((a, b) => value(a, 'start').localeCompare(value(b, 'start')))
     .map((statement) => ({
       id: entity(value(statement, 'value')),
-      name: holderName(statement),
+      name: { en: articleName(statement), id: articleName(statement) },
       since: since(statement),
     }));
 
@@ -198,7 +188,7 @@ const point = (text) => {
 };
 
 // Every current capital with what it is the capital for, such as the parliament.
-export function currentCapitals(statements) {
+export function currentCapitals(statements, date = today()) {
   const capitals = new Map();
   // The query gives a row for each set of coordinates, in no fixed order, and the first one wins.
   const ordered = statements.toSorted((a, b) =>
@@ -206,7 +196,7 @@ export function currentCapitals(statements) {
   );
 
   for (const statement of ordered) {
-    if (statement.end || !names(statement, 'value').en) {
+    if (statement.end || !isStarted(statement, date) || !names(statement, 'value').en) {
       continue;
     }
 
@@ -237,16 +227,16 @@ function isLater(date, other) {
   return date.slice(0, length) > other.slice(0, length);
 }
 
-// Somebody who took the office after this person, and is no current entry of the country.
-function newerHolder(statement, own, holders, entries, date) {
+// Somebody who took the office after this person, and does not hold it together with them.
+function newerHolder(statement, own, holders, together, date) {
   const mine = own.filter((position) => position.start).map(since);
   const start = mine.sort().at(-1) ?? since(statement);
 
   return holders.find(
     (holder) =>
       value(holder, 'person') !== value(statement, 'value') &&
-      !entries.has(value(holder, 'person')) &&
-      value(holder, 'start').slice(0, 10) <= date &&
+      !together.has(value(holder, 'person')) &&
+      isStarted(holder, date) &&
       isLater(since(holder), start),
   );
 }
@@ -271,25 +261,29 @@ export function buildRecords(items, bindings, offices, positions, holders, date 
     (row) => `${codeOfItem.get(entity(value(row, 'item')))} ${value(row, 'property')}`,
   );
   const openPositions = Map.groupBy(
-    positions.filter((row) => !row.end && !row.death),
+    positions.filter((row) => !row.end && !row.death && isStarted(row, date)),
     (row) => `${value(row, 'person')} ${value(row, 'office')}`,
   );
   const holdersOf = Map.groupBy(holders, (row) => value(row, 'office'));
   const leaders = (code, office, other) => {
     const ownOffices = (officesOf.get(`${code} ${office}`) ?? []).map((row) => value(row, 'office'));
-    const entries = new Set(
-      [...current(of(code, office)), ...current(of(code, other))].map((statement) => value(statement, 'value')),
+    const entries = withStart(current(of(code, office)), current(of(code, other)));
+    // Two people share an office only when the country names both as current, with a start date that has passed.
+    const together = new Set(
+      entries
+        .filter((statement) => statement.start && isStarted(statement, date))
+        .map((statement) => value(statement, 'value')),
     );
-    const proven = withStart(current(of(code, office)), current(of(code, other))).filter((statement) => {
+    const proven = entries.filter((statement) => {
       const newer = ownOffices.flatMap((id) => {
         const own = openPositions.get(`${value(statement, 'value')} ${id}`);
 
-        return own ? [newerHolder(statement, own, holdersOf.get(id) ?? [], entries, date)] : [];
+        return own ? [newerHolder(statement, own, holdersOf.get(id) ?? [], together, date)] : [];
       });
 
       if (newer.length && newer.every(Boolean)) {
         console.log(
-          `Wikidata: ${code} ${office}: ${names(statement, 'value').en} is left out, ` +
+          `Wikidata: ${code} ${office}: ${articleName(statement) ?? names(statement, 'value').en} is left out, ` +
             `${value(newer[0], 'personEn') ?? entity(value(newer[0], 'person'))} took the office on ${since(newer[0])}`,
         );
       }
@@ -306,11 +300,11 @@ export function buildRecords(items, bindings, offices, positions, holders, date 
       .map((code) => [
         code,
         {
-          member: of(code, 'member').some((statement) => !statement.end),
+          member: of(code, 'member').some((statement) => !statement.end && isStarted(statement, date)),
           partOf: items[code].partOf,
           headOfState: leaders(code, 'headOfState', 'headOfGovernment'),
           headOfGovernment: leaders(code, 'headOfGovernment', 'headOfState'),
-          capitals: currentCapitals(of(code, 'capital')),
+          capitals: currentCapitals(of(code, 'capital'), date),
         },
       ]),
   );
@@ -329,12 +323,8 @@ export function holdNewLeaders(old, records, date = today()) {
 
   return Object.fromEntries(
     Object.entries(records).map(([code, country]) => {
-      const before = old[code];
-
-      if (!before) {
-        return [code, country];
-      }
-
+      // A country that the old file does not have waits like any other.
+      const before = old[code] ?? {};
       const published = { ...country };
       const pending = {};
 
@@ -495,7 +485,10 @@ async function main() {
     checkLeaderDiff(old.records, records);
   }
 
-  await saveSource('wikidata', holdNewLeaders(old?.records, records));
+  // Lost leaders have their own limit above.
+  await saveSource('wikidata', holdNewLeaders(old?.records, records), {}, (before) =>
+    checkNothingLost('Wikidata', before, records, ['member', 'partOf', 'capitals']),
+  );
 }
 
 if (isMain(import.meta.url)) {

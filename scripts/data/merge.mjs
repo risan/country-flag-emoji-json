@@ -28,6 +28,15 @@ function latestPopulation(years, facts) {
   return facts?.population ? { value: facts.population, year: null, source: 'geonames' } : null;
 }
 
+// The countries and territories: everything but the flags that are no place.
+const PLACES = 250;
+
+export function checkPlaces(countries) {
+  const places = countries.filter((country) => country.status !== 'other').length;
+
+  check(places >= PLACES, `Merge: ${places} of ${PLACES} places`);
+}
+
 // `hidden` is the hand-kept list of leaders that every check of Wikidata passes although they left the office.
 export function mergeCountries(flags, { names, geonames, population, wikidata }, hidden = []) {
   return flags.map(({ code, emoji }) => {
@@ -63,7 +72,8 @@ export function mergeCountries(flags, { names, geonames, population, wikidata },
   });
 }
 
-async function main() {
+// data/countries.json as the files in data/ say it should be.
+export async function buildCountries() {
   const flags = await readFlags();
   const sources = {};
 
@@ -74,7 +84,14 @@ async function main() {
   const hidden = await readJson(new URL('data/leader-exclusions.json', ROOT));
   const countries = mergeCountries(flags, sources, hidden);
 
-  check(countries.length === flags.length, 'Merge: not one record for each flag');
+  checkPlaces(countries);
+
+  return countries;
+}
+
+async function main() {
+  const countries = await buildCountries();
+
   await writeJson(new URL('data/countries.json', ROOT), countries);
 
   const tally = Object.groupBy(countries, (country) => country.status);

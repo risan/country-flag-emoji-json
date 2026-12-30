@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mergeCountries } from './merge.mjs';
+import { readJson, ROOT } from './common.mjs';
+import { buildCountries, checkPlaces, mergeCountries } from './merge.mjs';
 
 const codes = ['DK', 'GL', 'TW', 'EU'];
 const sources = {
@@ -58,4 +59,18 @@ test('a leader in the hand-kept list is left out, only there and only in that ro
 
   assert.deepEqual(country.headOfGovernment, [{ id: 'Q2' }]);
   assert.deepEqual(country.headOfState, holders);
+});
+
+test('a merge without all 250 places fails', () => {
+  const places = (count) => Array.from({ length: count }, () => ({ status: 'member' }));
+
+  assert.doesNotThrow(() => checkPlaces([...places(250), { status: 'other' }]));
+  assert.throws(() => checkPlaces([...places(249), { status: 'other' }]), /249 of 250 places/);
+});
+
+// A change of a source file or of the hand-kept list is only on the site once it is in data/countries.json.
+test('data/countries.json is the merge of the files it comes from', async () => {
+  const committed = await readJson(new URL('data/countries.json', ROOT));
+
+  assert.deepEqual(JSON.parse(JSON.stringify(await buildCountries())), committed);
 });

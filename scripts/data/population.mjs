@@ -9,6 +9,7 @@ const url = (lastYear) =>
 // The answer also has regions and the world. Only the codes of a flag are kept.
 export function parsePopulation([meta, rows], flagCodes) {
   check(meta.pages === 1, `World Bank: the answer has ${meta.pages} pages`);
+  check(rows.length === meta.total, `World Bank: ${rows.length} of ${meta.total} rows`);
 
   const known = new Set(flagCodes);
   const records = {};
@@ -24,6 +25,15 @@ export function parsePopulation([meta, rows], flagCodes) {
   }
 
   return Object.fromEntries(Object.entries(records).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+// Every country keeps every year that the old file has.
+export function checkHistory(before, after) {
+  const lost = Object.keys(before).filter((code) =>
+    Object.keys(before[code]).some((year) => after[code]?.[year] === undefined),
+  );
+
+  check(lost.length === 0, `World Bank: ${lost.join(', ')} would lose years. The old file stays.`);
 }
 
 export function validate(records) {
@@ -52,7 +62,9 @@ async function main() {
   );
 
   validate(records);
-  await saveSource('population', records, { lastUpdated: answer[0].lastupdated });
+  await saveSource('population', records, { lastUpdated: answer[0].lastupdated }, (before) =>
+    checkHistory(before, records),
+  );
 }
 
 if (isMain(import.meta.url)) {

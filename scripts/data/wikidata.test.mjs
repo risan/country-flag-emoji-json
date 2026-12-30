@@ -21,6 +21,7 @@ function statement(item, property, value, { rank = 'Normal', start, precision = 
     property: literal(property),
     value: uri(value),
     valueEn: literal(`${value} en`),
+    valueTitle: literal(`${value} en`),
     rank: literal(`http://wikiba.se/ontology#${rank}Rank`),
     ...(start && { start: literal(`${start}T00:00:00Z`), precision: literal(precision) }),
     ...(end && { end: literal(`${end}T00:00:00Z`) }),
@@ -43,9 +44,6 @@ function position(person, id, { start, precision = 11, end, death } = {}) {
 
 const holderRow = (person, id, start) => position(person, id, { start });
 
-// A value with a label in "mul" only.
-const withoutEnglish = (row) => Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'valueEn'));
-
 const holders = (rows) => currentHolders(rows, '2026-12-30').map((holder) => holder.id);
 const office = (value, options) => statement('Q1', 'headOfState', value, { start: '2020-05-01', ...options });
 
@@ -57,18 +55,19 @@ test('a holder needs a start date and no end', () => {
 });
 
 // Seen on Wikidata: the English name of a prime minister was changed to the name of another person.
-test('an English name that shares no word with the other names of the person is replaced', () => {
-  const named = (valueEn, others) => currentHolders([office('Q10', { valueEn, ...others })], '2026-12-30')[0].name.en;
-
-  assert.equal(named('Hugo Chávez', { valueMul: 'Mark Phillips' }), 'Mark Phillips');
-  assert.equal(named('Ben Do', { valueTitle: 'Feleti Teo (politician)', valueMul: 'Teo' }), 'Feleti Teo');
-  assert.equal(
-    named('Pushpa Kamal Dahal', { valueMul: 'Prachanda', valueTitle: 'Pushpa Kamal Dahal' }),
-    'Pushpa Kamal Dahal',
+test('the name of a leader is the title of their article, without the part in brackets', () => {
+  const [holder] = currentHolders(
+    [office('Q10', { valueEn: 'Hugo Chávez', valueId: 'Hugo Chávez', valueTitle: 'Mark Phillips (politician)' })],
+    '2026-12-30',
   );
-  assert.equal(named('Frederik X of Denmark', { valueMul: 'Frederik X' }), 'Frederik X of Denmark');
-  assert.equal(named('Delcy Rodriguez', { valueMul: 'Delcy Rodríguez' }), 'Delcy Rodriguez');
-  assert.equal(named('Han Seong-sook', { valueMul: '한성숙' }), 'Han Seong-sook');
+
+  assert.deepEqual(holder.name, { en: 'Mark Phillips', id: 'Mark Phillips' });
+});
+
+test('a person without an article is not shown, whatever the labels say', () => {
+  const { valueTitle: _, ...without } = office('Q10', { valueMul: 'Ada' });
+
+  assert.deepEqual(holders([without]), []);
 });
 
 test('a preferred statement hides the normal ones, and several current holders all count', () => {
@@ -173,11 +172,42 @@ test('a person with two current statements shows once, since the latest start', 
   }
 });
 
-test('a date is only as exact as Wikidata knows it, and a name in all languages is enough', () => {
-  const [holder] = currentHolders([withoutEnglish(office('Q10', { precision: 9, valueMul: 'Ada' }))], '2026-12-30');
+test('a date is only as exact as Wikidata knows it', () => {
+  const [holder] = currentHolders([office('Q10', { precision: 9 })], '2026-12-30');
 
   assert.equal(holder.since, '2020');
-  assert.deepEqual(holder.name, { en: 'Ada', id: 'Ada' });
+});
+
+test('a position that starts in the future is not open', () => {
+  assert.deepEqual(inOffice([position('Q10', 'Q90', { start: '2027-01-01' })]), []);
+  assert.deepEqual(inOffice([position('Q10', 'Q90', { start: '2026-12-30' })]), ['Q10']);
+});
+
+test('only an entry of the same office that has started shares the office with a later holder', () => {
+  const positions = [position('Q10', 'Q90', { start: '2019' }), position('Q20', 'Q90', { start: '2025' })];
+  const holdersOfOffice = [also('Q20', '2025-05-31')];
+  const government = statement('Q1', 'headOfGovernment', 'Q20', { start: '2025-05-31' });
+  const notStarted = office('Q20', { start: '2027-01-01' });
+  const undated = office('Q20', { start: null });
+
+  for (const entry of [government, notStarted, undated]) {
+    assert.deepEqual(inOffice(positions, [office('Q10'), entry], holdersOfOffice), []);
+  }
+});
+
+test('a capital and a membership that start later do not count yet', () => {
+  const rows = [
+    statement('Q1', 'capital', 'Q20'),
+    statement('Q1', 'capital', 'Q21', { start: '2027-01-01' }),
+    statement('Q1', 'member', 'Q1065', { start: '2027-01-01' }),
+  ];
+  const record = ofQ1(rows, []);
+
+  assert.deepEqual(
+    record.capitals.map((capital) => capital.id),
+    ['Q20'],
+  );
+  assert.equal(record.member, false);
 });
 
 test('every current capital shows with its roles', () => {
@@ -306,6 +336,13 @@ const shown = (records) => records.XX.headOfState.map((holder) => holder.id);
 
 test('the first import shows its leaders at once', () => {
   assert.deepEqual(holdNewLeaders(undefined, country('Q1'), '2026-10-05'), country('Q1'));
+});
+
+test('a country that the old file does not have waits like any other', () => {
+  const first = holdNewLeaders({}, country('Q1'), '2026-10-05');
+
+  assert.deepEqual(shown(first), []);
+  assert.deepEqual(holdNewLeaders(first, country('Q1'), '2026-10-12'), country('Q1'));
 });
 
 test('a new leader waits until the next weekly run finds the same person', () => {

@@ -23,6 +23,8 @@ const COLUMNS = [
   'geonameId',
   'neighbours',
 ];
+// The last one, the FIPS code of an older row, is not used.
+const CELLS = COLUMNS.length + 1;
 const CONTINENTS = ['AF', 'AN', 'AS', 'EU', 'NA', 'OC', 'SA'];
 
 const list = (text) =>
@@ -51,6 +53,10 @@ export function parseCountryInfo(text) {
     }
 
     const cells = line.replace(/\r$/, '').split('\t');
+
+    // A row that was cut off would lose its last fields without a sign.
+    check(cells.length === CELLS, `GeoNames: the row of ${cells[0]} has ${cells.length} cells`);
+
     const row = Object.fromEntries(COLUMNS.map((column, index) => [column, (cells[index] ?? '').trim()]));
 
     records[row.iso2] = {

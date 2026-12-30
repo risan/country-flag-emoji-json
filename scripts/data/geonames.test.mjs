@@ -45,3 +45,9 @@ test('only places with a flag stay, also as neighbours', () => {
 test('a cut-off file is rejected', () => {
   assert.throws(() => validate(records), /GeoNames: \d+ countries/);
 });
+
+test('a row that was cut off is rejected', () => {
+  const row = sample.split('\n').find((line) => line.startsWith('ID\t'));
+
+  assert.throws(() => parseCountryInfo(row.split('\t').slice(0, 9).join('\t')), /ID has 9 cells/);
+});

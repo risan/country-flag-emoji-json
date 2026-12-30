@@ -17,17 +17,36 @@ const downloadEmojiSequences = async () => {
   await fs.writeFile(SEQUENCES_FILE, await res.text());
 };
 
-(async () => {
-  if (process.argv.includes('--clean')) {
-    // data/ also has the country data of the site, so only what this script and build.js write goes.
-    const images = (await fs.readdir('data')).filter((name) => name.startsWith('openmoji-'));
-
-    for (const name of ['emoji-sequences.txt', ...images]) {
-      await fs.rm(`data/${name}`, { recursive: true, force: true });
+// data/ also has the country data of the site, so only what this script and build.js write goes.
+const clean = async (directory = 'data') => {
+  const names = await fs.readdir(directory).catch((error) => {
+    if (error.code === 'ENOENT') {
+      return [];
     }
+
+    throw error;
+  });
+
+  // build.js keeps the images of each OpenMoji version in its own folder.
+  const own = names.filter((name) => name === 'emoji-sequences.txt' || /^openmoji-\d+\.\d+\.\d+$/.test(name));
+
+  for (const name of own) {
+    await fs.rm(`${directory}/${name}`, { recursive: true, force: true });
+  }
+};
+
+const main = async () => {
+  if (process.argv.includes('--clean')) {
+    await clean();
   }
 
   await downloadEmojiSequences();
 
   console.log('✓ Done');
-})();
+};
+
+if (require.main === module) {
+  main();
+}
+
+module.exports = { clean };
