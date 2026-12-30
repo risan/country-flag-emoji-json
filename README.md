@@ -138,10 +138,14 @@ node --test scripts/data/*.test.mjs
 
 A script replaces its file in `data/sources/` only when the new result passes its checks.
 
-A leader is the holder of a current Wikidata statement that has a start date. A new leader waits in
-`data/sources/wikidata.json` (`pending`) and is published when a run at least six days later finds the same one. The
-Wikidata script also stops when a country loses a leader, or when more than 15 leaders change at once. When such a change
-is real, delete `data/sources/wikidata.json` and run it again. That run publishes everything at once.
+A leader shows only when two Wikidata entries agree. The entry of the country (P35 or P6, best rank) names the person
+with a start date and no end date. The person is alive and has that office (P1906 or P1313 of the country) as a position
+held (P39) without an end date. When one person is head of state and head of government, the start date of one entry
+counts for both.
+
+A change waits in `data/sources/wikidata.json` (`pending`) and is published when a run at least six days later finds the
+same. The Wikidata script also stops when more than 15 leaders change at once, or more than 10 offices lose a leader.
+When such a change is real, delete `data/sources/wikidata.json` and run it again. That run publishes everything at once.
 
 ## Generate the files
 

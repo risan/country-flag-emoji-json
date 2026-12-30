@@ -1,4 +1,5 @@
-// Where the data comes from. `file` is the file in data/sources/ that says when it was fetched.
+// Where the data comes from. `file` is the file in data/sources/ that says when it was fetched. The other two have a
+// version: the one of Natural Earth in the world-atlas package, and OPENMOJI_VERSION of scripts/build.js.
 export const SOURCES = [
   {
     id: 'cldr',
@@ -38,6 +39,7 @@ export const SOURCES = [
     url: 'https://github.com/topojson/world-atlas',
     license: null,
     licenseUrl: 'https://www.naturalearthdata.com/about/terms-of-use/',
+    version: '4.1.0',
   },
   {
     id: 'openmoji',
@@ -45,5 +47,6 @@ export const SOURCES = [
     url: 'https://openmoji.org/',
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    version: '17.0.0',
   },
 ];

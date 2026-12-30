@@ -4,6 +4,11 @@ import { PHONE, expect, overflow, test } from './fixtures.js';
 const rows = (page) => page.locator('.tbl tbody tr');
 const names = (page) => page.locator('tbody .item-line a');
 
+async function choose(page, select, option) {
+  await page.locator(select).click();
+  await page.getByRole('option', { name: option }).click();
+}
+
 test('the table lists every country and territory, with its facts', async ({ page, open }) => {
   await open();
   await expect(page.locator('#count')).toHaveText('250 rows');
@@ -11,6 +16,12 @@ test('the table lists every country and territory, with its facts', async ({ pag
   await expect(names(page).first()).toHaveText('Afghanistan');
   await expect(rows(page).first()).toContainText('Kabul');
   await expect(rows(page).first().locator('td:not(.c-main) .sparkline-chart')).toBeVisible();
+});
+
+test('the filter shows its choice before the scripts run', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+
+  expect(html).toMatch(/id="continent"[\s\S]{0,600}>All continents</);
 });
 
 test('the search finds both languages, codes, capitals and currencies', async ({ page, open }) => {
@@ -34,11 +45,13 @@ test('the search finds both languages, codes, capitals and currencies', async ({
 test('the filters and the sorting work, and a shared link restores them', async ({ page, open }) => {
   await open();
   await page.locator('.toolbar .seg button', { hasText: 'Territories' }).click();
-  await page.selectOption('#continent', 'NA');
+  await choose(page, '#continent', 'North America');
   await expect(names(page).first()).toHaveText('Anguilla');
   await page.locator('.tbl th .sort', { hasText: 'Population' }).click();
   await expect(names(page).first()).toHaveText('Puerto Rico');
   await expect(page).toHaveURL('/?status=territory&continent=NA&sort=population&direction=desc');
+
+  await expect(page.locator('#continent')).toHaveText('North America');
 
   await open('/?status=member&sort=population&direction=desc&size=10');
   await expect(rows(page)).toHaveCount(10);
@@ -109,8 +122,8 @@ test('a phone shows cards and a tab bar, sorts by a select, and nothing is wider
     expect(await overflow(page)).toBe(0);
   }
 
-  await page.selectOption('#sort-select', 'area');
+  await choose(page, '#sort-select', 'Area km²');
   await expect(names(page).first()).toHaveText('Russia');
-  await page.locator('.sort-picker button').click();
+  await page.locator('.sort-picker .icon-btn').click();
   await expect(names(page).first()).not.toHaveText('Russia');
 });

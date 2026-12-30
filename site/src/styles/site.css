@@ -46,6 +46,11 @@
   margin-top: var(--s-3);
 }
 
+/* The selects of the toolbar have the corners of the buttons beside them. */
+.grid-explorer .toolbar .grid-select__trigger {
+  border-radius: var(--r-1);
+}
+
 .flag-img {
   flex: none;
   object-fit: contain;

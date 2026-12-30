@@ -1059,32 +1059,7 @@
    "ME",
    "RS"
   ],
-  "headOfState": [
-   {
-    "id": "Q13081568",
-    "name": {
-     "en": "Denis Bećirović",
-     "id": "Denis Bećirović"
-    },
-    "since": "2022-11-16"
-   },
-   {
-    "id": "Q297825",
-    "name": {
-     "en": "Željko Komšić",
-     "id": "Željko Komšić"
-    },
-    "since": "2022-11-16"
-   },
-   {
-    "id": "Q5528031",
-    "name": {
-     "en": "Željka Cvijanović",
-     "id": "Željka Cvijanović"
-    },
-    "since": "2022-11-16"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q387491",
@@ -1138,16 +1113,7 @@
    "en-BB"
   ],
   "neighbours": [],
-  "headOfState": [
-   {
-    "id": "Q9333540",
-    "name": {
-     "en": "Sandra Mason",
-     "id": "Sandra Mason"
-    },
-    "since": "2021-11-30"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q6827147",
@@ -1347,16 +1313,7 @@
     "since": "2022-10-06"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q114835874",
-    "name": {
-     "en": "Apollinaire Joachim Kyélem de Tambèla",
-     "id": "Apollinaire Joachim Kyélem de Tambèla"
-    },
-    "since": "2022-01-23"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "BG",
@@ -1634,16 +1591,7 @@
     "since": "2026-05-24"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q16669148",
-    "name": {
-     "en": "Patrice Talon",
-     "id": "Patrice Talon"
-    },
-    "since": "2016-04-06"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "BL",
@@ -2529,16 +2477,7 @@
     "since": "2019-01-24"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q63967715",
-    "name": {
-     "en": "Ilunga Ilunkamba Sylvestre",
-     "id": "Sylvestre Ilunga"
-    },
-    "since": "2019-09-07"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "CF",
@@ -2602,16 +2541,7 @@
     "since": "2016-03-30"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q88310768",
-    "name": {
-     "en": "Félix Moloua",
-     "id": "Félix Moloua"
-    },
-    "since": "2022-02-07"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "CG",
@@ -2673,16 +2603,7 @@
     "since": "1997-10-25"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q4752077",
-    "name": {
-     "en": "Anatole Collinet Makosso",
-     "id": "Anatole Collinet Makosso"
-    },
-    "since": "2021-05-12"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "CH",
@@ -4711,16 +4632,7 @@
    "fj"
   ],
   "neighbours": [],
-  "headOfState": [
-   {
-    "id": "Q109012733",
-    "name": {
-     "en": "Wiliame Katonivere",
-     "id": "Wiliame Katonivere"
-    },
-    "since": "2021-11-12"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q981549",
@@ -4900,16 +4812,7 @@
    "da-FO"
   ],
   "neighbours": [],
-  "headOfState": [
-   {
-    "id": "Q1004037",
-    "name": {
-     "en": "Frederik X of Denmark",
-     "id": "Frederik X dari Denmark"
-    },
-    "since": "2024-01-14"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q69304565",
@@ -5368,16 +5271,7 @@
     "since": "2022-09-08"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q135400747",
-    "name": {
-     "en": "Lindsay de Sausmarez",
-     "id": "Lindsay de Sausmarez"
-    },
-    "since": "2025-07-01"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "GH",
@@ -5438,16 +5332,7 @@
     "since": "2025-01-07"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q718601",
-    "name": {
-     "en": "Nana Akufo-Addo",
-     "id": "Nana Akufo-Addo"
-    },
-    "since": "2017-01"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "GI",
@@ -5561,16 +5446,7 @@
    "en"
   ],
   "neighbours": [],
-  "headOfState": [
-   {
-    "id": "Q1004037",
-    "name": {
-     "en": "Frederik X of Denmark",
-     "id": "Frederik X dari Denmark"
-    },
-    "since": "2024-01-14"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q16262782",
@@ -5764,16 +5640,7 @@
   ],
   "neighbours": [],
   "headOfState": [],
-  "headOfGovernment": [
-   {
-    "id": "Q2866091",
-    "name": {
-     "en": "Ary Chalus",
-     "id": "Ary Chalus"
-    },
-    "since": "2015-12-18"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "GQ",
@@ -6471,16 +6338,7 @@
   "neighbours": [
    "DO"
   ],
-  "headOfState": [
-   {
-    "id": "Q124846311",
-    "name": {
-     "en": "Transitional Presidential Council",
-     "id": "Dewan Presiden Transisi"
-    },
-    "since": "2024-04-25"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q131140314",
@@ -6646,7 +6504,16 @@
     "since": "2024-10-20"
    }
   ],
-  "headOfGovernment": []
+  "headOfGovernment": [
+   {
+    "id": "Q2107268",
+    "name": {
+     "en": "Prabowo Subianto",
+     "id": "Prabowo Subianto"
+    },
+    "since": "2024-10-20"
+   }
+  ]
  },
  {
   "code": "IE",
@@ -6838,16 +6705,7 @@
     "since": "2022-09-08"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q112577965",
-    "name": {
-     "en": "Chris Thomas",
-     "id": "Chris Thomas"
-    },
-    "since": "2026-10-13"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "IN",
@@ -7331,16 +7189,7 @@
     "since": "2022-09-08"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q12057510",
-    "name": {
-     "en": "Lyndon Farnham",
-     "id": "Lyndon Farnham"
-    },
-    "since": "2024-01-30"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "JM",
@@ -7967,16 +7816,7 @@
     "since": "2011-12-30"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q16905281",
-    "name": {
-     "en": "Pak Thae-song",
-     "id": "Pak Thae-song"
-    },
-    "since": "2024-12"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "KR",
@@ -8033,16 +7873,7 @@
     "since": "2025-06-04"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q55082182",
-    "name": {
-     "en": "Han Seong-sook",
-     "id": "Han Seong-sook"
-    },
-    "since": "2026-07-01"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "KW",
@@ -8475,16 +8306,7 @@
     "since": "1989-11-13"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q129676165",
-    "name": {
-     "en": "Brigitte Haas",
-     "id": "Brigitte Haas"
-    },
-    "since": "2025-04-10"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "LK",
@@ -8559,16 +8381,7 @@
     "since": "2024-09-23"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q98298397",
-    "name": {
-     "en": "Harini Amarasuriya",
-     "id": "Harini Amarasuriya"
-    },
-    "since": "2024-09-24"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "LR",
@@ -8823,16 +8636,7 @@
    "BE",
    "FR"
   ],
-  "headOfState": [
-   {
-    "id": "Q161319",
-    "name": {
-     "en": "Guillaume V, Grand Duke of Luxembourg",
-     "id": "Guillaume, Pewaris Adipati Agung Luksemburg"
-    },
-    "since": "2025-10-03"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q592101",
@@ -9111,16 +8915,7 @@
     "since": "2005-04-06"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q29934395",
-    "name": {
-     "en": "Christophe Mirmand",
-     "id": "Christophe Mirmand"
-    },
-    "since": "2025-07-21"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "MD",
@@ -9310,16 +9105,7 @@
    "SX"
   ],
   "headOfState": [],
-  "headOfGovernment": [
-   {
-    "id": "Q111397019",
-    "name": {
-     "en": "Louis Mussington",
-     "id": "Louis Mussington"
-    },
-    "since": "2022-04-03"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "MG",
@@ -9374,16 +9160,7 @@
     "since": "2025-10-14"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q138678989",
-    "name": {
-     "en": "Mamitiana Rajaonarison",
-     "id": "Mamitiana Rajaonarison"
-    },
-    "since": "2026-03-15"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "MH",
@@ -9642,26 +9419,8 @@
    "BD",
    "IN"
   ],
-  "headOfState": [
-   {
-    "id": "Q3331362",
-    "name": {
-     "en": "Myint Swe",
-     "id": "Myint Swe"
-    },
-    "since": "2021-02-01"
-   }
-  ],
-  "headOfGovernment": [
-   {
-    "id": "Q3462649",
-    "name": {
-     "en": "Min Aung Hlaing",
-     "id": "Min Aung Hlaing"
-    },
-    "since": "2021-02-01"
-   }
-  ]
+  "headOfState": [],
+  "headOfGovernment": []
  },
  {
   "code": "MN",
@@ -9709,16 +9468,7 @@
    "CN",
    "RU"
   ],
-  "headOfState": [
-   {
-    "id": "Q27058418",
-    "name": {
-     "en": "Khurelsukh Ukhnaa",
-     "id": "Ukhnaagiin Khürelsükh"
-    },
-    "since": "2021-06-25"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q110962738",
@@ -10133,16 +9883,7 @@
     "since": "2024-12-06"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q3401447",
-    "name": {
-     "en": "Pravind Jugnauth",
-     "id": "Pravind Jugnauth"
-    },
-    "since": "2017-01-23"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "MV",
@@ -10596,16 +10337,7 @@
   ],
   "neighbours": [],
   "headOfState": [],
-  "headOfGovernment": [
-   {
-    "id": "Q65743450",
-    "name": {
-     "en": "Milakulo Tukumuli",
-     "id": "Milakulo Tukumuli"
-    },
-    "since": "2026-07-31"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "NE",
@@ -10660,16 +10392,7 @@
    "NG",
    "ML"
   ],
-  "headOfState": [
-   {
-    "id": "Q120965176",
-    "name": {
-     "en": "Abdourahamane Tiani",
-     "id": "Omar Tchiani"
-    },
-    "since": "2023-07-28"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q2646711",
@@ -11059,16 +10782,7 @@
     "since": "2023"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q315500",
-    "name": {
-     "en": "Pushpa Kamal Dahal",
-     "id": "Prachanda"
-    },
-    "since": "2022-12-26"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "NR",
@@ -11901,16 +11615,7 @@
     "since": "2022-09-08"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q16215208",
-    "name": {
-     "en": "Shawn Christian",
-     "id": "Shawn Christian"
-    },
-    "since": "2026-01-01"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "PR",
@@ -12357,16 +12062,7 @@
   ],
   "neighbours": [],
   "headOfState": [],
-  "headOfGovernment": [
-   {
-    "id": "Q3142774",
-    "name": {
-     "en": "Huguette Bello",
-     "id": "Huguette Bello"
-    },
-    "since": "2021"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "RO",
@@ -12746,16 +12442,7 @@
     "since": "2015-01-23"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q367825",
-    "name": {
-     "en": "Salman bin Abdulaziz Al Saud",
-     "id": "Salman dari Arab Saudi"
-    },
-    "since": "2015-01-23"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "SB",
@@ -12810,16 +12497,7 @@
     "since": "2022-09-08"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q6180897",
-    "name": {
-     "en": "Jeremiah Manele",
-     "id": "Jeremiah Manele"
-    },
-    "since": "2024-05-02"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "SC",
@@ -12937,26 +12615,8 @@
    "LY",
    "CF"
   ],
-  "headOfState": [
-   {
-    "id": "Q63111184",
-    "name": {
-     "en": "Abdel Fattah al-Burhan",
-     "id": "Abdul Fattah al-Burhan"
-    },
-    "since": "2019-04-12"
-   }
-  ],
-  "headOfGovernment": [
-   {
-    "id": "Q27654948",
-    "name": {
-     "en": "Abdalla Hamdok",
-     "id": "Abdalla Hamdok"
-    },
-    "since": "2019-08-21"
-   }
-  ]
+  "headOfState": [],
+  "headOfGovernment": []
  },
  {
   "code": "SE",
@@ -13371,16 +13031,7 @@
     "since": "2018-04-04"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q23728768",
-    "name": {
-     "en": "David Sengeh",
-     "id": "David Sengeh"
-    },
-    "since": "2023"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "SM",
@@ -13426,24 +13077,7 @@
   "neighbours": [
    "IT"
   ],
-  "headOfState": [
-   {
-    "id": "Q1353628",
-    "name": {
-     "en": "Italo Righi",
-     "id": "Italo Righi"
-    },
-    "since": "2025-04-01"
-   },
-   {
-    "id": "Q57546",
-    "name": {
-     "en": "Denise Bronzetti",
-     "id": "Denise Bronzetti"
-    },
-    "since": "2025-04-01"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": []
  },
  {
@@ -13718,7 +13352,16 @@
     "since": "2011-07-09"
    }
   ],
-  "headOfGovernment": []
+  "headOfGovernment": [
+   {
+    "id": "Q57315",
+    "name": {
+     "en": "Salva Kiir Mayardit",
+     "id": "Salva Kiir Mayardit"
+    },
+    "since": "2011-07-09"
+   }
+  ]
  },
  {
   "code": "ST",
@@ -14372,16 +14015,7 @@
     "since": "2016-10-13"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q13026319",
-    "name": {
-     "en": "Paetongtarn Shinawatra",
-     "id": "Peatongtarn Shinawatra"
-    },
-    "since": "2024-08-16"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "TJ",
@@ -15104,7 +14738,16 @@
     "since": "2021-03-19"
    }
   ],
-  "headOfGovernment": []
+  "headOfGovernment": [
+   {
+    "id": "Q16193885",
+    "name": {
+     "en": "Samia Suluhu Hassan",
+     "id": "Samia Suluhu"
+    },
+    "since": "2021-03-19"
+   }
+  ]
  },
  {
   "code": "UA",
@@ -15504,16 +15147,7 @@
     "since": "2016-09-08"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q57808",
-    "name": {
-     "en": "Shavkat Mirziyoyev",
-     "id": "Shavkat Mirziyayev"
-    },
-    "since": "2016-12-14"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "VA",
@@ -15928,16 +15562,7 @@
     "since": "2022-07-23"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q16190741",
-    "name": {
-     "en": "Bob Loughman",
-     "id": "Bob Loughman"
-    },
-    "since": "2020-04-20"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "WF",
@@ -16039,24 +15664,7 @@
     "since": "2017-07-21"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q5446290",
-    "name": {
-     "en": "Fiamē Naomi Mataʻafa",
-     "id": "Naomi Mataʻafa"
-    },
-    "since": "2021-05-24"
-   },
-   {
-    "id": "Q57723",
-    "name": {
-     "en": "Tuilaʻepa Saʻilele Malielegaoi",
-     "id": "Tuilaepa Aiono Sailele Malielegaoi"
-    },
-    "since": "1998-11-23"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "XK",
@@ -16104,16 +15712,7 @@
    "MK",
    "ME"
   ],
-  "headOfState": [
-   {
-    "id": "Q124608726",
-    "name": {
-     "en": "Justina Shiroka Pula",
-     "id": "Justina Shiroka Pula"
-    },
-    "since": "2026-10-07"
-   }
-  ],
+  "headOfState": [],
   "headOfGovernment": [
    {
     "id": "Q441633",
@@ -16199,16 +15798,7 @@
     "since": "2022-04-07"
    }
   ],
-  "headOfGovernment": [
-   {
-    "id": "Q68837007",
-    "name": {
-     "en": "Salem Saleh bin Braik",
-     "id": "Salem Saleh bin Braik"
-    },
-    "since": "2025-05-03"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "YT",
@@ -16253,16 +15843,7 @@
   ],
   "neighbours": [],
   "headOfState": [],
-  "headOfGovernment": [
-   {
-    "id": "Q63765801",
-    "name": {
-     "en": "Ben Issa Ousseni",
-     "id": "Ben Issa Ousseni"
-    },
-    "since": "2021-07-01"
-   }
-  ]
+  "headOfGovernment": []
  },
  {
   "code": "ZA",

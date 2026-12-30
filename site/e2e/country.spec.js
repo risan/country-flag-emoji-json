@@ -58,6 +58,20 @@ test('leaders show with their start date and the date of the data', async ({ pag
   await expect(page.getByText(/^From Wikidata, as of /)).toBeVisible();
 });
 
+test('an office without a proven holder says that Wikidata has no clear current entry', async ({ page }) => {
+  const countries = JSON.parse(await readFile(new URL('../../data/countries.json', import.meta.url), 'utf8'));
+  const half = countries.find(
+    ({ status, headOfState, headOfGovernment }) =>
+      status === 'member' && headOfState.length > 0 && headOfGovernment.length === 0,
+  );
+
+  await page.goto(`/country/${half.code.toLowerCase()}/`);
+  await expect(fact(page, 'Head of government')).toHaveText('Wikidata has no clear current entry.');
+
+  await page.goto('/country/aq/');
+  await expect(page.getByText('Wikidata has no clear current entry.')).toHaveCount(2);
+});
+
 test('a phone has one column, and a country without a shape a ring', async ({ page }) => {
   await page.setViewportSize(PHONE);
 

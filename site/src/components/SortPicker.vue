@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import GridSelect from './GridSelect.vue';
 import { icon } from '../lib/icons.js';
 
 // Sorts the list on a phone, where the table has no head.
@@ -12,17 +13,26 @@ const props = defineProps({
 });
 
 const sorting = computed(() => props.table.getState().sorting[0] ?? { id: '', desc: false });
+// A choice of the list cannot be an empty string, so "none" stands for the order without a choice.
+const choices = computed(() => props.options.map(({ id, label }) => ({ value: id || 'none', label })));
 
-function choose(id) {
+function choose(value) {
+  const id = value === 'none' ? '' : value;
+
   props.table.setSorting(id ? [{ id, desc: Boolean(props.table.getColumn(id).columnDef.sortDescFirst) }] : []);
 }
 </script>
 
 <template>
   <div class="sort-picker">
-    <select id="sort-select" :aria-label="labels.sortBy" :value="sorting.id" @change="choose($event.target.value)">
-      <option v-for="option in options" :key="option.id" :value="option.id">{{ option.label }}</option>
-    </select>
+    <GridSelect
+      id="sort-select"
+      compact
+      :label="labels.sortBy"
+      :options="choices"
+      :model-value="sorting.id || 'none'"
+      @update:model-value="choose"
+    />
     <button
       v-if="sorting.id"
       type="button"

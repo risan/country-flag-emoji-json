@@ -34,6 +34,8 @@ const props = withDefaults(
 const value = defineModel<string>({ required: true });
 const open = ref(false);
 const labelId = computed(() => `${props.id}-label`);
+// Reka knows the label of a choice only in the browser, so the first HTML would show an empty button.
+const chosen = computed(() => props.options.find((option) => option.value === value.value)?.label);
 </script>
 
 <template>
@@ -51,7 +53,7 @@ const labelId = computed(() => `${props.id}-label`);
         :aria-labelledby="props.compact ? undefined : labelId"
         @click="open = open || $event.detail === 0"
       >
-        <SelectValue class="grid-select__value" />
+        <SelectValue class="grid-select__value">{{ chosen }}</SelectValue>
 
         <svg aria-hidden="true" class="grid-select__chevron" viewBox="0 0 16 16" fill="none">
           <path

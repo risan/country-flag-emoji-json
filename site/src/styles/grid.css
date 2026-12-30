@@ -312,7 +312,7 @@
   align-items: center;
   gap: var(--s-2);
 }
-.sort-picker select {
+.sort-picker .grid-select__trigger {
   max-width: 150px;
 }
 .grid-explorer .tbl .sort {
@@ -546,7 +546,8 @@
     order: 3;
     flex: 1 1 100%;
   }
-  .sort-picker select {
+  .sort-picker .grid-select,
+  .sort-picker .grid-select__trigger {
     flex: 1;
     max-width: none;
   }

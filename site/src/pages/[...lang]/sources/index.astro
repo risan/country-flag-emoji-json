@@ -39,7 +39,7 @@ const USES = {
             <tr id={source.id}>
               <td><a href={source.url} rel="noopener">{source.name}</a></td>
               <td class="uses">{USES[source.id]}</td>
-              <td class="nowrap">{source.file ? formatDate(SOURCE_FILES[source.file].retrieved, locale) : '–'}</td>
+              <td class="nowrap">{source.file ? formatDate(SOURCE_FILES[source.file].retrieved, locale) : m.source_version({ version: source.version })}</td>
               <td class="nowrap"><a href={source.licenseUrl} rel="noopener">{source.license ?? m.public_domain()}</a></td>
             </tr>
           ))}
@@ -72,6 +72,9 @@ const USES = {
   @media (max-width: 599px) {
     .tbl thead {
       position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
       clip-path: inset(50%);
     }
 

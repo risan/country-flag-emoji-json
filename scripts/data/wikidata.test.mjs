@@ -8,6 +8,7 @@ import {
   holdNewLeaders,
   pickItems,
   validate,
+  withRetry,
 } from './wikidata.mjs';
 
 const uri = (id) => ({ value: `http://www.wikidata.org/entity/${id}` });
@@ -24,6 +25,18 @@ function statement(item, property, value, { rank = 'Normal', start, precision = 
     ...(start && { start: literal(`${start}T00:00:00Z`), precision: literal(precision) }),
     ...(end && { end: literal(`${end}T00:00:00Z`) }),
     ...Object.fromEntries(Object.entries(rest).map(([key, text]) => [key, literal(text)])),
+  };
+}
+
+const officeRow = (item, property, id) => ({ item: uri(item), property: literal(property), office: uri(id) });
+
+// A "position held" statement on the entry of a person.
+function position(person, id, { end, death } = {}) {
+  return {
+    person: uri(person),
+    office: uri(id),
+    ...(end && { end: literal(`${end}T00:00:00Z`) }),
+    ...(death && { death: literal(`${death}T00:00:00Z`) }),
   };
 }
 
@@ -58,6 +71,46 @@ test('an English name that shares no word with the other names of the person is 
 test('a preferred statement hides the normal ones, and several current holders all count', () => {
   assert.deepEqual(holders([office('Q10'), office('Q11', { rank: 'Preferred' })]), ['Q11']);
   assert.deepEqual(holders([office('Q12'), office('Q11')]), ['Q11', 'Q12']);
+});
+
+// Q1 has the offices Q90 (head of state) and Q91 (head of government).
+const OFFICE_ROWS = [officeRow('Q1', 'headOfState', 'Q90'), officeRow('Q1', 'headOfGovernment', 'Q91')];
+const ofQ1 = (statements, positions) =>
+  buildRecords({ XX: { item: 'Q1', partOf: null } }, statements, OFFICE_ROWS, positions, '2026-12-30').XX;
+const inOffice = (positions, statements = [office('Q10')]) =>
+  ofQ1(statements, positions).headOfState.map((holder) => holder.id);
+
+test('a leader also needs a position on their own entry, without an end, and must be alive', () => {
+  assert.deepEqual(inOffice([position('Q10', 'Q90')]), ['Q10']);
+  assert.deepEqual(inOffice([]), []);
+  assert.deepEqual(inOffice([position('Q10', 'Q91')]), []);
+  assert.deepEqual(inOffice([position('Q10', 'Q90', { end: '2021-01-01' })]), []);
+  assert.deepEqual(inOffice([position('Q10', 'Q90', { death: '2025-01-01' })]), []);
+  // An earlier term that ended does not hide the current one.
+  assert.deepEqual(inOffice([position('Q10', 'Q90', { end: '2019-01-01' }), position('Q10', 'Q90')]), ['Q10']);
+});
+
+test('a normal statement does not replace a preferred one that is not proven', () => {
+  const statements = [office('Q10'), office('Q11', { rank: 'Preferred' })];
+
+  assert.deepEqual(inOffice([position('Q10', 'Q90')], statements), []);
+});
+
+test('one person in both offices takes the start date from the entry that has one', () => {
+  const positions = [position('Q10', 'Q90'), position('Q10', 'Q91')];
+  const government = (options) => statement('Q1', 'headOfGovernment', 'Q10', options);
+  const dated = ofQ1([office('Q10', { start: '2024-10-20' }), government({})], positions);
+
+  assert.equal(dated.headOfState[0].since, '2024-10-20');
+  assert.equal(dated.headOfGovernment[0].since, '2024-10-20');
+
+  const reverse = ofQ1([office('Q10', { start: null }), government({ start: '2019', precision: 9 })], positions);
+
+  assert.equal(reverse.headOfState[0].since, '2019');
+
+  const neither = ofQ1([office('Q10', { start: null }), government({})], positions);
+
+  assert.deepEqual([neither.headOfState, neither.headOfGovernment], [[], []]);
 });
 
 test('a person with two current statements shows once, since the latest start', () => {
@@ -140,6 +193,8 @@ test('the UN seat of the Kingdom of Denmark counts for Denmark, its offices do n
       statement('Q756617', 'headOfState', 'Q10', { start: '2020-01-01' }),
       statement('Q35', 'headOfGovernment', 'Q11', { start: '2020-01-01' }),
     ],
+    [officeRow('Q35', 'headOfState', 'Q90'), officeRow('Q35', 'headOfGovernment', 'Q91')],
+    [position('Q10', 'Q90'), position('Q11', 'Q91')],
     '2026-12-30',
   );
 
@@ -158,15 +213,42 @@ test('15 new leaders pass, 16 do not', () => {
   assert.throws(() => checkLeaderDiff(leaders(16, 'old'), leaders(16, 'new')), /would change 16 leaders/);
 });
 
-test('one lost leader stops the run, also one of several', () => {
-  const two = { SM: { headOfState: [{ id: 'Q1' }, { id: 'Q2' }] } };
+const one = (count) => leaders(count, 'Q');
+const none = (count) =>
+  Object.fromEntries(Array.from({ length: count }, (_, index) => [`C${index}`, { headOfState: [] }]));
+const kept = (count, lost) => ({ ...one(count), ...none(lost) });
 
-  assert.throws(
-    () => checkLeaderDiff(two, { SM: { headOfState: [{ id: 'Q1' }] } }),
-    /would lose a leader: SM headOfState/,
+test('a single loss is normal, more than 10 at once stop the run', () => {
+  assert.doesNotThrow(() => checkLeaderDiff(one(20), kept(20, 1)));
+  assert.doesNotThrow(() => checkLeaderDiff(one(20), kept(20, 10)));
+  assert.throws(() => checkLeaderDiff(one(20), kept(20, 11)), /would lose 11 leaders/);
+});
+
+test('a gateway error or a timeout is asked once more, other errors are not', async () => {
+  const failing = (error) => {
+    let calls = 0;
+    const request = async () => {
+      calls += 1;
+
+      if (calls === 1) {
+        throw error;
+      }
+
+      return calls;
+    };
+
+    return withRetry(request, 0);
+  };
+
+  assert.equal(await failing(new Error('https://example.org: HTTP 502')), 2);
+  assert.equal(await failing(new DOMException('too slow', 'TimeoutError')), 2);
+  // What fetch throws when the connection itself times out.
+  assert.equal(await failing(new TypeError('fetch failed', { cause: { code: 'ETIMEDOUT' } })), 2);
+  await assert.rejects(failing(new Error('https://example.org: HTTP 400')), /HTTP 400/);
+  await assert.rejects(
+    withRetry(() => Promise.reject(new Error('https://example.org: HTTP 502')), 0),
+    /HTTP 502/,
   );
-  assert.throws(() => checkLeaderDiff(two, {}), /would lose a leader/);
-  assert.doesNotThrow(() => checkLeaderDiff({}, two));
 });
 
 const country = (...ids) => ({ XX: { headOfState: ids.map((id) => ({ id })), headOfGovernment: [] } });
@@ -199,6 +281,14 @@ test('a change that is gone in the next run never shows', () => {
 
   assert.deepEqual(shown(another), ['Q1']);
   assert.deepEqual(shown(holdNewLeaders(another, country('Q3'), '2026-10-19')), ['Q3']);
+});
+
+test('a lost leader also waits a week, and stays when it is back in the next run', () => {
+  const first = holdNewLeaders(country('Q1'), country(), '2026-10-05');
+
+  assert.deepEqual(shown(first), ['Q1']);
+  assert.deepEqual(holdNewLeaders(first, country('Q1'), '2026-10-12'), country('Q1'));
+  assert.deepEqual(holdNewLeaders(first, country(), '2026-10-12'), country());
 });
 
 test('a change that already waits does not count again', () => {

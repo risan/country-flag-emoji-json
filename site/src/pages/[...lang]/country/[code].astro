@@ -111,30 +111,23 @@ const population = country.population;
         </dd>
       </dl>
 
-      {country.status !== 'territory' || leaders.length > 0 ? (
-        <section class="section">
-          <h2 class="section-title">{m.leaders_title()}</h2>
-          {leaders.length > 0 ? (
+      <section class="section">
+        <h2 class="section-title">{m.leaders_title()}</h2>
+        <dl class="kv">
+          {leaders.map((row) => (
             <>
-              <dl class="kv">
-                {leaders.map((row) => (
-                  <>
-                    <dt>{officeNames[row.office]}</dt>
-                    <dd>
-                      {row.holders.map((holder) => (
-                        <div>{holder.name[locale]} <span class="muted">{m.since({ date: formatDate(holder.since, locale) })}</span></div>
-                      ))}
-                    </dd>
-                  </>
+              <dt>{officeNames[row.office]}</dt>
+              <dd>
+                {row.holders.length === 0 && <span class="muted">{m.leaders_none()}</span>}
+                {row.holders.map((holder) => (
+                  <div>{holder.name[locale]} <span class="muted">{m.since({ date: formatDate(holder.since, locale) })}</span></div>
                 ))}
-              </dl>
-              <p class="muted small">{m.leaders_source({ date: formatDate(SOURCE_FILES.wikidata.retrieved, locale) })}</p>
+              </dd>
             </>
-          ) : (
-            <p class="muted small">{m.leaders_none()}</p>
-          )}
-        </section>
-      ) : null}
+          ))}
+        </dl>
+        <p class="muted small">{m.leaders_source({ date: formatDate(SOURCE_FILES.wikidata.retrieved, locale) })}</p>
+      </section>
     </div>
 
     <div class="side">

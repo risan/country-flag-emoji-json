@@ -11,7 +11,15 @@ test('one person in both offices is one row, two people are two', () => {
   assert.deepEqual(offices({ headOfState: [ada], headOfGovernment: [ben] }), ['state', 'government']);
 });
 
-test('an office without a holder has no row', () => {
-  assert.deepEqual(offices({ headOfState: [ada, ben], headOfGovernment: [] }), ['state']);
-  assert.deepEqual(offices({ headOfState: [], headOfGovernment: [] }), []);
+test('both offices have a row, also the one without a holder', () => {
+  const rows = leaderRows({ headOfState: [ada, ben], headOfGovernment: [] });
+
+  assert.deepEqual(
+    rows.map((row) => [row.office, row.holders.length]),
+    [
+      ['state', 2],
+      ['government', 0],
+    ],
+  );
+  assert.deepEqual(offices({ headOfState: [], headOfGovernment: [] }), ['state', 'government']);
 });

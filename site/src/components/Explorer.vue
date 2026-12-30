@@ -5,6 +5,7 @@ import { getCoreRowModel, getPaginationRowModel, getSortedRowModel, useVueTable 
 import CountryCell from './CountryCell.vue';
 import GridIntro from './GridIntro.vue';
 import GridPager from './GridPager.vue';
+import GridSelect from './GridSelect.vue';
 import SegFilter from './SegFilter.vue';
 import SortButton from './SortButton.vue';
 import SortPicker from './SortPicker.vue';
@@ -43,6 +44,12 @@ const filtered = computed(() =>
       (continent.value === '' || country.continent === continent.value),
   ),
 );
+
+// A choice of the list cannot be an empty string.
+const continentOptions = [
+  { value: 'all', label: labels.continentAll },
+  ...Object.entries(labels.continents).map(([value, label]) => ({ value, label })),
+];
 
 const collator = new Intl.Collator(intlLocale(locale));
 const byText = (a, b, id) => collator.compare(a.getValue(id), b.getValue(id));
@@ -307,10 +314,15 @@ onUnmounted(() => {
       <div class="toolbar">
         <span id="count" class="result-count" aria-live="polite">{{ countLabel }}</span>
         <SegFilter v-model="status" :options="labels.statusFilters" :label="labels.status" />
-        <select id="continent" v-model="continent" class="toolbar-item" :aria-label="labels.continent">
-          <option value="">{{ labels.continentAll }}</option>
-          <option v-for="(name, code) in labels.continents" :key="code" :value="code">{{ name }}</option>
-        </select>
+        <GridSelect
+          id="continent"
+          class="toolbar-item"
+          compact
+          :label="labels.continent"
+          :options="continentOptions"
+          :model-value="continent || 'all'"
+          @update:model-value="continent = $event === 'all' ? '' : $event"
+        />
         <SortPicker :class="{ 'is-needed': isSortHidden }" :table="table" :options="sortOptions" :labels="labels" />
         <div class="toolbar-actions">
           <PopoverRoot>
@@ -450,7 +462,8 @@ onUnmounted(() => {
   }
 }
 @media (max-width: 719px) {
-  .toolbar .toolbar-item {
+  .toolbar .toolbar-item,
+  .toolbar .toolbar-item :deep(.grid-select__trigger) {
     flex: 1 1 100%;
   }
 }

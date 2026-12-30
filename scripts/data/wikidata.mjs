@@ -1,4 +1,5 @@
 // Leaders, capitals and UN membership from Wikidata (CC0).
+import { setTimeout } from 'node:timers/promises';
 import { check, fetchJson, isMain, readFlags, readJsonIfPresent, saveSource, sourceUrl, today } from './common.mjs';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
@@ -7,6 +8,9 @@ const UNITED_NATIONS = 'Q1065';
 const ALIASES = { Q756617: 'DK' };
 const OFFICES = { headOfState: 'P35', headOfGovernment: 'P6' };
 const MAX_LEADER_CHANGES = 15;
+const MAX_LOST_LEADERS = 10;
+// One query for all persons times out.
+const PERSONS_PER_QUERY = 100;
 // Six days and not seven, because a weekly run does not start at the same minute each time.
 const WAIT_DAYS = 6;
 
@@ -44,6 +48,22 @@ const statementsQuery = (items) => `SELECT ?item ?property ?statement ?rank ?val
     ?role rdfs:label ?roleEn FILTER(LANG(?roleEn) = "en")
     OPTIONAL { ?role rdfs:label ?roleId FILTER(LANG(?roleId) = "id") }
   }
+}`;
+
+// Which items are the offices of the head of state and of the head of government of each country.
+const officesQuery = (items) => `SELECT ?item ?property ?office WHERE {
+  VALUES ?item { ${items.map((item) => `wd:${item}`).join(' ')} }
+  VALUES (?property ?claim) { ("headOfState" wdt:P1906) ("headOfGovernment" wdt:P1313) }
+  ?item ?claim ?office
+}`;
+
+// The positions on the entry of each person, and whether that person has died.
+const positionsQuery = (persons) => `SELECT ?person ?office ?end ?death WHERE {
+  VALUES ?person { ${persons.map((person) => `wd:${person}`).join(' ')} }
+  ?person p:P39 ?held . ?held ps:P39 ?office ; wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?held pq:P582 ?end }
+  OPTIONAL { ?person wdt:P570 ?death }
 }`;
 
 const value = (binding, key) => binding[key]?.value;
@@ -127,15 +147,26 @@ function holderName(statement) {
   return { en: others[0], id: value(statement, 'valueId') ?? others[0] };
 }
 
-// The holders of the current statements that say since when. A reference is not needed: many current entries have none.
+// The statements of one office that are of the best rank and have no end.
+const current = (statements) => bestRank(statements).filter((statement) => !statement.end);
+
+// One person in both offices often has a start date on only one of the two entries, and it counts for both.
+function withStart(statements, others) {
+  return statements.flatMap((statement) => {
+    if (statement.start) {
+      return [statement];
+    }
+
+    return others
+      .filter((other) => other.start && value(other, 'value') === value(statement, 'value'))
+      .map(({ start, precision }) => ({ ...statement, start, precision }));
+  });
+}
+
 export function currentHolders(statements, date = today()) {
-  const holders = bestRank(statements)
+  const holders = current(statements)
     .filter(
-      (statement) =>
-        !statement.end &&
-        statement.start &&
-        value(statement, 'start').slice(0, 10) <= date &&
-        names(statement, 'value').en,
+      (statement) => statement.start && value(statement, 'start').slice(0, 10) <= date && names(statement, 'value').en,
     )
     // A person can have two current statements, such as one for each term. The latest start wins.
     .sort((a, b) => value(a, 'start').localeCompare(value(b, 'start')))
@@ -187,7 +218,9 @@ export function currentCapitals(statements) {
   return [...capitals.values()].sort((a, b) => a.name.en.localeCompare(b.name.en));
 }
 
-export function buildRecords(items, bindings, date = today()) {
+// Anyone can edit Wikidata, so a leader needs two entries that agree: the country names the person, and the person has
+// that office as a current position and is alive.
+export function buildRecords(items, bindings, offices, positions, date = today()) {
   const codeOfItem = new Map([
     ...Object.entries(items).map(([code, { item }]) => [item, code]),
     ...Object.entries(ALIASES),
@@ -200,6 +233,21 @@ export function buildRecords(items, bindings, date = today()) {
     return ALIASES[entity(value(binding, 'item'))] && property !== 'member' ? 'ignored' : `${code} ${property}`;
   });
   const of = (code, property) => statements.get(`${code} ${property}`) ?? [];
+  const officesOf = Map.groupBy(
+    offices,
+    (row) => `${codeOfItem.get(entity(value(row, 'item')))} ${value(row, 'property')}`,
+  );
+  const held = new Set(
+    positions.filter((row) => !row.end && !row.death).map((row) => `${value(row, 'person')} ${value(row, 'office')}`),
+  );
+  const leaders = (code, office, other) => {
+    const own = officesOf.get(`${code} ${office}`) ?? [];
+    const proven = withStart(current(of(code, office)), current(of(code, other))).filter((statement) =>
+      own.some((row) => held.has(`${value(statement, 'value')} ${value(row, 'office')}`)),
+    );
+
+    return currentHolders(proven, date);
+  };
 
   return Object.fromEntries(
     Object.keys(items)
@@ -209,8 +257,8 @@ export function buildRecords(items, bindings, date = today()) {
         {
           member: of(code, 'member').some((statement) => !statement.end),
           partOf: items[code].partOf,
-          headOfState: currentHolders(of(code, 'headOfState'), date),
-          headOfGovernment: currentHolders(of(code, 'headOfGovernment'), date),
+          headOfState: leaders(code, 'headOfState', 'headOfGovernment'),
+          headOfGovernment: leaders(code, 'headOfGovernment', 'headOfState'),
           capitals: currentCapitals(of(code, 'capital')),
         },
       ]),
@@ -255,7 +303,7 @@ export function holdNewLeaders(old, records, date = today()) {
   );
 }
 
-// The offices where this run finds other holders than before, and those that have fewer holders than the published ones.
+// The offices where this run finds other holders than before, and among them those with fewer holders than published.
 function leaderDiff(before, after) {
   const changed = [];
   const lost = [];
@@ -270,10 +318,10 @@ function leaderDiff(before, after) {
       // A change that already waits was counted by the run that found it.
       if (![ids(published), ids(seen)].includes(ids(now))) {
         changed.push(`${code} ${office}`);
-      }
 
-      if (now.length < published.length) {
-        lost.push(`${code} ${office}`);
+        if (now.length < published.length) {
+          lost.push(`${code} ${office}`);
+        }
       }
     }
   }
@@ -281,12 +329,15 @@ function leaderDiff(before, after) {
   return { changed, lost };
 }
 
-// Wrong edits and broken answers look like many changes at once. A real loss is rare, and a person can accept it by
-// deleting data/sources/wikidata.json before the next run.
+// Wrong edits and broken answers look like many changes at once. A person can accept a real wave of changes by deleting
+// data/sources/wikidata.json before the next run.
 export function checkLeaderDiff(before, after) {
   const { changed, lost } = leaderDiff(before, after);
 
-  check(lost.length === 0, `Wikidata: would lose a leader: ${lost.join(', ')}. The old file stays.`);
+  check(
+    lost.length <= MAX_LOST_LEADERS,
+    `Wikidata: would lose ${lost.length} leaders: ${lost.join(', ')}. The old file stays.`,
+  );
   check(
     changed.length <= MAX_LEADER_CHANGES,
     `Wikidata: would change ${changed.length} leaders: ${changed.join(', ')}. The old file stays.`,
@@ -306,14 +357,51 @@ export function validate(records) {
   check(withState >= 150, `Wikidata: only ${withState} countries have a head of state`);
 }
 
+// The query service answers with a gateway error or too slowly now and then. A query that runs out of time can also
+// stop in the middle of its answer.
+export async function withRetry(request, pause = 10_000) {
+  try {
+    return await request();
+  } catch (error) {
+    const isPassing =
+      error.name === 'TimeoutError' ||
+      error.name === 'SyntaxError' ||
+      // What fetch reports when the connection itself times out.
+      /TIMEDOUT|TIMEOUT/.test(error.cause?.code) ||
+      /HTTP 50[0234]$/.test(error.message);
+
+    if (!isPassing) {
+      throw error;
+    }
+
+    console.warn(`Wikidata: ${error.message}, asking once more`);
+    await setTimeout(pause);
+
+    return request();
+  }
+}
+
 async function ask(query) {
-  const answer = await fetchJson(ENDPOINT, {
-    body: new URLSearchParams({ query }),
-    headers: { Accept: 'application/sparql-results+json' },
-  });
+  const answer = await withRetry(() =>
+    fetchJson(ENDPOINT, {
+      body: new URLSearchParams({ query }),
+      headers: { Accept: 'application/sparql-results+json' },
+    }),
+  );
 
   return answer.results.bindings;
 }
+
+// The items that the current statements name as a head of state or of government.
+const namedPersons = (statements) => [
+  ...new Set(
+    statements
+      .filter((statement) => Object.hasOwn(OFFICES, value(statement, 'property')) && !statement.end)
+      .map((statement) => entity(value(statement, 'value')))
+      // "Unknown value" is not an item and would break the query.
+      .filter((id) => /^Q\d+$/.test(id)),
+  ),
+];
 
 async function main() {
   const flags = await readFlags();
@@ -321,10 +409,16 @@ async function main() {
     await ask(ITEMS_QUERY),
     flags.map((flag) => flag.code),
   );
-  const statements = await ask(
-    statementsQuery([...Object.values(items).map(({ item }) => item), ...Object.keys(ALIASES)]),
-  );
-  const records = buildRecords(items, statements);
+  const countries = Object.values(items).map(({ item }) => item);
+  const statements = await ask(statementsQuery([...countries, ...Object.keys(ALIASES)]));
+  const persons = namedPersons(statements);
+  const positions = [];
+
+  for (let start = 0; start < persons.length; start += PERSONS_PER_QUERY) {
+    positions.push(...(await ask(positionsQuery(persons.slice(start, start + PERSONS_PER_QUERY)))));
+  }
+
+  const records = buildRecords(items, statements, await ask(officesQuery(countries)), positions);
   const old = await readJsonIfPresent(sourceUrl('wikidata'));
 
   validate(records);
