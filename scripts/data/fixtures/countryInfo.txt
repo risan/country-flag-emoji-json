@@ -1,0 +1,17 @@
+#
+#ISO	ISO3	ISO-Numeric	fips	Country	Capital	Area(in sq km)	Population	Continent	tld	CurrencyCode	CurrencyName	Phone	Postal Code Format	Postal Code Regex	Languages	geonameid	neighbours	EquivalentFipsCode
+AQ	ATA	010	AY	Antarctica		14000000	0	AN	.aq							6697173		
+AX	ALA	248		Aland Islands	Mariehamn	1580	26711	EU	.ax	EUR	Euro	+358-18	#####	^(?:FI)*(\d{5})$	sv-AX	661882		FI
+CA	CAN	124	CA	Canada	Ottawa	9984670	41651653	NA	.ca	CAD	Dollar	1	@#@ #@#	^([ABCEGHJKLMNPRSTVXY]\d[ABCEGHJKLMNPRSTVWXYZ]) ?(\d[ABCEGHJKLMNPRSTVWXYZ]\d)$ 	en-CA,fr-CA,iu	6251999	US	
+CU	CUB	192	CU	Cuba	Havana	110860	10937203	NA	.cu	CUP	Peso	53	CP #####	^(?:CP)*(\d{5})$	es-CU,pap	3562981	US	
+DO	DOM	214	DR	Dominican Republic	Santo Domingo	48730	11520487	NA	.do	DOP	Peso	+1-809 and 1-829	#####	^(\d{5})$	es-DO	3508796	HT	
+ID	IDN	360	ID	Indonesia	Jakarta	1919440	285721236	AS	.id	IDR	Rupiah	62	#####	^(\d{5})$	id,en,nl,jv	1643084	PG,TL,MY	
+XK	XKX	0	KV	Kosovo	Pristina	10908	1576876	EU		EUR	Euro		#####	^(\d{5})$	sq,sr	831053	RS,AL,MK,ME	
+MX	MEX	484	MX	Mexico	Mexico City	1972550	131946900	NA	.mx	MXN	Peso	52	#####	^(\d{5})$	es-MX	3996063	GT,US,BZ	
+MY	MYS	458	MY	Malaysia	Kuala Lumpur	329750	35977838	AS	.my	MYR	Ringgit	60	#####	^(\d{5})$	ms-MY,en,zh,ta,te,ml,pa,th	1733045	BN,TH,ID	
+NA	NAM	516	WA	Namibia	Windhoek	825418	3092816	AF	.na	NAD	Dollar	264	#####	^(\d{5})$	en-NA,af,de,hz,naq	3355338	ZA,BW,ZM,AO	
+PG	PNG	598	PP	Papua New Guinea	Port Moresby	462840	10762817	OC	.pg	PGK	Kina	675	###	^(\d{3})$	en-PG,ho,meu,tpi	2088628	ID	
+TL	TLS	626	TT	Timor Leste	Dili	15007	1418517	OC	.tl	USD	Dollar	670	TL#####	^(?:TL)*(\d{5})$	tet,pt-TL,id,en	1966436	ID	
+US	USA	840	US	United States	Washington	9629091	341784857	NA	.us	USD	Dollar	1	#####-####	^\d{5}(-\d{4})?$	en-US,es-US,haw,fr	6252001	CA,MX,CU	
+ZA	ZAF	710	SF	South Africa	Pretoria	1219912	64747319	AF	.za	ZAR	Rand	27	####	^(\d{4})$	zu,xh,af,nso,en-ZA,tn,st,ts,ss,ve,nr	953987	ZW,SZ,MZ,BW,NA,LS	
+CS	SCG	891	YI	Serbia and Montenegro	Belgrade	102350	10829175	EU	.cs	RSD	Dinar	381	#####	^(\d{5})$	cu,hu,sq,sr	8505033	AL,HU,MK,RO,HR,BA,BG	

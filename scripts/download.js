@@ -19,7 +19,12 @@ const downloadEmojiSequences = async () => {
 
 (async () => {
   if (process.argv.includes('--clean')) {
-    await fs.rm('data', { recursive: true, force: true });
+    // data/ also has the country data of the site, so only what this script and build.js write goes.
+    const images = (await fs.readdir('data')).filter((name) => name.startsWith('openmoji-'));
+
+    for (const name of ['emoji-sequences.txt', ...images]) {
+      await fs.rm(`data/${name}`, { recursive: true, force: true });
+    }
   }
 
   await downloadEmojiSequences();
