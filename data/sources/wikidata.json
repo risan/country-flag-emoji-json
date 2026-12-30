@@ -2020,8 +2020,8 @@
       "en": "King Edward Point",
       "id": "King Edward Point"
      },
-     "lat": -54.283291411,
-     "lon": -36.494181949,
+     "lat": -54.282264,
+     "lon": -36.48714,
      "roles": []
     }
    ]
@@ -2120,16 +2120,7 @@
      "since": "2020-08-02"
     }
    ],
-   "headOfGovernment": [
-    {
-     "id": "Q98053664",
-     "name": {
-      "en": "Hugo Chávez",
-      "id": "Mark Phillips (politikus Guyana)"
-     },
-     "since": "2020-08-02"
-    }
-   ],
+   "headOfGovernment": [],
    "capitals": [
     {
      "id": "Q10717",
@@ -4619,8 +4610,8 @@
       "en": "Damascus",
       "id": "Damaskus"
      },
-     "lat": 33.513,
-     "lon": 36.292,
+     "lat": 33.513055555,
+     "lon": 36.291944444,
      "roles": []
     }
    ]

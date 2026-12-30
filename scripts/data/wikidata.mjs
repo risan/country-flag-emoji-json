@@ -18,7 +18,7 @@ const ITEMS_QUERY = `SELECT ?code ?item ?country ?links WHERE {
 }`;
 
 const statementsQuery = (items) => `SELECT ?item ?property ?statement ?rank ?value ?start ?precision ?end ?coordinates
-  ?valueEn ?valueId ?valueMul ?roleEn ?roleId (COUNT(?reference) AS ?references) WHERE {
+  ?valueEn ?valueId ?valueMul ?valueTitle ?roleEn ?roleId (COUNT(?reference) AS ?references) WHERE {
   VALUES ?item { ${items.map((item) => `wd:${item}`).join(' ')} }
   VALUES (?property ?claim ?main) {
     ("headOfState" p:P35 ps:P35) ("headOfGovernment" p:P6 ps:P6) ("capital" p:P36 ps:P36) ("member" p:P463 ps:P463)
@@ -33,6 +33,10 @@ const statementsQuery = (items) => `SELECT ?item ?property ?statement ?rank ?val
   OPTIONAL { ?value rdfs:label ?valueEn FILTER(LANG(?valueEn) = "en") }
   OPTIONAL { ?value rdfs:label ?valueId FILTER(LANG(?valueId) = "id") }
   OPTIONAL { ?value rdfs:label ?valueMul FILTER(LANG(?valueMul) = "mul") }
+  OPTIONAL {
+    ?article schema:about ?value ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?valueTitle
+    FILTER(?property IN ("headOfState", "headOfGovernment"))
+  }
   # The role of a capital: "object has role" or "applies to part", such as "executive branch".
   OPTIONAL {
     ?statement pq:P3831|pq:P518 ?role FILTER(?property = "capital")
@@ -41,7 +45,7 @@ const statementsQuery = (items) => `SELECT ?item ?property ?statement ?rank ?val
   }
 }
 GROUP BY ?item ?property ?statement ?rank ?value ?start ?precision ?end ?coordinates ?valueEn ?valueId ?valueMul
-  ?roleEn ?roleId`;
+  ?valueTitle ?roleEn ?roleId`;
 
 const value = (binding, key) => binding[key]?.value;
 const entity = (uri) => uri?.split('/').at(-1);
@@ -99,6 +103,29 @@ function bestRank(statements) {
   return preferred.length ? preferred : statements;
 }
 
+const words = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .match(/[a-z]+/g) ?? [];
+
+// A label is easy to vandalise. The name in all languages or the title of the Wikipedia article then still has the
+// real name of the person, and the two have no word in common.
+function hasTrustedName(statement) {
+  const own = words(names(statement, 'value').en);
+  const others = [value(statement, 'valueMul'), value(statement, 'valueTitle')]
+    .map((name) => words(name ?? ''))
+    .filter((other) => other.length);
+  const trusted = !others.length || others.some((other) => other.some((word) => own.includes(word)));
+
+  if (!trusted) {
+    console.warn(`Wikidata: ${entity(value(statement, 'value'))} is left out, its English name looks wrong`);
+  }
+
+  return trusted;
+}
+
 // Anyone can edit Wikidata, so a holder of an office needs more than a claim: it is the current statement, it says since
 // when, and it names a source.
 export function currentHolders(statements, date = today()) {
@@ -109,7 +136,8 @@ export function currentHolders(statements, date = today()) {
         statement.start &&
         value(statement, 'start').slice(0, 10) <= date &&
         Number(value(statement, 'references')) > 0 &&
-        names(statement, 'value').en,
+        names(statement, 'value').en &&
+        hasTrustedName(statement),
     )
     .map((statement) => ({
       id: entity(value(statement, 'value')),
@@ -129,8 +157,12 @@ const point = (text) => {
 // Every current capital with what it is the capital for, such as the parliament.
 export function currentCapitals(statements) {
   const capitals = new Map();
+  // The query gives a row for each set of coordinates, in no fixed order, and the first one wins.
+  const ordered = statements.toSorted((a, b) =>
+    (value(a, 'coordinates') ?? '').localeCompare(value(b, 'coordinates') ?? ''),
+  );
 
-  for (const statement of statements) {
+  for (const statement of ordered) {
     if (statement.end || !names(statement, 'value').en) {
       continue;
     }

@@ -39,6 +39,18 @@ test('a holder needs a start date and a reference, and no end', () => {
   assert.deepEqual(holders([office('Q10', { start: '2027-01-01' })]), []);
 });
 
+// Seen on Wikidata: the English name of a prime minister was changed to the name of another person.
+test('an English name that shares no word with the other names of the person is not trusted', () => {
+  const named = (valueEn, others) => holders([office('Q10', { valueEn, ...others })]);
+
+  assert.deepEqual(named('Hugo Chávez', { valueMul: 'Mark Phillips' }), []);
+  assert.deepEqual(named('Hugo Chávez', { valueTitle: 'Mark Phillips (Guyanese politician)' }), []);
+  assert.deepEqual(named('Pushpa Kamal Dahal', { valueMul: 'Prachanda', valueTitle: 'Pushpa Kamal Dahal' }), ['Q10']);
+  assert.deepEqual(named('Frederik X of Denmark', { valueMul: 'Frederik X' }), ['Q10']);
+  assert.deepEqual(named('Delcy Rodriguez', { valueMul: 'Delcy Rodríguez' }), ['Q10']);
+  assert.deepEqual(named('Han Seong-sook', { valueMul: '한성숙' }), ['Q10']);
+});
+
 test('a preferred statement hides the normal ones, and several current holders all count', () => {
   assert.deepEqual(holders([office('Q10'), office('Q11', { rank: 'Preferred' })]), ['Q11']);
   assert.deepEqual(holders([office('Q12'), office('Q11')]), ['Q11', 'Q12']);
@@ -72,6 +84,14 @@ test('every current capital shows with its roles', () => {
     },
     { id: 'Q21', name: { en: 'Q21 en', id: 'Q21 en' }, lat: null, lon: null, roles: [] },
   ]);
+});
+
+test('a capital with two sets of coordinates gets the same one on every run', () => {
+  const rows = ['Point(36.4 33.5)', 'Point(36.2 33.4)'].map((coordinates) =>
+    statement('Q1', 'capital', 'Q20', { coordinates }),
+  );
+
+  assert.deepEqual(currentCapitals(rows), currentCapitals(rows.toReversed()));
 });
 
 const item = (code, id, links, country) => ({
