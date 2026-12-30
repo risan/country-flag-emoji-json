@@ -532,18 +532,26 @@ const classOf = (code) => `c${byCode.get(code)?.metrics.density.class ?? 'none'}
 
   /* In the flow of the page, so that the box covers neither the legend nor the list. */
   #tip.is-docked {
-    position: static;
+    position: relative;
     margin-top: var(--s-2);
     pointer-events: auto;
   }
 
   .tip-close {
+    position: absolute;
+    top: var(--s-2);
+    right: var(--s-2);
     display: none;
-    float: right;
   }
 
   #tip.is-docked .tip-close {
     display: inline-flex;
+  }
+
+  /* The name stays clear of the button. */
+  .tip-name {
+    display: block;
+    padding-right: var(--s-7);
   }
 
   #tip dl {
