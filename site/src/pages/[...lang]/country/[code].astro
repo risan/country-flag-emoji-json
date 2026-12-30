@@ -1,0 +1,241 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CopyButton from '../../../components/CopyButton.astro';
+import Locator from '../../../components/Locator.astro';
+import { SOURCE_FILES, byCode, places, populationOf } from '../../../lib/data.js';
+import { formatArea, formatDate, formatDensity, formatNumber } from '../../../lib/format.js';
+import fxCodes from '../../../lib/fx-codes.json';
+import { countryHref, localeOfPath, localePaths } from '../../../lib/i18n.js';
+import { icon } from '../../../lib/icons.js';
+import { continentLabels, currencyName, languageNames, statusLabels } from '../../../lib/labels.js';
+import { leaderRows } from '../../../lib/leaders.js';
+import * as m from '../../../paraglide/messages.js';
+
+export const getStaticPaths = () => localePaths(places.map(({ code }) => ({ code: code.toLowerCase() })));
+
+const locale = localeOfPath(Astro.url.pathname);
+const country = byCode.get(Astro.params.code.toUpperCase());
+const name = country.name[locale];
+const years = populationOf(country.code);
+const hasYears = Object.keys(years).length > 1;
+const currency = country.currency?.code;
+const fxHref = currency && fxCodes.includes(currency)
+  ? `https://fx.datatins.com${locale === 'id' ? '/id' : ''}/currency/${currency.toLowerCase()}/`
+  : null;
+const owner = country.partOf ? byCode.get(country.partOf) : null;
+const officeNames = { both: m.head_of_both(), state: m.head_of_state(), government: m.head_of_government() };
+const leaders = leaderRows(country);
+const neighbours = country.neighbours
+  .map((code) => byCode.get(code))
+  .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale));
+const svgUrl = new URL(`/flags/${country.code}.svg`, Astro.site).href;
+const capitals = country.capitals.length
+  ? country.capitals.map((capital) => ({
+      name: capital.name[locale],
+      roles: capital.roles.map((role) => role[locale]).join(', '),
+    }))
+  : country.capital
+    ? [{ name: country.capital, roles: '' }]
+    : [];
+const population = country.population;
+---
+
+<Base
+  crumb={name}
+  title={m.country_page_title({ name })}
+  description={m.country_description({ name })}
+  section="countries"
+>
+  <div class="country-head">
+    <img class="flag-img" src={`/flags/${country.code}.svg`} alt={m.flag_of({ name })} width="48" height="48" />
+    <h1 class="page-title">{name} <span class="muted mono">{country.code}</span></h1>
+    <p class="actions">
+      <CopyButton text={country.emoji} label={m.copy_emoji()} />
+      <CopyButton text={svgUrl} label={m.copy_svg_url()} />
+      <a class="btn btn-sm" href={`/api/countries/${country.code.toLowerCase()}.json`} data-pagepulse-click="Download data">
+        <Fragment set:html={icon('braces', { size: 14 })} />{m.json_file()}
+      </a>
+    </p>
+  </div>
+
+  <div class="columns">
+    <div>
+      <dl class="kv">
+        <dt>{m.fact_status()}</dt>
+        <dd>{statusLabels()[country.status]}</dd>
+        {owner && (
+          <>
+            <dt>{m.fact_part_of()}</dt>
+            <dd>{owner.status === 'other' ? owner.name[locale] : <a href={countryHref(owner.code, locale)}>{owner.name[locale]}</a>}</dd>
+          </>
+        )}
+        <dt>{m.col_continent()}</dt>
+        <dd>{continentLabels()[country.continent]}</dd>
+        <dt>{capitals.length > 1 ? m.fact_capitals() : m.fact_capital()}</dt>
+        <dd>
+          {capitals.length === 0 && '–'}
+          {capitals.map((capital) => (
+            <div>{capital.name} {capital.roles && <span class="muted">({capital.roles})</span>}</div>
+          ))}
+        </dd>
+        <dt>{m.fact_population()}</dt>
+        <dd>
+          {population ? formatNumber(population.value, locale) : '–'}{' '}
+          {population && (
+            <span class="muted">({population.source === 'worldbank' ? m.population_worldbank({ year: String(population.year) }) : m.population_geonames()})</span>
+          )}
+        </dd>
+        <dt>{m.fact_area()}</dt>
+        <dd>{country.area === null ? '–' : m.area_value({ value: formatArea(country.area, locale) })}</dd>
+        <dt>{m.fact_density()}</dt>
+        <dd>{country.density === null ? '–' : m.density_value({ value: formatDensity(country.density, locale) })}</dd>
+        <dt>{m.fact_currency()}</dt>
+        <dd>
+          {!currency && '–'}
+          {currency && (fxHref ? <a href={fxHref}>{currencyName(currency, locale)} ({currency})</a> : <span>{currencyName(currency, locale)} ({currency})</span>)}
+        </dd>
+        <dt>{m.fact_languages()}</dt>
+        <dd>{languageNames(country.languages, locale).join(', ') || '–'}</dd>
+        <dt>{m.fact_calling_code()}</dt>
+        <dd>{country.callingCodes.join(', ') || '–'}</dd>
+        <dt>{m.fact_domain()}</dt>
+        <dd>{country.topLevelDomain ?? '–'}</dd>
+        <dt>{m.fact_iso()}</dt>
+        <dd class="mono">{[country.code, country.iso3, country.numeric].filter(Boolean).join(' · ')}</dd>
+        <dt>{m.fact_neighbours()}</dt>
+        <dd>
+          {neighbours.length === 0 && '–'}
+          {neighbours.map((neighbour, index) => (
+            <>{index > 0 ? ', ' : ''}<a href={countryHref(neighbour.code, locale)}>{neighbour.name[locale]}</a></>
+          ))}
+        </dd>
+      </dl>
+
+      {country.status !== 'territory' || leaders.length > 0 ? (
+        <section class="section">
+          <h2 class="section-title">{m.leaders_title()}</h2>
+          {leaders.length > 0 ? (
+            <>
+              <dl class="kv">
+                {leaders.map((row) => (
+                  <>
+                    <dt>{officeNames[row.office]}</dt>
+                    <dd>
+                      {row.holders.map((holder) => (
+                        <div>{holder.name[locale]} <span class="muted">{m.since({ date: formatDate(holder.since, locale) })}</span></div>
+                      ))}
+                    </dd>
+                  </>
+                ))}
+              </dl>
+              <p class="muted small">{m.leaders_source({ date: formatDate(SOURCE_FILES.wikidata.retrieved, locale) })}</p>
+            </>
+          ) : (
+            <p class="muted small">{m.leaders_none()}</p>
+          )}
+        </section>
+      ) : null}
+    </div>
+
+    <div class="side">
+      <Locator country={country} label={m.locator_label({ name })} />
+      <section class="chart-panel">
+        <div class="section-title">
+          <h2>{m.chart_title()}</h2>
+          <button type="button" class="btn btn-sm zoom-reset" id="zoom-reset" hidden>{m.chart_zoom_reset()}</button>
+        </div>
+        {hasYears ? (
+          <>
+            <div class="chart" id="chart" role="img" aria-label={`${m.chart_title()}: ${name}`}></div>
+            <p class="muted small">{m.chart_note()}</p>
+          </>
+        ) : (
+          <p class="muted small">{m.chart_none()}</p>
+        )}
+      </section>
+    </div>
+  </div>
+
+  {hasYears && (
+    <script
+      type="application/json"
+      id="chart-data"
+      set:html={JSON.stringify({ locale, years: Object.keys(years).map(Number), values: Object.values(years) })}
+    />
+  )}
+</Base>
+
+<script>
+  import { drawPopulationChart } from '../../../lib/chart.js';
+
+  const data = document.querySelector('#chart-data');
+
+  if (data) {
+    drawPopulationChart(document.querySelector('#chart'), JSON.parse(data.textContent), document.querySelector('#zoom-reset'));
+  }
+</script>
+
+<style>
+  .country-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+    margin-bottom: var(--s-4);
+  }
+
+  .country-head .flag-img {
+    width: 48px;
+    height: 48px;
+    margin-block: -8px;
+  }
+
+  .country-head .page-title span {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-body);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-left: auto;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--section-gap);
+  }
+
+  .side {
+    display: grid;
+    gap: var(--section-gap);
+  }
+
+  .chart-panel .section-title {
+    justify-content: space-between;
+    align-items: center;
+    min-height: 28px;
+  }
+
+  .chart-panel h2 {
+    font-size: var(--fs-md);
+  }
+
+  .chart {
+    height: 220px;
+  }
+
+  @media (max-width: 859px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .actions {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+</style>
