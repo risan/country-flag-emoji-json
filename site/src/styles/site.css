@@ -27,7 +27,7 @@
   }
 }
 
-/* The flag in the logo of the header, without the blue square of the favicon. */
+/* The logo of the header, without the blue square of the favicon. */
 .wordmark .logo-mark {
   flex: none;
 }
